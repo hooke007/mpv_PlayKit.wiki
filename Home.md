@@ -49,7 +49,10 @@ _此时在 **mpv.conf** 中 `~~/`引用的相对路径即指向 `.../mpv-lazy/po
       │
       ├─ /shaders/
       │    ?????.glsl
-      └─   ?????.hook
+      │    ?????.hook
+      └─ /vs/
+         └─ ?????.vpy
+
 ```
 我也使用便携版Python VapourSynth  
 即解压所有包内文件到 `mpv.exe` 的同级
