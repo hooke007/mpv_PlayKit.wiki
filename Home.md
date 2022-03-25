@@ -36,7 +36,6 @@ _此时在 **mpv.conf** 中 `~~/`引用的相对路径即指向 `.../mpv-lazy/po
       │  input.conf
       │  mpv.conf
       │  profiles.conf
-      │  ?????.vpy
       │
       ├─ /scripts/
       │    ?????.lua
