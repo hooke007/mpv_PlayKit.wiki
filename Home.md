@@ -37,6 +37,10 @@ _此时在 **mpv.conf** 中 `~~/`引用的相对路径即指向 `.../mpv-lazy/po
       │  mpv.conf
       │  profiles.conf
       │
+      ├─ /fonts/
+      │    ?????.ttf
+      │    <等等字体>
+      │
       ├─ /scripts/
       │    ?????.lua
       │    /<脚本群组文件夹>/
@@ -49,6 +53,7 @@ _此时在 **mpv.conf** 中 `~~/`引用的相对路径即指向 `.../mpv-lazy/po
       ├─ /shaders/
       │    ?????.glsl
       │    ?????.hook
+      │
       └─ /vs/
          └─ ?????.vpy
 
