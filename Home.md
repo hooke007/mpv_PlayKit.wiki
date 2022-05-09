@@ -61,6 +61,7 @@ _此时在 **mpv.conf** 中 `~~/`引用的相对路径即指向 `.../mpv-lazy/po
          └─ ?????.vpy
 
 ```
+
 我也使用便携版Python VapourSynth  
 即解压所有包内文件到 `mpv.exe` 的同级
 ```
@@ -76,20 +77,33 @@ _此时在 **mpv.conf** 中 `~~/`引用的相对路径即指向 `.../mpv-lazy/po
       └─ /plugins/
          └─ <这里放置自行添加的vs插件>
 ```
-youtube-dl或YT-DLP和FFmpeg也被我顺手放一起
+
+youtube-dl或YT-DLP增强mpv的流媒体解析能力
+```
+/.../
+└─ /mpv-lazy/
+   │  youtube-dl.exe
+   └─ yt-dlp.exe
+```
+
+
+由于我使用的是静态库构建的mpv，而一些第三方脚本依赖FFmpeg，因此需要额外放置  
+如果你使用shared版FFmpeg，那就要把压缩包内 `bin/` 文件夹内的全部文件解压出来
 ```
 /.../
 └─ /mpv-lazy/
    │  ffmpeg.exe
-   │  youtube-dl.exe
-   └─ yt-dlp.exe
+   │  ffplay.exe （目前没见过脚本需要ffplay的）
+   └─ ffprobe.exe
 ```
+
 tcl/tk依照我的懒人包预设放在此处
 ```
 /.../
 └─ /mpv-lazy/
    └─ tclsh.exe
 ```
+
 安装注册的脚本文件置于 `mpv.exe` 的次级
 ```
 /.../
