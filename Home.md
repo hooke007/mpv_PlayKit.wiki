@@ -18,7 +18,7 @@
 ### 发版周期
 
 不定。  
-主仓库不包含二进制文件、插件等， `git clone` 这个项目并不能完全适用于你的本地mpv  
+主仓库不包含二进制文件、插件等，且项目性质已转换， `git clone` 这个项目作为你的本地mpv将产生配置冲突！  
 
 _可以使用 [DownGit](https://downgit.github.io/#/home) 下载某个单文件/文件夹。_
 
@@ -37,9 +37,6 @@ _此时在 **mpv.conf** 中 `~~/`引用的相对路径即指向 `.../mpv-lazy/po
 /.../
 └─ /mpv-lazy/
    │  mpv.exe & mpv.com
-   │  mpv-BenchMark.conf
-   │  mpv-test.conf
-   │  mpv-？？模式.bat
    │
    └─ /portable_config/
       │  input.conf
@@ -103,7 +100,7 @@ youtube-dl或YT-DLP增强mpv的流媒体解析能力
    └─ ffprobe.exe
 ```
 
-tcl/tk依照我的懒人包预设放在此处
+tcl/tk依照脚本预设放在此处
 ```
 /.../
 └─ /mpv-lazy/
@@ -115,6 +112,9 @@ tcl/tk依照我的懒人包预设放在此处
 /.../
 └─ /mpv-lazy/
    └─ /installer/
+      │  mpv-BenchMark.conf
+      │  mpv-test.conf
+      │  mpv-？？模式.bat
       │  mpv-icon.ico
       │  mpv-install.bat
       └─ mpv-uninstall.bat
