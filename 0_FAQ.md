@@ -1,6 +1,155 @@
-参见 原懒人包 [《系列手册 04》](https://hooke007.github.io/mpv-lazy/mpv_lazy_d04.html)
+常见问题解答  
+ver.20221022
 
-## Q_无法区分不同cscale的差异
+_obs旧版懒人包 参见 原 [《系列手册 04》](https://hooke007.github.io/mpv-lazy/mpv_lazy_d04.html)_
+
+
+## 界面操作说明
+
+原版mpv使用内置脚本osc提供的名为bottombar的默认布局。  
+<img width=800 src="https://hooke007.github.io/unofficial/_assets/mpv_start-osc.png">
+
+mpv-lazy 当前使用uosc作为第三方的界面，详见 [#186](https://github.com/hooke007/MPV_lazy/discussions/186)
+
+
+## VO是什么
+
+可以简单的类比成directshow架构播放器里的“视频渲染器”选项。  
+`--vo=gpu`是当下几乎完美的选择，`gpu-next`的定位是继任者但尚未完善。  
+gpu-next 新增了很多功能（例如杜比视界的基本播放），一些gpu原有的功能表现也不完全一致，参见 [#39](https://github.com/hooke007/MPV_lazy/discussions/39)
+
+
+## 软硬解的选择
+
+可以无脑软解`--hwdec=no`如果你有一个高端的CPU；  
+纯硬解（原生硬解 native hwdec）优先 对大多数人来说都是高效省电的选项`hwdec=yes`(或`hwdec=auto`)，但不支持大量的滤镜和部分mpv选项；  
+`hwdec=auto-copy` 弥补了纯硬解的不足，是相对的均衡选项。
+
+_通常不必指定到具体的解码api，不是所有的硬解码api都是正确的（例如`hwdec=dxva2`存在错误的RGB颜色转换）  
+现代Nvidia用户推荐使用`hwdec=nvdec`或`hwdec=nvdec-copy`_
+
+
+## 图形API的选择
+
+推荐直接使用`--gpu-context`而不是`--gpu-api`来指定，因为同个 gpu-api 下可以存在多个 gpu-context  
+
+默认的`gpu-context=d3d11`通常是最高效的选项（但尚未支持`--hwdec=nvdec`）  
+老旧设备可以尝试`gpu-context=win`  
+AMD显卡用户推荐尝试`gpu-context=winvk` 注意Vulkan下存在一些明显差异（当前需要手动指定抖动位深`--dither-depth`；`--ontop`会导致全屏时强制进入独占模式）
+
+
+## 音画不同步
+
+#### 仅画面加速
+如果画面加速播放（Display FPS尝试推到极限），音频正常——  
+在显卡驱动面板中给mpv单独设置垂直同步开启（如无特殊需求，不应修改全局垂直同步）  
+**快速垂直同步**不是传统垂直同步、 G-Sync/Free-Sync 最好也一同单独禁用（与 `--video-sync=display-resample` 的机制冲突）  
+<img width=500 src="https://hooke007.github.io/mpv-lazy/IMG/[04]%20sync-01.webp">
+
+#### 跳转后错位
+如果发生在使用VS补帧时跳转时间轴——  
+使用`--hr-seek-framedrop=no`
+
+#### 音频独占
+如果使用`--audio-exclusive=yes`，可能存在切换音轨时触发此现象。
+
+
+## 双显卡的指定
+
+#### 解码渲染
+使用`--d3d11-adapter`设定对应显卡（如果使用`--gpu-context=winvk`则应使用`--vulkan-device`）
+
+#### VS补帧
+编辑具体的vpy脚本，我通常在靠前的部分提供用户修改的选项。
+
+
+## 使用原版SVP Manager程序
+
+设定`--input-ipc-server=mpvpipe`。  
+如果它报错插件冲突，尝试移除mpv-lazy内的`vapoursynth64`文件夹
+
+_如果你想使用原版mpv（建议直接使用它自带的mpv即原版）_
+
+
+## 检查正在运行中的着色器
+
+打开统计数据的第二页<kbd>shift+i</kbd>→<kbd>2</kbd>  
+部分着色器存在触发条件，未满足条件则不触发。
+
+_也可以从控制台<kbd>`</kbd>查看是否存在报错_
+
+
+## 全屏独占模式下卡顿
+
+常见于使用`--gpu-context=d3d11`时，此时应尝试`--d3d11-flip=no`
+
+
+## 观看HDR时不做SDR转换
+
+当前只推荐在`--vo=gpu-next`下使用，并至少在profiles.conf中使用以下的条件配置
+```ini
+[HDR-direct]
+profile-cond=p["video-params/sig-peak"]>1 and p["video-params/gamma"]=="pq"
+profile-restore=copy
+target-colorspace-hint=yes
+target-trc=pq
+target-peak=1000   # 目标峰值亮度应以你的显示器实际为准
+```
+
+
+## 复杂特效字幕部分掉帧
+
+通常仅发生在ASS/SSA字幕上。
+
+#### 回退默认的同步模式
+如果`--interpolation=no`（禁用帧混成）无改善，则进一步使用`--video-sync=audio`，代价是judder的回归。
+
+#### 限制字幕的渲染区域
+也可以使用`--blend-subtitles=video`，但此后就无法使字幕输出在黑边（即`--sub-ass-force-margins=yes`无效）
+
+#### 暂时剥离特效
+可以在input.conf（mpv-lazy则对应input_uosc.conf）中新增快捷键以供在运行时启用
+```
+<key> cycle-values sub-ass-override "yes" "strip"
+```
+
+
+## 多声道音频的下混
+
+具体表现为播放5.1声轨的片源声音很小。可以手动指定混成至立体声，mpv.conf中使用如下参数（mpv-lazy已默认启用）——
+```ini
+ad-lavc-downmix=yes
+audio-channels=stereo
+```
+
+
+## AVC444p10视频播放时绿屏
+
+如果文件本身无错误。可能是压制者使用了旧版的x264编码器。  
+<img width=300 src="https://hooke007.github.io/mpv-lazy/IMG/[04]%20x264old-01.webp">  
+使用`--vd-lavc-assume-old-x264=yes`可以解决这个问题，但是不建议常驻这个设置。  
+推荐使用仓库中的 input_plus.lua 脚本，绑定快捷键来运行时切换解决。
+```
+<key> script-binding input_plus/x264_cmpt
+```
+
+
+## 保存运行时修改过的选项
+
+mpv原版不提供这个功能。mpv-lazy使用脚本 save_global_props.lua 来指定退出前保存的属性，可编辑对应的脚本设置文件 save_global_props.conf 来指定你想要保存的属性。
+
+_`--save-position-on-quit=yes`并非你想象的保存播放器的状态，它只针对具体的每个文件分别存储属性，并在二次播放对应文件时应用；  
+`--watch-later-options` 保存的属性不应与 save_global_props 重合；  
+watch-later-options 只接受以下属性。_
+```
+osd-level,speed,edition,pause,volume,mute,audio-delay,fullscreen,ontop,border,
+gamma,brightness,contrast,saturation,hue,
+deinterlace,vf,af,panscan,aid,vid,
+sid,sub-delay,sub-speed,sub-pos,sub-visibility,sub-scale,sub-use-margins,sub-ass-force-margins,sub-ass-vsfilter-aspect-compat,sub-ass-override,
+ab-loop-a,ab-loop-b,video-aspect-override
+```
+
+## 区分不同色度还原算法
 
 [`--cscale`](https://mpv.io/manual/master/#options-cscale)
 
@@ -17,6 +166,4 @@
 我的简单测试结果 —— 从左上到右下分别是：无损源 bilinear catmull_rom KrigBilateral  
 在这个极端特例下KrigBilateral几乎完美的还原了损失的色彩，但在实际影片中的绝大多数场景下，除了nearest外几乎很难感知差异。  
 （所以在资源有限的情况下不要浪费性能在cscale上）  
-<img src="https://github.com/hooke007/mpv-lazy/blob/main/Temp/IMG/chroma-diff.png" width="800">
-
-
+<img width=800 src="https://github.com/hooke007/mpv-lazy/blob/main/Temp/IMG/chroma-diff.png">
