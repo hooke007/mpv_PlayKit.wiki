@@ -1,4 +1,8 @@
-### [`--cscale`](https://mpv.io/manual/master/#options-cscale) 色度拉伸算法的对比
+参见 原懒人包 [《系列手册 04》](https://hooke007.github.io/mpv-lazy/mpv_lazy_d04.html)
+
+## Q_无法区分不同cscale的差异
+
+[`--cscale`](https://mpv.io/manual/master/#options-cscale)
 
 一般视频看不出来？正常，首先人眼对亮度平面的敏感度远高于色度平面；其次，因为你没有特殊的母源作为参考。  
 [chroma-444.png](https://github.com/hooke007/mpv-lazy/blob/main/Temp/IMG/chroma-444.png) 当基准， [chroma-420.jpg](https://github.com/hooke007/mpv-lazy/blob/main/Temp/IMG/chroma-420.jpg) 是经过预处理的色度半采样成品，分别打开多个mpv空窗口，分别拖入进行对比。
@@ -15,4 +19,4 @@
 （所以在资源有限的情况下不要浪费性能在cscale上）  
 <img src="https://github.com/hooke007/mpv-lazy/blob/main/Temp/IMG/chroma-diff.png" width="800">
 
-***
+
