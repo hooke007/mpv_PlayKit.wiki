@@ -123,12 +123,14 @@ target-peak=1000 # 目标峰值亮度应以你的显示器实际为准
 <img width=300 src="https://hooke007.github.io/mpv-lazy/IMG/[04]%20cycle-audio-01.webp">
 
 #### - 使用设备名手动指定
-参考如下步骤操作即可 ——
+参考如下步骤操作即可 ——  
+mpv主程序所在路径打开终端，输入运行；
 ```ps
 ./mpv --audio-device=help
 ```
 <img width=600 src="https://hooke007.github.io/mpv-lazy/IMG/[04]%20cycle-audio-02.webp">
-终端获取设备全名后，在 mpv.conf 即可指定启动时使用的设备；
+
+获取设备全名后，在 mpv.conf 即可指定启动时使用的设备；
 ```ini
 audio-device="wasapi/{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}"
 ```
