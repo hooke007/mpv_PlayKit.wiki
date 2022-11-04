@@ -40,26 +40,26 @@ AMD显卡用户推荐尝试`gpu-context=winvk` 注意Vulkan下存在一些明显
 
 ## 音画不同步
 
-#### 仅画面加速
+#### - 仅画面加速
 如果画面加速播放（Display FPS尝试推到极限），音频正常——  
 在显卡驱动面板中给mpv单独设置垂直同步开启（如无特殊需求，不应修改全局垂直同步）  
 **快速垂直同步**不是传统垂直同步、 G-Sync/Free-Sync 最好也一同单独禁用（与 `--video-sync=display-resample` 的机制冲突）  
 <img width=500 src="https://hooke007.github.io/mpv-lazy/IMG/[04]%20sync-01.webp">
 
-#### 跳转后错位
+#### - 跳转后错位
 如果发生在使用VS补帧时跳转时间轴——  
 使用`--hr-seek-framedrop=no`
 
-#### 音频独占
+#### - 音频独占
 如果使用`--audio-exclusive=yes`，可能存在切换音轨时触发此现象。
 
 
 ## 双显卡的指定
 
-#### 解码渲染
+#### - 解码渲染
 使用`--d3d11-adapter`设定对应显卡（如果使用`--gpu-context=winvk`则应使用`--vulkan-device`）
 
-#### VS补帧
+#### - VS补帧
 编辑具体的vpy脚本，我通常在靠前的部分提供用户修改的选项。
 
 
@@ -93,7 +93,7 @@ profile-cond=p["video-params/sig-peak"]>1 and p["video-params/gamma"]=="pq"
 profile-restore=copy
 target-colorspace-hint=yes
 target-trc=pq
-target-peak=1000   # 目标峰值亮度应以你的显示器实际为准
+target-peak=1000 # 目标峰值亮度应以你的显示器实际为准
 ```
 
 
@@ -101,16 +101,40 @@ target-peak=1000   # 目标峰值亮度应以你的显示器实际为准
 
 通常仅发生在ASS/SSA字幕上。
 
-#### 回退默认的同步模式
+#### - 回退默认的同步模式
 如果`--interpolation=no`（禁用帧混成）无改善，则进一步使用`--video-sync=audio`，代价是judder的回归。
 
-#### 限制字幕的渲染区域
+#### - 限制字幕的渲染区域
 也可以使用`--blend-subtitles=video`，但此后就无法使字幕输出在黑边（即`--sub-ass-force-margins=yes`无效）
 
-#### 暂时剥离特效
+#### - 暂时剥离特效
 可以在input.conf（mpv-lazy则对应input_uosc.conf）中新增快捷键以供在运行时启用
 ```
 <key> cycle-values sub-ass-override "yes" "strip"
+```
+
+
+## 切换音频输出设备
+
+#### - 使用mpv脚本
+例如仓库内的 input_plus.lua 可以快速实现按键切换。
+
+#### - 使用系统的原生功能
+<img width=300 src="https://hooke007.github.io/mpv-lazy/IMG/[04]%20cycle-audio-01.webp">
+
+#### - 使用设备名手动指定
+参考如下步骤操作即可 ——
+```ps
+./mpv --audio-device=help
+```
+<img width=600 src="https://hooke007.github.io/mpv-lazy/IMG/[04]%20cycle-audio-02.webp">
+终端获取设备全名后，在 mpv.conf 即可指定启动时使用的设备；
+```ini
+audio-device="wasapi/{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}"
+```
+或 input.conf 中在指定的多个设备间切换
+```
+<key> cycle-values audio-device "wasapi/{bddcc18d-3c9b-4884-abd2-ea5e8e94beb1}" "wasapi/{03ef5a21-304e-4ba8-85d6-808a16295234}"
 ```
 
 
