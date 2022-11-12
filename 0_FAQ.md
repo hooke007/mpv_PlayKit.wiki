@@ -156,7 +156,7 @@ audio-channels=stereo
 使用`--vd-lavc-assume-old-x264=yes`可以解决这个问题，但是不建议常驻这个设置。  
 推荐使用仓库中的 input_plus.lua 脚本，绑定快捷键来运行时切换解决。
 ```
-<key> script-binding input_plus/x264_cmpt
+<key> cycle vd-lavc-assume-old-x264 ; script-binding input_plus/trackV_refresh
 ```
 
 
