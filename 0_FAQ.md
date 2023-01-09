@@ -86,12 +86,16 @@ _也可以从控制台<kbd>`</kbd>查看是否存在报错_
 
 ## 观看HDR时不做SDR转换
 
-当前只推荐在`--vo=gpu-next`下使用，并至少在profiles.conf中使用以下的条件配置
+当前只推荐在`--vo=gpu-next` 和 vulkan 下使用，至少在 mpv.conf 中使用以下的参数
+```ini
+gpu-context=winvk
+target-colorspace-hint=yes
+```
+（可选）在 profiles.conf 中追加如下配置
 ```ini
 [HDR-direct]
 profile-cond=p["video-params/sig-peak"]>1 and p["video-params/gamma"]=="pq"
 profile-restore=copy
-target-colorspace-hint=yes
 target-trc=pq
 target-peak=1000 # 目标峰值亮度应以你的显示器实际为准
 ```
