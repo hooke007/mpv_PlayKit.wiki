@@ -43,7 +43,7 @@ AMD显卡用户推荐尝试`gpu-context=winvk` 注意Vulkan下存在一些明显
 #### - 仅画面加速
 如果画面加速播放（Display FPS尝试推到极限），音频正常——  
 在显卡驱动面板中给mpv单独设置垂直同步开启（如无特殊需求，不应修改全局垂直同步）  
-**快速垂直同步**不是传统垂直同步、 G-Sync/Free-Sync 最好也一同单独禁用（与 `--video-sync=display-resample` 的机制冲突）  
+**快速垂直同步**不是传统垂直同步、 G-Sync/Free-Sync 最好也一同单独（“监视器技术”项选择“固定刷新”）禁用（与 `--video-sync=display-resample` 的机制冲突）  
 <img width=500 src="https://hooke007.github.io/mpv-lazy/IMG/[04]%20sync-01.webp">
 
 #### - 跳转后错位
@@ -78,6 +78,26 @@ _如果你想使用原版mpv（建议直接使用它自带的mpv即原版）_
 
 _也可以从控制台<kbd>`</kbd>查看是否存在报错_
 
+
+## 启用全局 G-sync 卡顿
+
+单独配置 mpv 不使用此功能，参见 “音画不同步” 部分。
+
+## 持续增长的帧延迟或丢帧
+
+#### - display-resample
+
+可能是由 `--video-sync=display-resample` 引发。
+通常原因是超高刷新率（大于144Hz）导致的帧间隔太低而渲染器不足以在此时间内渲染完成一帧，尝试降低高级设置项。如果仍然无法满足要求，则使用默认的 `--video-sync=audio`
+
+#### - 时间码错误
+
+可能是由文件的时间码错误而引发。
+在 input.conf 中添加快捷键设置：
+```ini
+cycle correct-pts
+```
+可以在运行时临时启用它，对于其它正常文件应关闭此功能。
 
 ## 全屏独占模式下卡顿
 
