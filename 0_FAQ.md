@@ -118,14 +118,14 @@ target-peak=1000 # 目标峰值亮度应以你的显示器实际为准
 ```
 在不同图形API下的操作略不同，参见下文：
 
-#### vulkan的HDR直出
+#### - vulkan的HDR直出
 在 mpv.conf 中使用以下的参数
 ```ini
 gpu-context=winvk
 ```
 理论上，它会自动在播放hdr片源时激活显示器hdr信号，在播放sdr时自动关闭。（可能存在sdr偏色的问题）
 
-#### d3d11的HDR直出
+#### - d3d11的HDR直出
 在 mpv.conf 中使用以下的参数
 ```ini
 gpu-context=d3d11
