@@ -1,7 +1,5 @@
 常见问题解答  
-ver.20221022
-
-_obs旧版懒人包 参见 原 [《系列手册 04》](https://hooke007.github.io/mpv-lazy/mpv_lazy_d04.html)_
+ver.20230111
 
 
 ## 界面操作说明
@@ -106,12 +104,11 @@ cycle correct-pts
 
 ## 观看HDR时不做SDR转换
 
-当前只推荐在`--vo=gpu-next` 和 vulkan 下使用，至少在 mpv.conf 中使用以下的参数
+当前只推荐在`--vo=gpu-next` 下使用，至少在 mpv.conf 中使用以下的参数
 ```ini
-gpu-context=winvk
 target-colorspace-hint=yes
 ```
-（可选）在 profiles.conf 中追加如下配置
+并在 profiles.conf 中追加如下配置预设
 ```ini
 [HDR-direct]
 profile-cond=p["video-params/sig-peak"]>1 and p["video-params/gamma"]=="pq"
@@ -119,7 +116,21 @@ profile-restore=copy
 target-trc=pq
 target-peak=1000 # 目标峰值亮度应以你的显示器实际为准
 ```
+在不同图形API下的操作略不同，参见下文：
 
+#### vulkan的HDR直出
+在 mpv.conf 中使用以下的参数
+```ini
+gpu-context=winvk
+```
+理论上，它会自动在播放hdr片源时激活显示器hdr信号，在播放sdr时自动关闭。（可能存在sdr偏色的问题）
+
+#### d3d11的HDR直出
+在 mpv.conf 中使用以下的参数
+```ini
+gpu-context=d3d11
+```
+此时，需要你在播放hdr片源时手动开启win10的hdr功能（默认快捷键 <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>），播放sdr片源时再手动关闭，比vulkan下麻烦但是大概率不存在偏色问题。
 
 ## 复杂特效字幕部分掉帧
 
