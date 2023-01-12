@@ -9,6 +9,11 @@ ver.20230111
 
 mpv-lazy 当前使用uosc作为第三方的界面，详见 [#186](https://github.com/hooke007/MPV_lazy/discussions/186)
 
+## 高分屏的界面元素过小
+
+原因是 `--hidpi-window-scale=no` 。我在懒人包中禁用此功能的原因是 `--window-scale` 的缩放系数会受dpi的影响，导致无法正确快速判断窗口缩放系数。  
+不幸的是OSC及其它界面类脚本通常依赖此属性进行缩放适配。因此你可以重新启用此选项以获得最佳缩放率。  
+当前懒人包使用uosc作为界面，其自带`ui-scale`的脚本选项独立进行缩放控制，我优先建议你使用该脚本选项（编辑script-opts.conf）。
 
 ## VO是什么
 
