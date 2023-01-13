@@ -89,18 +89,19 @@ _也可以从控制台<kbd>`</kbd>查看是否存在报错_
 ## 持续增长的帧延迟或丢帧
 
 #### - display-resample
-
 可能是由 `--video-sync=display-resample` 引发。
 通常原因是超高刷新率（大于144Hz）导致的帧间隔太低而渲染器不足以在此时间内渲染完成一帧，尝试降低高级设置项。如果仍然无法满足要求，则使用默认的 `--video-sync=audio`
 
 #### - 时间码错误
-
 可能是由文件的时间码错误而引发。
 在 input.conf 中添加快捷键设置：
 ```ini
-cycle correct-pts
+<key> cycle correct-pts
 ```
 可以在运行时临时启用它，对于其它正常文件应关闭此功能。
+
+#### - 硬件性能羸弱
+可能是解码或渲染性能不足导致，降低设置、滤镜、着色器...如果回归最低配置依然存在，大概率是硬件真的太弱。（无解）
 
 ## 全屏独占模式下卡顿
 
@@ -225,7 +226,7 @@ ab-loop-a,ab-loop-b,video-aspect-override
 在开始比较前，需要做以下准备：  
 - 在 **mpv.conf** 中设置 `image-display-duration=inf` 防止1秒读图后自动关闭
 - 在 **input.conf** 中添加以下这行代码，就可以在运行时使用快捷键快速切换色度升频的算法，即时观看差异。  
-`Ctrl+c   cycle-values cscale "bilinear" "spline36" "sinc" "lanczos" "jinc" "bicubic" "catmull_rom"`  
+`<key> cycle-values cscale "bilinear" "spline36" "sinc" "lanczos" "jinc" "bicubic" "catmull_rom"`  
 不嫌烦的话，也可以在运行时调出控制台console，输入例如 `set cscale ewa_lanczos` 的命令手动切换某个算法  
 （当然也别忘了和可能是目前最好的色度升频着色器 [KrigBilateral](https://github.com/hooke007/MPV_lazy/blob/main/portable_config/shaders/KrigBilateral.glsl) 作对比）
 
