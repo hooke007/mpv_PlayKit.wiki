@@ -46,7 +46,9 @@ AMD显卡用户推荐尝试`gpu-context=winvk` 注意Vulkan下存在一些明显
 #### - 仅画面加速
 如果画面加速播放（Display FPS尝试推到极限），音频正常——  
 在显卡驱动面板中给mpv单独设置垂直同步开启（如无特殊需求，不应修改全局垂直同步）  
-**快速垂直同步**不是传统垂直同步、 G-Sync/Free-Sync 最好也一同单独（“监视器技术”项选择“固定刷新”）禁用（与 `--video-sync=display-resample` 的机制冲突）  
+**快速垂直同步**不是传统垂直同步  
+G-Sync/Free-Sync 最好也一同单独（“监视器技术”项选择“固定刷新”）禁用（与 `--video-sync=display-resample` 的机制冲突）  
+如果仍存在问题，尝试进一步设置“首选刷新率”项为“最高可用”  
 <img width=500 src="https://hooke007.github.io/mpv-lazy/IMG/[04]%20sync-01.webp">
 
 #### - 跳转后错位
