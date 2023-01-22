@@ -112,8 +112,9 @@ _也可以从控制台<kbd>`</kbd>查看是否存在报错_
 
 ## 观看HDR时不做SDR转换
 
-当前只推荐在`--vo=gpu-next` 下使用，至少在 mpv.conf 中使用以下的参数
+当前只推荐在 `gpu-next` 下使用，至少在 mpv.conf 中使用以下的参数
 ```ini
+vo=gpu-next
 target-colorspace-hint=yes
 ```
 并在 profiles.conf 中追加如下配置预设
