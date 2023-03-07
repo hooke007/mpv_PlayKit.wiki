@@ -142,6 +142,10 @@ gpu-context=d3d11
 ```
 此时，需要你在播放hdr片源时手动开启win10的hdr功能（默认快捷键 <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>），播放sdr片源时再手动关闭，比vulkan下麻烦但是大概率不存在偏色问题。
 
+#### - HDR直通
+直通（透传）是指交给显示设备处理映射；  
+移除掉 `[HDR-direct]` 这个profile中的 --target-peak 参数即可
+
 ## 复杂特效字幕部分掉帧
 
 通常仅发生在ASS/SSA字幕上。
