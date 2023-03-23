@@ -193,9 +193,9 @@ audio-device="wasapi/{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}"
 
 具体表现为播放5.1声轨的片源声音很小。可以手动指定混成至立体声，mpv.conf中使用如下参数（mpv-lazy已默认启用）——
 ```ini
-ad-lavc-downmix=yes
 audio-channels=stereo
 ```
+注意：此处不使用 `--ad-lavc-downmix=yes` ，因为部分格式会因此只输出所请求数量的声道而导致部分声音丢失。
 
 
 ## 人声增强
