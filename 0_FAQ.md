@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20230111
+ver.20230323
 
 
 ## 界面操作说明
@@ -118,7 +118,7 @@ _也可以从控制台<kbd>`</kbd>查看是否存在报错_
 vo=gpu-next
 target-colorspace-hint=yes
 ```
-并在 profiles.conf 中追加如下配置预设
+并追加如下配置预设（如果使用mpv-lazy，则最好在 profiles.conf 中补充）
 ```ini
 [HDR-direct]
 profile-cond=p["video-params/sig-peak"]>1 and p["video-params/gamma"]=="pq"
@@ -195,6 +195,21 @@ audio-device="wasapi/{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}"
 ```ini
 ad-lavc-downmix=yes
 audio-channels=stereo
+```
+
+
+## 人声增强
+
+通常发生在“多声道音频的下混”处理后，简单的合并多声道至立体声使得人声的响度依旧偏低。  
+最简单的处理方式为使用配置预设按条件使用如下的音频滤镜：（如果使用mpv-lazy，则最好在 profiles.conf 中补充）
+```ini
+[louder_speaking]
+profile-cond=p["audio-params/channel-count"]>2
+af-pre=@vocal:loudnorm
+
+[louder_speaking-alt]
+profile-cond=p["audio-params/channel-count"]<=2
+af-remove=@vocal
 ```
 
 
