@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20230323
+ver.20230331
 
 
 ## 界面操作说明
@@ -179,9 +179,13 @@ mpv主程序所在路径打开终端，输入运行；
 ```
 <img width=600 src="https://hooke007.github.io/mpv-lazy/IMG/[04]%20cycle-audio-02.webp">
 
-获取设备全名后，在 mpv.conf 即可指定启动时使用的设备；
+获取设备ID或全名后，在 mpv.conf 即可指定启动时使用的设备；
 ```ini
+# 法一：使用ID
 audio-device="wasapi/{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}"
+
+# 法二：使用名称（更推荐这种方式，因为ID可能由于驱动更新或其它因素发生变化）
+audio-device="wasapi/(SPDIF 接口 (SC203 Speaker))"
 ```
 或 input.conf 中在指定的多个设备间切换
 ```
