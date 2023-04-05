@@ -11,10 +11,10 @@ mpv-lazy 当前使用uosc作为第三方的界面，详见 [#186](https://github
 
 ## 高分屏的界面元素过小
 
-通常不存在此问题，除非你和 mpv-lazy 一样使用了参数 `--hidpi-window-scale=no` （mpv.conf）禁用了mpv的DPI缩放，使用它的原因是属性 `window-scale` 的缩放系数会受dpi的影响而变化，导致用户无法（在stats页面）正确快速判断窗口缩放系数。  
-不幸的是OSC及其它界面类脚本通常依赖此属性进行缩放适配。因此你可以重新启用此选项以获得最佳缩放率。  
+通常不存在此问题，除非使用了参数 `--hidpi-window-scale=no` （mpv.conf）禁用了mpv的DPI缩放，使用它的原因是属性 `window-scale` 的缩放系数会受dpi的影响而变化，导致用户无法（在stats页面）正确快速判断窗口缩放系数。  
+不幸的是部分OSC类脚本通常依赖此属性进行缩放适配。因此你可以重新启用此选项以获得最佳缩放率。  
 
-当前懒人包使用uosc脚本作为界面，其自带的脚本选项 `ui-scale` 独立进行缩放控制，我优先建议你使用该脚本选项（编辑 script-opts.conf ）。
+当前懒人包使用uosc脚本作为界面，其自带的脚本选项 `ui-scale` 额外独立进行缩放控制（编辑 script-opts.conf ）。
 
 ## VO是什么
 
@@ -205,6 +205,10 @@ audio-channels=stereo
 ## 人声增强
 
 通常发生在“多声道音频的下混”处理后，简单的合并多声道至立体声使得人声的响度依旧偏低。  
+
+法一：使用脚本 https://gist.github.com/hooke007/1ead3a9b9196d5de69e8d37add889efb
+
+法二：（存在问题，暂不要使用）  
 最简单的处理方式为使用配置预设按条件使用如下的音频滤镜：（如果使用mpv-lazy，则最好在 profiles.conf 中补充）
 ```ini
 [louder_speaking]
