@@ -202,13 +202,15 @@ audio-channels=stereo
 注意：此处不使用 `--ad-lavc-downmix=yes` ，因为部分格式会因此只输出所请求数量的声道而导致部分声音丢失。
 
 
-## 人声增强
+#### - 人声增强
 
 通常发生在“多声道音频的下混”处理后，简单的合并多声道至立体声使得人声的响度依旧偏低。  
 
-法一：使用脚本 https://gist.github.com/hooke007/1ead3a9b9196d5de69e8d37add889efb
+法一：  
+使用脚本 https://gist.github.com/hooke007/1ead3a9b9196d5de69e8d37add889efb
 
-法二：（存在问题，暂不要使用）  
+法二：  
+（存在问题，暂不要使用；但是如果你不使用“多声道音频的下混”，则可以正常生效）  
 最简单的处理方式为使用配置预设按条件使用如下的音频滤镜：（如果使用mpv-lazy，则最好在 profiles.conf 中补充）
 ```ini
 [louder_speaking]
