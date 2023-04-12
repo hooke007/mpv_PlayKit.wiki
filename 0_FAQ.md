@@ -254,7 +254,7 @@ ab-loop-a,ab-loop-b,video-aspect-override
 [`--cscale`](https://mpv.io/manual/master/#options-cscale)
 
 一般视频看不出来？正常，首先人眼对亮度平面的敏感度远高于色度平面；其次，因为你没有特殊的母源作为参考。  
-[chroma-444.png](https://github.com/hooke007/mpv-lazy/blob/main/Temp/IMG/chroma-444.png) 当基准， [chroma-420.jpg](https://github.com/hooke007/mpv-lazy/blob/main/Temp/IMG/chroma-420.jpg) 是经过预处理的色度半采样成品，分别打开多个mpv空窗口，分别拖入进行对比。
+[chroma-444.png](https://github.com/hooke007/MPV_lazy/blob/obs/Temp/IMG/chroma-444.png) 当基准， [chroma-420.jpg](https://github.com/hooke007/MPV_lazy/blob/obs/Temp/IMG/chroma-420.jpg) 是经过预处理的色度半采样成品，分别打开多个mpv空窗口，分别拖入进行对比。
 
 在开始比较前，需要做以下准备：  
 - 在 **mpv.conf** 中设置 `image-display-duration=inf` 防止1秒读图后自动关闭
