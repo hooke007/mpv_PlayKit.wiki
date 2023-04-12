@@ -266,4 +266,4 @@ ab-loop-a,ab-loop-b,video-aspect-override
 我的简单测试结果 —— 从左上到右下分别是：无损源 bilinear catmull_rom KrigBilateral  
 在这个极端特例下KrigBilateral几乎完美的还原了损失的色彩，但在实际影片中的绝大多数场景下，除了nearest外几乎很难感知差异。  
 （所以在资源有限的情况下不要浪费性能在cscale上）  
-<img width=800 src="https://github.com/hooke007/mpv-lazy/blob/main/Temp/IMG/chroma-diff.png">
+<img width=800 src="https://github.com/hooke007/MPV_lazy/blob/obs/Temp/IMG/chroma-diff.png">
