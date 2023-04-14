@@ -65,7 +65,7 @@ clip.set_output()
 
 # 模块说明
 
-对应版本 0.0.5
+对应版本 0.0.7
 
 _带 `NV` 后缀的为nvidia显卡专用。各模块的 `input` 都是必填项，其它见各自的介绍。示例即默认值。_
 
@@ -282,6 +282,51 @@ RIFE_NV(input=clip, lt_d2k=False, sc_mode=1, fps_num=2, t_tta=False, ext_proc=Tr
 - `gpu_t` <1|2|3> 指定显卡线程数
 - `st_eng` 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（QVGA→DCI4K）
 - `ws_size` 大于0的整数。约束显存（MiB），静态引擎的最小值为128（动态引擎自动双倍），设为低于此数的值即为不限制
+
+***
+
+### SVP_LQ
+
+```
+SVP_LQ(input=clip, fps_in=23.976, fps_num=2, cpu=0, gpu=0)
+```
+
+补帧至固定整数倍。
+
+- `fps_in` 浮点值。指定输入源的帧率
+- `fps_num` <2|3|4> 补帧倍率
+- `cpu` <0|1> 是否只使用CPU，0为禁用
+- `gpu` <0|11|12|21> 指定显卡，0为排序一号
+
+***
+
+### SVP_STD
+
+```
+SVP_STD(input=clip, fps_in=False, fps_out=1, cpu=2, gpu=0)
+```
+
+补帧至任意帧率。
+
+- `fps_in` 浮点值。指定输入源的帧率
+- `fps_out` 浮点值。指定输出的帧率
+- `cpu` <0|1> 是否只使用CPU，0为禁用
+- `gpu` <0|11|12|21> 指定显卡，0为排序一号
+
+***
+
+### SVP_HQ
+
+```
+SVP_HQ(input=clip, fps_in=False, fps_dp=1, cpu=2, gpu=0)
+```
+
+补帧至60。
+
+- `fps_in` 浮点值。指定输入源的帧率
+- `fps_dp` 浮点值。指定显示器刷新率
+- `cpu` <0|1> 是否只使用CPU，0为禁用
+- `gpu` <0|11|12|21> 指定显卡，0为排序一号
 
 ***
 
