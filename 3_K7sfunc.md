@@ -1,5 +1,6 @@
+# K7sfunc
 
-# K7sfunc mpv专用的vs包装器
+mpv专用的vs包装器
 
 ### 主要特点
 
@@ -16,7 +17,8 @@
 ## 使用引导
 
 [k7sfunc.py](https://github.com/hooke007/MPV_lazy/blob/main/k7sfunc.py) 为常规的python脚本，下载后放入python path即可被自动读取。（以mpv-lazy的预设方式，放在 `python.exe` 同路径下即可）  
-执行完此步骤即视为“安装完毕”。
+执行完此步骤即视为“安装完毕”。  
+根据此包装器编写自己的滤镜组合脚本，然后通过mpv的 `vf=vapoursynth="X/path/to/test.vpy"` 启用它。
 
 ### 创建自定义vpy脚本
 
@@ -36,14 +38,17 @@ step03.set_output()
 from k7sfunc import FMT_CTRL, MVT_LQ
 ```
 
-第四行将 `video_in` （这是由mpv提供的）即视频，赋值给自己定义的变量 `step01` ;  
-第五行使用模块 `FMT_CTRL` （这是由K7sfunc导入的），处理 `step01` ，转换为常规的8位视频，并将结果赋值给 `step02` ;  
-第六行使用另一个模块 `MVT_LQ` （这也是由K7sfunc导入的），处理 `step02` ， `container_fps` `display_fps` （也都是由mpv提供的）分别表示源帧率和显示刷新率，即补帧到显示器的等值帧率，并将结果赋值给 `step03` ;  
+第四行将 `video_in` （这是由mpv提供的）即视频，赋值给自己定义的变量 `step01` ;
+
+第五行使用模块 `FMT_CTRL` （这是由K7sfunc导入的），处理 `step01` ，转换为常规的8位视频，并将结果赋值给 `step02` ;
+
+第六行使用另一个模块 `MVT_LQ` （这也是由K7sfunc导入的），处理 `step02` ， `container_fps` `display_fps` （也都是由mpv提供的）分别表示源帧率和显示刷新率，即补帧到显示器的等值帧率，并将结果赋值给 `step03` ;
+
 最后一行即输出 `step03` ，如果无误，即正常输出补帧后的视频。
 
 > TIPS:
 
-在向模块内传递参数的时候，可以省略为（示例）：
+在向模块内传递参数的时候，可以省略为（第六行的示例）：
 ```python
 step03 = MVT_LQ(step02, container_fps, display_fps)
 ```
@@ -68,6 +73,43 @@ clip.set_output()
 对应版本 0.0.7
 
 _带 `NV` 后缀的为nvidia显卡专用。各模块的 `input` 都是必填项，其它见各自的介绍。示例即默认值。_
+
+如需启用全部功能需要下载外部依赖，下方为全部依赖汇总。只需要指定模块的则只下载模块对应的依赖即可。
+<details>
+<summary>展开查看</summary>
+
+[Anime4KCPP](https://vsdb.top/plugins/anime4kcpp)  
+[akarin](https://vsdb.top/plugins/akarin)  
+[BM3DCUDA_RTC](https://vsdb.top/plugins/bm3dcuda_rtc)  
+[Bwdif](https://vsdb.top/plugins/bwdif)  
+[EEDI2CUDA](https://github.com/ruihe774/VapourSynth-EEDI2CUDA)  
+[FFT3DFilter](https://vsdb.top/plugins/fft3dfilter)  
+[fmtconv](https://vsdb.top/plugins/fmtc)  
+[KNLMeansCL](https://vsdb.top/plugins/knlm)  
+[libfftw3f-3.dll](http://fftw.org/install/windows.html)  
+[Miscellaneous_Filters](https://vsdb.top/plugins/misc)  
+[mvsfunc](https://vsdb.top/plugins/mvsfunc)  
+[MVTools](https://vsdb.top/plugins/mv)  
+[Neo_f3kdb](https://vsdb.top/plugins/neo_f3kdb)  
+[Neo_FFT3D](https://vsdb.top/plugins/neo_fft3d)  
+[nnedi3_resample](https://vsdb.top/plugins/nnedi3_resample)  
+[NNEDI3CL](https://vsdb.top/plugins/nnedi3cl)  
+[RemoveGrain](https://vsdb.top/plugins/rgvs)  
+[RIFE](https://vsdb.top/plugins/rife)  
+[TDeintMod](https://vsdb.top/plugins/tdm)  
+[TemporalSoften2](https://vsdb.top/plugins/focus2)  
+[TIVTC](https://vsdb.top/plugins/tivtc)  
+[SVPflow1](https://vsdb.top/plugins/svp1)  
+[SVPflow2](https://vsdb.top/plugins/svp2)  
+[VIVTC](https://vsdb.top/plugins/vivtc)  
+[VMAF](https://vsdb.top/plugins/vmaf)  
+[vs-nlm-ispc](https://github.com/AmusementClub/vs-nlm-ispc)  
+[vs-nlm-cuda](https://github.com/AmusementClub/vs-nlm-cuda)  
+[vsmlrt](https://github.com/AmusementClub/vs-mlrt)  
+[Yadifmod](https://vsdb.top/plugins/yadifmod)  
+[znedi3](https://vsdb.top/plugins/znedi3)  
+
+</details>
 
 ## 格式控制
 
@@ -123,6 +165,8 @@ FPS_CTRL(input=clip, fps_in=23.976, fps_max=32.0, fps_out=None, fps_ret=False)
 
 ### ACNET_STD
 
+> 所需依赖：[Anime4KCPP](https://vsdb.top/plugins/anime4kcpp)
+
 ```
 ACNET_STD(input=clip, nr=1, nr_lv=1, gpu=0, gpu_m="opencl")
 ```
@@ -137,6 +181,8 @@ ACNET_STD(input=clip, nr=1, nr_lv=1, gpu=0, gpu_m="opencl")
 ***
 
 ### CUGAN_NV
+
+> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```
 CUGAN_NV(input=clip, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
@@ -155,6 +201,8 @@ CUGAN_NV(input=clip, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_siz
 
 ### ESRGAN_NV
 
+> 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+
 ```
 ESRGAN_NV(input=clip, lt_hd=False, scale=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
 ```
@@ -172,6 +220,8 @@ ESRGAN_NV(input=clip, lt_hd=False, scale=-1, gpu=0, gpu_t=2, st_eng=False, ws_si
 
 ### NNEDI3_STD
 
+> 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [mvsfunc](https://vsdb.top/plugins/mvsfunc) + [nnedi3_resample](https://vsdb.top/plugins/nnedi3_resample) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [znedi3](https://vsdb.top/plugins/znedi3)
+
 ```
 NNEDI3_STD(input=clip, edi_nsize=4, edi_nns=3, cpu=True, gpu=-1)
 ```
@@ -186,6 +236,8 @@ NNEDI3_STD(input=clip, edi_nsize=4, edi_nns=3, cpu=True, gpu=-1)
 ***
 
 ### WAIFU_NV
+
+> 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```
 WAIFU_NV(input=clip, lt_hd=False, nr_lv=1, scale=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
@@ -209,6 +261,8 @@ WAIFU_NV(input=clip, lt_hd=False, nr_lv=1, scale=-1, gpu=0, gpu_t=2, st_eng=Fals
 
 ### MVT_LQ
 
+> 所需依赖：[MVTools](https://vsdb.top/plugins/mv)
+
 ```
 MVT_LQ(input=clip, fps_in=23.976, fps_out=59.940, recal=True, block=True)
 ```
@@ -224,6 +278,8 @@ MVT_LQ(input=clip, fps_in=23.976, fps_out=59.940, recal=True, block=True)
 
 ### MVT_STD
 
+> 所需依赖：[MVTools](https://vsdb.top/plugins/mv)
+
 ```
 MVT_STD(input=clip, fps_in=23.976, fps_out=59.940)
 ```
@@ -237,6 +293,8 @@ MVT_STD(input=clip, fps_in=23.976, fps_out=59.940)
 
 ### MVT_POT
 
+> 所需依赖：[MVTools](https://vsdb.top/plugins/mv)
+
 ```
 MVT_POT(input=clip, fps_in=23.976, fps_out=59.940)
 ```
@@ -249,6 +307,8 @@ MVT_POT(input=clip, fps_in=23.976, fps_out=59.940)
 ***
 
 ### RIFE_STD
+
+> 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [RIFE](https://vsdb.top/plugins/rife) + [VMAF](https://vsdb.top/plugins/vmaf)
 
 ```
 RIFE_STD(input=clip, sc_mode=1, stat_th=60.0, fps_num=2, fps_den=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
@@ -266,6 +326,8 @@ RIFE_STD(input=clip, sc_mode=1, stat_th=60.0, fps_num=2, fps_den=1, gpu=0, gpu_t
 ***
 
 ### RIFE_NV
+
+> 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```
 RIFE_NV(input=clip, lt_d2k=False, sc_mode=1, fps_num=2, t_tta=False, ext_proc=True, gpu=0, gpu_t=2)
@@ -287,6 +349,8 @@ RIFE_NV(input=clip, lt_d2k=False, sc_mode=1, fps_num=2, t_tta=False, ext_proc=Tr
 
 ### SVP_LQ
 
+> 所需依赖：[SVPflow1](https://vsdb.top/plugins/svp1) + [SVPflow2](https://vsdb.top/plugins/svp2)
+
 ```
 SVP_LQ(input=clip, fps_in=23.976, fps_num=2, cpu=0, gpu=0)
 ```
@@ -302,11 +366,13 @@ SVP_LQ(input=clip, fps_in=23.976, fps_num=2, cpu=0, gpu=0)
 
 ### SVP_STD
 
+> 所需依赖：[SVPflow1](https://vsdb.top/plugins/svp1) + [SVPflow2](https://vsdb.top/plugins/svp2)
+
 ```
 SVP_STD(input=clip, fps_in=False, fps_out=1, cpu=2, gpu=0)
 ```
 
-补帧至任意帧率。
+补帧至任意帧率（不支持VFR）。
 
 - `fps_in` 浮点值。指定输入源的帧率
 - `fps_out` 浮点值。指定输出的帧率
@@ -317,11 +383,13 @@ SVP_STD(input=clip, fps_in=False, fps_out=1, cpu=2, gpu=0)
 
 ### SVP_HQ
 
+> 所需依赖：[SVPflow1](https://vsdb.top/plugins/svp1) + [SVPflow2](https://vsdb.top/plugins/svp2)
+
 ```
 SVP_HQ(input=clip, fps_in=False, fps_dp=1, cpu=2, gpu=0)
 ```
 
-补帧至60。
+补帧至60（不支持VFR）。
 
 - `fps_in` 浮点值。指定输入源的帧率
 - `fps_dp` 浮点值。指定显示器刷新率
@@ -335,6 +403,8 @@ SVP_HQ(input=clip, fps_in=False, fps_dp=1, cpu=2, gpu=0)
 ***
 
 ### BM3D_NV
+
+> 所需依赖：[BM3DCUDA_RTC](https://vsdb.top/plugins/bm3dcuda_rtc)
 
 ```
 BM3D_NV(input=clip, nr_lv=[5,1,1], bs_ref=8, bs_out=7, gpu=0)
@@ -351,6 +421,8 @@ BM3D_NV(input=clip, nr_lv=[5,1,1], bs_ref=8, bs_out=7, gpu=0)
 
 ### CCD_STD
 
+> 所需依赖：[akarin](https://vsdb.top/plugins/akarin)
+
 ```
 CCD_STD(input=clip, nr_lv=20.0)
 ```
@@ -362,6 +434,8 @@ CCD_STD(input=clip, nr_lv=20.0)
 ***
 
 ### FFT3D_STD
+
+> 所需依赖：[FFT3DFilter](https://vsdb.top/plugins/fft3dfilter) + [libfftw3f-3.dll](http://fftw.org/install/windows.html) + [Neo_FFT3D](https://vsdb.top/plugins/neo_fft3d)
 
 ```
 FFT3D_STD(input=clip, mode=1, nr_lv=2.0, plane=[0], frame_bk=3, cpu_t=6)
@@ -378,6 +452,8 @@ FFT3D_STD(input=clip, mode=1, nr_lv=2.0, plane=[0], frame_bk=3, cpu_t=6)
 ***
 
 ### NLM_STD
+
+> 所需依赖：[KNLMeansCL](https://vsdb.top/plugins/knlm) + [RemoveGrain](https://vsdb.top/plugins/rgvs)[libfftw3f-3.dll] + [vs-nlm-ispc](https://github.com/AmusementClub/vs-nlm-ispc)
 
 ```
 NLM_STD(input=clip, blur_m=2, nlm_m=1, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0)
@@ -396,6 +472,8 @@ NLM_STD(input=clip, blur_m=2, nlm_m=1, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3
 ***
 
 ### NLM_NV
+
+> 所需依赖：[RemoveGrain](https://vsdb.top/plugins/rgvs)[libfftw3f-3.dll] + [vs-nlm-cuda](https://github.com/AmusementClub/vs-nlm-cuda)
 
 ```
 NLM_NV(input=clip, blur_m=2, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0, gpu_t=2)
@@ -419,6 +497,8 @@ NLM_NV(input=clip, blur_m=2, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0,
 
 ### AA_NV
 
+> 所需依赖：[EEDI2CUDA](https://github.com/ruihe774/VapourSynth-EEDI2CUDA)
+
 ```
 AA_NV(input=clip, plane=[0], gpu=-1, gpu_t=2)
 ```
@@ -432,6 +512,8 @@ AA_NV(input=clip, plane=[0], gpu=-1, gpu_t=2)
 ***
 
 ### DEBAND_STD
+
+> 所需依赖：[Neo_f3kdb](https://vsdb.top/plugins/neo_f3kdb)
 
 ```
 DEBAND_STD(input=clip, bd_range=15, bdy_rth=48, bdc_rth=48, grainy=48, grainc=48, spl_m=4, grain_dy=True, depth=8)
@@ -452,6 +534,8 @@ DEBAND_STD(input=clip, bd_range=15, bdy_rth=48, bdc_rth=48, grainy=48, grainc=48
 
 ### DEINT_STD
 
+> 所需依赖：[Bwdif](https://vsdb.top/plugins/bwdif) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [TDeintMod](https://vsdb.top/plugins/tdm) + [Yadifmod](https://vsdb.top/plugins/yadifmod) + [znedi3](https://vsdb.top/plugins/znedi3)
+
 ```
 DEINT_STD(input=clip, cpu=True, gpu=-1, deint_m=1)
 ```
@@ -466,6 +550,8 @@ DEINT_STD(input=clip, cpu=True, gpu=-1, deint_m=1)
 
 ### IVTC_STD
 
+> 所需依赖：[TIVTC](https://vsdb.top/plugins/tivtc) + [VIVTC](https://vsdb.top/plugins/vivtc)
+
 ```
 IVTC_STD(input=clip, fps_in=23.976, ivtc_m=1)
 ```
@@ -479,6 +565,8 @@ IVTC_STD(input=clip, fps_in=23.976, ivtc_m=1)
 
 ### STAB_STD
 
+> 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [RemoveGrain](https://vsdb.top/plugins/rgvs) + [TemporalSoften2](https://vsdb.top/plugins/focus2)
+
 ```
 STAB_STD(input=clip)
 ```
@@ -488,6 +576,8 @@ STAB_STD(input=clip)
 ***
 
 ### STAB_HQ
+
+> 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [RemoveGrain](https://vsdb.top/plugins/rgvs)
 
 ```
 STAB_HQ(input=clip)
