@@ -155,7 +155,7 @@ FPS_CTRL(input=clip, fps_in=23.976, fps_max=32.0, fps_out=None, fps_ret=False)
 - `fps_in` 浮点值。指定输入源的帧率
 - `fps_max` 浮点值。指定检测的最大帧率
 - `fps_out` （可选）浮点值
-- `fps_ret` （可选）浮点值。当为 `True` 时，中断后续执行。否则转换输入源到 `fps_out` 指定的帧率，如果 `fps_out` 未填写则使用 `fps_max` 的值
+- `fps_ret` 当为 `True` 时，中断后续执行。否则转换输入源到 `fps_out` 指定的帧率，如果 `fps_out` 未填写则使用 `fps_max` 的值
 
 ***
 
