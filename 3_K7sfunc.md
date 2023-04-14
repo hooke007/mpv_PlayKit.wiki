@@ -453,7 +453,7 @@ FFT3D_STD(input=clip, mode=1, nr_lv=2.0, plane=[0], frame_bk=3, cpu_t=6)
 
 ### NLM_STD
 
-> 所需依赖：[KNLMeansCL](https://vsdb.top/plugins/knlm) + [RemoveGrain](https://vsdb.top/plugins/rgvs)[libfftw3f-3.dll] + [vs-nlm-ispc](https://github.com/AmusementClub/vs-nlm-ispc)
+> 所需依赖：[KNLMeansCL](https://vsdb.top/plugins/knlm) + [RemoveGrain](https://vsdb.top/plugins/rgvs) + [vs-nlm-ispc](https://github.com/AmusementClub/vs-nlm-ispc)
 
 ```
 NLM_STD(input=clip, blur_m=2, nlm_m=1, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0)
@@ -473,7 +473,7 @@ NLM_STD(input=clip, blur_m=2, nlm_m=1, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3
 
 ### NLM_NV
 
-> 所需依赖：[RemoveGrain](https://vsdb.top/plugins/rgvs)[libfftw3f-3.dll] + [vs-nlm-cuda](https://github.com/AmusementClub/vs-nlm-cuda)
+> 所需依赖：[RemoveGrain](https://vsdb.top/plugins/rgvs) + [vs-nlm-cuda](https://github.com/AmusementClub/vs-nlm-cuda)
 
 ```
 NLM_NV(input=clip, blur_m=2, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0, gpu_t=2)
