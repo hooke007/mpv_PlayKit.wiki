@@ -72,6 +72,8 @@ clip = MVT_LQ(clip, fps_in=container_fps, fps_out=display_fps)
 clip.set_output()
 ```
 
+更多示例可参考[仓库内的vpy脚本](https://github.com/hooke007/MPV_lazy/tree/main/portable_config/vs)
+
 # 模块说明
 
 对应版本 0.0.7
