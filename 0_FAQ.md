@@ -146,6 +146,14 @@ gpu-context=d3d11
 直通（透传）是指交给显示设备处理映射；  
 移除掉 `[HDR-direct]` 这个profile中的 --target-peak 参数即可
 
+## 高级字幕的异常拉伸
+
+通常仅发生在ASS/SSA字幕上。  
+在 mpv.conf 中使用以下的参数
+```ini
+sub-ass-vsfilter-blur-compat=no
+```
+
 ## 复杂特效字幕部分掉帧
 
 通常仅发生在ASS/SSA字幕上。
