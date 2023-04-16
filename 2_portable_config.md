@@ -1,3 +1,5 @@
+# 主设置文件夹（便携式）
+
 _点击段标题右侧的emoji可跳转到对应的文件夹_
 
 ### 主设置目录 [🔗](https://github.com/hooke007/MPV_lazy/tree/main/portable_config)
