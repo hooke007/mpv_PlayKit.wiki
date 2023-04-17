@@ -212,7 +212,7 @@ CUGAN_NV(input=clip, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_siz
 > 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```
-ESRGAN_NV(input=clip, lt_hd=False, scale=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
+ESRGAN_NV(input=clip, lt_hd=False, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
 ```
 
 用 Real-ESRGAN (realesr-animevideov3) 固定放大整数倍（只适合Anime风格）。
@@ -250,7 +250,7 @@ NNEDI3_STD(input=clip, ext_proc=True, edi_nsize=4, edi_nns=3, cpu=True, gpu=-1)
 > 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```
-WAIFU_NV(input=clip, lt_hd=False, nr_lv=1, scale=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
+WAIFU_NV(input=clip, lt_hd=False, nr_lv=1, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
 ```
 
 用 waifu2x (upconv_7_anime_style_art_rgb) 固定放大整数倍（只适合Anime风格）。
