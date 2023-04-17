@@ -76,19 +76,20 @@ clip.set_output()
 
 # 模块说明
 
-对应版本 0.0.7
+对应版本 0.0.8
 
 _带 `NV` 后缀的为nvidia显卡专用。各模块的 `input` 都是必填项，其它见各自的介绍。示例即默认值。_
 
-如需启用全部功能需要下载外部依赖，下方为全部依赖汇总。只需要指定模块的则只下载模块对应的依赖即可。
+如需启用全部功能需要下载外部依赖。只需要指定模块的则只下载模块对应的依赖即可。
 <details>
-<summary>展开查看</summary>
+<summary>全部依赖汇总 展开查看</summary>
 
 [Anime4KCPP](https://vsdb.top/plugins/anime4kcpp)  
 [akarin](https://vsdb.top/plugins/akarin)  
 [BM3DCUDA_RTC](https://vsdb.top/plugins/bm3dcuda_rtc)  
 [Bwdif](https://vsdb.top/plugins/bwdif)  
 [EEDI2CUDA](https://github.com/ruihe774/VapourSynth-EEDI2CUDA)  
+[EEDI3](https://vsdb.top/plugins/eedi3m)
 [FFT3DFilter](https://vsdb.top/plugins/fft3dfilter)  
 [fmtconv](https://vsdb.top/plugins/fmtc)  
 [KNLMeansCL](https://vsdb.top/plugins/knlm)  
@@ -177,7 +178,8 @@ FPS_CTRL(input=clip, fps_in=23.976, fps_max=32.0, fps_out=None, fps_ret=False)
 ACNET_STD(input=clip, nr=1, nr_lv=1, gpu=0, gpu_m="opencl")
 ```
 
-固定放大两倍，附带降噪（只适合Anime风格）。
+使用acnet算法固定放大两倍，附带降噪（只适合Anime风格）。  
+追求速度应使用着色器版本，例如 ACNet_HDN_L1.glsl
 
 - `nr` <0|1> 是否降噪，0为禁用
 - `nr_lv` <1|2|3> 降噪强度
@@ -194,7 +196,7 @@ ACNET_STD(input=clip, nr=1, nr_lv=1, gpu=0, gpu_m="opencl")
 CUGAN_NV(input=clip, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
 ```
 
-固定放大两倍，附带降噪（只适合Anime风格）。
+用 Real-CUGAN (pro) 固定放大两倍，附带降噪（只适合Anime风格）。
 
 - `lt_hd` 是否对超过HD分辨率（720P）的源进行处理
 - `nr_lv` <-1|0|3> 降噪强度，-1为不降噪
@@ -213,7 +215,7 @@ CUGAN_NV(input=clip, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_siz
 ESRGAN_NV(input=clip, lt_hd=False, scale=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
 ```
 
-固定放大整数倍（只适合Anime风格）。
+用 Real-ESRGAN (realesr-animevideov3) 固定放大整数倍（只适合Anime风格）。
 
 - `lt_hd` 是否对超过HD分辨率（720P）的源进行处理
 - `scale` <1|2> 放大倍率，1为不放大
@@ -229,11 +231,13 @@ ESRGAN_NV(input=clip, lt_hd=False, scale=-1, gpu=0, gpu_t=2, st_eng=False, ws_si
 > 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [mvsfunc](https://vsdb.top/plugins/mvsfunc) + [nnedi3_resample](https://vsdb.top/plugins/nnedi3_resample) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [znedi3](https://vsdb.top/plugins/znedi3)
 
 ```
-NNEDI3_STD(input=clip, edi_nsize=4, edi_nns=3, cpu=True, gpu=-1)
+NNEDI3_STD(input=clip, ext_proc=True, edi_nsize=4, edi_nns=3, cpu=True, gpu=-1)
 ```
 
-固定放大两倍。
+用nnedi3算法固定放大两倍。  
+追求速度应使用着色器版本，例如 nnedi3_nns128_win8x4.glsl
 
+- `ext_proc` 是否使用外部的格式转换处理（提速）
 - `edi_nsize` <0|4> 分别对应 8x6 8x4
 - `edi_nns` <2|3|4> 分别对应 64 128 256
 - `cpu` 使用cpu还是gpu
@@ -249,7 +253,7 @@ NNEDI3_STD(input=clip, edi_nsize=4, edi_nns=3, cpu=True, gpu=-1)
 WAIFU_NV(input=clip, lt_hd=False, nr_lv=1, scale=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
 ```
 
-固定放大整数倍（只适合Anime风格）。
+用 waifu2x (upconv_7_anime_style_art_rgb) 固定放大整数倍（只适合Anime风格）。
 
 - `lt_hd` 是否对超过HD分辨率（720P）的源进行处理
 - `nr_lv` <-1|0|1|2|3> 降噪强度，-1为不降噪
@@ -305,7 +309,7 @@ MVT_STD(input=clip, fps_in=23.976, fps_out=59.940)
 MVT_POT(input=clip, fps_in=23.976, fps_out=59.940)
 ```
 
-补帧至任意帧率（不支持VFR）。
+用mvtools的block或flow模式补帧至任意帧率（不支持VFR；移植自Potplayer）。
 
 - `fps_in` 浮点值。指定输入源的帧率
 - `fps_out` 浮点值。指定输出帧率
@@ -320,7 +324,7 @@ MVT_POT(input=clip, fps_in=23.976, fps_out=59.940)
 RIFE_STD(input=clip, sc_mode=1, stat_th=60.0, fps_num=2, fps_den=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
 ```
 
-补帧至任意倍率。
+用 rife v4.6 补帧至任意倍率。
 
 - `sc_mode` <0|1|2> 场景切换检测的模式，0为禁用
 - `stat_th` 浮点值。静止帧的检测阈值，不对该类帧进行补偿计算
@@ -339,7 +343,7 @@ RIFE_STD(input=clip, sc_mode=1, stat_th=60.0, fps_num=2, fps_den=1, gpu=0, gpu_t
 RIFE_NV(input=clip, lt_d2k=False, sc_mode=1, fps_num=2, t_tta=False, ext_proc=True, gpu=0, gpu_t=2)
 ```
 
-补帧至固定整数倍。
+用 rife v4.6 补帧至固定整数倍。
 
 - `lt_d2k` 是否对超过DCI2K分辨率的源进行补帧
 - `sc_mode` <0|1|2> 场景切换检测的模式，0为禁用
@@ -361,7 +365,7 @@ RIFE_NV(input=clip, lt_d2k=False, sc_mode=1, fps_num=2, t_tta=False, ext_proc=Tr
 SVP_LQ(input=clip, fps_in=23.976, fps_num=2, cpu=0, gpu=0)
 ```
 
-补帧至固定整数倍。
+用svpflow算法（修改自mvtools的flow模式）补帧至固定整数倍。
 
 - `fps_in` 浮点值。指定输入源的帧率
 - `fps_num` <2|3|4> 补帧倍率
@@ -378,7 +382,7 @@ SVP_LQ(input=clip, fps_in=23.976, fps_num=2, cpu=0, gpu=0)
 SVP_STD(input=clip, fps_in=False, fps_out=1, cpu=2, gpu=0)
 ```
 
-补帧至任意帧率（不支持VFR）。
+用svpflow算法（修改自mvtools的flow模式）补帧至任意帧率（不支持VFR）。
 
 - `fps_in` 浮点值。指定输入源的帧率
 - `fps_out` 浮点值。指定输出的帧率
@@ -395,7 +399,7 @@ SVP_STD(input=clip, fps_in=False, fps_out=1, cpu=2, gpu=0)
 SVP_HQ(input=clip, fps_in=False, fps_dp=1, cpu=2, gpu=0)
 ```
 
-补帧至60（不支持VFR）。
+用svpflow算法（修改自mvtools的flow模式）补帧至60（不支持VFR；移植自 [natural-harmonia-gropius](https://github.com/natural-harmonia-gropius) 的旧脚本）。
 
 - `fps_in` 浮点值。指定输入源的帧率
 - `fps_dp` 浮点值。指定显示器刷新率
@@ -416,7 +420,7 @@ SVP_HQ(input=clip, fps_in=False, fps_dp=1, cpu=2, gpu=0)
 BM3D_NV(input=clip, nr_lv=[5,1,1], bs_ref=8, bs_out=7, gpu=0)
 ```
 
-降噪。
+用bm3d算法降噪。
 
 - `nr_lv` 整数组。每平面的降噪强度
 - `bs_ref` <1|2|3|4|5|6|7|8> 参考帧的block_step
@@ -447,7 +451,7 @@ CCD_STD(input=clip, nr_lv=20.0)
 FFT3D_STD(input=clip, mode=1, nr_lv=2.0, plane=[0], frame_bk=3, cpu_t=6)
 ```
 
-降噪。
+用fft3d算法降噪。
 
 - `mode` <1|2> fft3d内核，分别对应 FFT3DFilter Neo-FFT3D
 - `nr_lv` 浮点值。降噪强度
@@ -465,7 +469,8 @@ FFT3D_STD(input=clip, mode=1, nr_lv=2.0, plane=[0], frame_bk=3, cpu_t=6)
 NLM_STD(input=clip, blur_m=2, nlm_m=1, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0)
 ```
 
-降噪。
+用NL-means算法降噪。  
+追求速度应使用着色器版本，例如 ../shaders/nlmeans.glsl
 
 - `blur_m` <0|1|2> 分离模式。0为不使用
 - `nlm_m` <1|2> 降噪核心，分别对应 OpenCL cpu
@@ -485,7 +490,8 @@ NLM_STD(input=clip, blur_m=2, nlm_m=1, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3
 NLM_NV(input=clip, blur_m=2, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0, gpu_t=2)
 ```
 
-降噪。
+用NL-means算法降噪。  
+追求速度应使用着色器版本，例如 ../shaders/nlmeans.glsl
 
 - `blur_m` <0|1|2> 分离模式。0为不使用
 - `frame_num` 整数。降噪帧数
@@ -509,7 +515,7 @@ NLM_NV(input=clip, blur_m=2, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0,
 AA_NV(input=clip, plane=[0], gpu=-1, gpu_t=2)
 ```
 
-抗锯齿。（存在问题：不能跳转，不可撤销。）
+用eedi2算法抗锯齿。（存在问题：不能跳转，不可撤销。）
 
 - `plane` 整数组。抗锯齿处理的平面，全平面即 `[0, 1, 2]`
 - `gpu` <-1|0|1|2> 指定显卡，0为排序一号，-1为自动
@@ -525,7 +531,7 @@ AA_NV(input=clip, plane=[0], gpu=-1, gpu_t=2)
 DEBAND_STD(input=clip, bd_range=15, bdy_rth=48, bdc_rth=48, grainy=48, grainc=48, spl_m=4, grain_dy=True, depth=8)
 ```
 
-去色带。
+用f3kdb算法去色带。
 
 - `bd_range` 整数。色带检测范围
 - `bdy_rth` 整数。色带检测阈值 —— Y平面
@@ -540,15 +546,15 @@ DEBAND_STD(input=clip, bd_range=15, bdy_rth=48, bdc_rth=48, grainy=48, grainc=48
 
 ### DEINT_STD
 
-> 所需依赖：[Bwdif](https://vsdb.top/plugins/bwdif) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [TDeintMod](https://vsdb.top/plugins/tdm) + [Yadifmod](https://vsdb.top/plugins/yadifmod) + [znedi3](https://vsdb.top/plugins/znedi3)
+> 所需依赖：[Bwdif](https://vsdb.top/plugins/bwdif) + [EEDI3](https://vsdb.top/plugins/eedi3m) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [TDeintMod](https://vsdb.top/plugins/tdm) + [Yadifmod](https://vsdb.top/plugins/yadifmod) + [znedi3](https://vsdb.top/plugins/znedi3)
 
 ```
-DEINT_STD(input=clip, cpu=True, gpu=-1, deint_m=1)
+DEINT_STD(input=clip, ref_m=1, gpu=-1, deint_m=1)
 ```
 
-反交错。
+反交错。输出帧率为双倍
 
-- `cpu` 使用cpu还是gpu
+- `ref_m` <1|2|3> 参考模式，分别对应 nnedi3(cpu) nnedi3(opencl) eedi3(opencl)
 - `gpu` <-1|0|1|2> 指定显卡，0为排序一号，-1为自动
 - `deint_m` <1|2|3> 去隔行的执行核心，分别对应 bwdif yadifmod tdm
 
@@ -562,7 +568,7 @@ DEINT_STD(input=clip, cpu=True, gpu=-1, deint_m=1)
 IVTC_STD(input=clip, fps_in=23.976, ivtc_m=1)
 ```
 
-反转错误的帧率变换（仅限25/30帧）。
+反转错误的帧率变换（仅限伪25/30帧转24帧）。
 
 - `fps_in` 浮点值。指定输入源的帧率
 - `ivtc_m` <1|2> ivtc模式
@@ -577,7 +583,7 @@ IVTC_STD(input=clip, fps_in=23.976, ivtc_m=1)
 STAB_STD(input=clip)
 ```
 
-镜头防抖
+镜头防抖（此类问题常见于胶片转录作品）
 
 ***
 
@@ -589,6 +595,6 @@ STAB_STD(input=clip)
 STAB_HQ(input=clip)
 ```
 
-镜头防抖
+镜头防抖（此类问题常见于胶片转录作品）
 
 ***
