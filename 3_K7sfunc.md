@@ -212,13 +212,14 @@ CUGAN_NV(input=clip, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_siz
 > 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```
-ESRGAN_NV(input=clip, lt_hd=False, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
+ESRGAN_NV(input=clip, lt_hd=False, model=3, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
 ```
 
-用 Real-ESRGAN (realesr-animevideov3) 固定放大整数倍（只适合Anime风格）。
+用 Real-ESRGAN 固定放大整数倍（只适合Anime风格）。
 
 - `lt_hd` 是否对超过HD分辨率（720P）的源进行处理
-- `scale` <1|2> 放大倍率，1为不放大
+- `model` <2|3|4|5|6|7> 使用的模型，2为realesr-animevideov3，3-7对应janai的最小至最大型号
+- `scale` <1|2|3|4> 放大倍率，1为不放大。animevideov3模型原生放大4倍，janai模型原生放大2倍
 - `gpu` <0|1|2> 指定显卡，0为排序一号
 - `gpu_t` <1|2|3> 指定显卡线程数
 - `st_eng` 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K）
@@ -257,7 +258,7 @@ WAIFU_NV(input=clip, lt_hd=False, nr_lv=1, scale=2, gpu=0, gpu_t=2, st_eng=False
 
 - `lt_hd` 是否对超过HD分辨率（720P）的源进行处理
 - `nr_lv` <-1|0|1|2|3> 降噪强度，-1为不降噪
-- `scale` <1|2|3|4> 放大倍率，1为不放大
+- `scale` <1|2|3|4> 放大倍率，1为不放大，原生放大倍率为2倍
 - `gpu` <0|1|2> 指定显卡，0为排序一号
 - `gpu_t` <1|2|3> 指定显卡线程数
 - `st_eng` 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K）
