@@ -138,25 +138,17 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 **🔺[K7sfunc](https://github.com/hooke007/MPV_lazy/blob/main/k7sfunc.py) 是下列脚本的共用依赖！！！**
 | vpy脚本 | 应用场景 | 所需依赖 |
 | --- | --- | --- |
-| acnet_2x | 经典的anime4k09和ACNet算法 | [Anime4KCPP](https://vsdb.top/plugins/anime4kcpp) |
 | bm3d_cuda | 位于最好的降噪算法梯队，复杂且高开销 | [BM3DCUDA_RTC](https://vsdb.top/plugins/bm3dcuda_rtc) |
 | ccd_std | 降低彩噪 | [akarin](https://vsdb.top/plugins/akarin) |
-| deint_std | 去隔行扫描//反交错 | [znedi3](https://vsdb.top/plugins/znedi3) [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl)<br>[TDeintMod](https://vsdb.top/plugins/tdm) [Yadifmod](https://vsdb.top/plugins/yadifmod) [Bwdif](https://vsdb.top/plugins/bwdif) |
-| eedi2_aa_cuda | 抗锯齿 | [EEDI2CUDA](https://github.com/ruihe774/VapourSynth-EEDI2CUDA) |
-| f3kdb_std | 去色带 | [Neo_f3kdb](https://vsdb.top/plugins/neo_f3kdb) |
-| fft3d_std | 降噪 | [libfftw3f-3.dll](http://fftw.org/install/windows.html)<br>[FFT3DFilter](https://vsdb.top/plugins/fft3dfilter) [Neo_FFT3D](https://vsdb.top/plugins/neo_fft3d) |
 | ivtc_std | 修改帧率 | [TIVTC](https://vsdb.top/plugins/tivtc) [VIVTC](https://vsdb.top/plugins/vivtc) |
-| mvtools_2x<br>mvtools_std<br>mvtools_Pot | 运动补偿//补帧 | [MVTools](https://vsdb.top/plugins/mv) |
+| mvtools_2x<br>mvtools_std | 运动补偿//补帧 | [MVTools](https://vsdb.top/plugins/mv) |
 | nlmeans_std | 保护边缘的非局部平均降噪 | [RemoveGrain](https://vsdb.top/plugins/rgvs)<br>[KNLMeansCL](https://vsdb.top/plugins/knlm) [vs-nlm-ispc](https://github.com/AmusementClub/vs-nlm-ispc) |
 | nlmeans_cuda | 保护边缘的非局部平均降噪 | [RemoveGrain](https://vsdb.top/plugins/rgvs)<br>[vs-nlm-cuda](https://github.com/AmusementClub/vs-nlm-cuda) |
-| nnedi3_2x | 放大 | [mvsfunc](https://vsdb.top/plugins/mvsfunc) [nnedi3_resample](https://vsdb.top/plugins/nnedi3_resample)<br>[fmtconv](https://vsdb.top/plugins/fmtc)<br>[znedi3](https://vsdb.top/plugins/znedi3) [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) |
 | realcugan_cuda | 放大//降噪（开销超级大） | [vsmlrt](https://github.com/AmusementClub/vs-mlrt) |
 | realesrgan_cuda | 放大//降噪（开销极大） | [fmtconv](https://vsdb.top/plugins/fmtc)<br>[vsmlrt](https://github.com/AmusementClub/vs-mlrt) |
 | rife_2x<br>rife_std | 运动补偿//补帧（效果好但开销很大） | [Miscellaneous_Filters](https://vsdb.top/plugins/misc) [MVTools](https://vsdb.top/plugins/mv)<br>[RIFE](https://vsdb.top/plugins/rife)<br>[VMAF](https://vsdb.top/plugins/vmaf) |
 | rife_cuda | 运动补偿//补帧（效果好但开销较大） | [Miscellaneous_Filters](https://vsdb.top/plugins/misc) [MVTools](https://vsdb.top/plugins/mv)<br>[vsmlrt](https://github.com/AmusementClub/vs-mlrt) |
-| stab_high | 镜头防抖 | [Miscellaneous_Filters](https://vsdb.top/plugins/misc)<br>[MVTools](https://vsdb.top/plugins/mv)<br>[RemoveGrain](https://vsdb.top/plugins/rgvs) |
-| stab_std_obs | 镜头防抖 | [Miscellaneous_Filters](https://vsdb.top/plugins/misc)<br>[MVTools](https://vsdb.top/plugins/mv)<br>[RemoveGrain](https://vsdb.top/plugins/rgvs)<br>[TemporalSoften2](https://vsdb.top/plugins/focus2) |
-| svpflow_2x<br>svpflow_std<br>svpflow_Starlight | 运动补偿//补帧 | [SVPflow](https://vsdb.top/plugins/svp1) [SVPflow](https://vsdb.top/plugins/svp2) |
+| svpflow_2x<br>svpflow_Starlight | 运动补偿//补帧 | [SVPflow](https://vsdb.top/plugins/svp1) [SVPflow](https://vsdb.top/plugins/svp2) |
 | waifu2x_cuda | 放大//降噪（开销非常大） | [fmtconv](https://vsdb.top/plugins/fmtc)<br>[vsmlrt](https://github.com/AmusementClub/vs-mlrt) |
 
 追加关联文档：
