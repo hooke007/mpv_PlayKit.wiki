@@ -135,7 +135,7 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 
 打开脚本文件查看并编辑 “**用户选项**” 的参数以适配机器。
 
-**🔺[K7sfunc](https://github.com/hooke007/MPV_lazy/blob/main/k7sfunc.py) 是下列脚本的共用依赖！！！**
+**🔺[K7sfunc](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc) 是下列脚本的共用依赖！！！**
 | vpy脚本 | 应用场景 | 所需依赖 |
 | --- | --- | --- |
 | bm3d_cuda | 位于最好的降噪算法梯队，复杂且高开销 | [BM3DCUDA_RTC](https://vsdb.top/plugins/bm3dcuda_rtc) |
