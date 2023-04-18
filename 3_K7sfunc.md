@@ -32,7 +32,7 @@ import vapoursynth as vs
 from vapoursynth import core
 from k7sfunc import *
 step01 = video_in
-step02 = FMT_CTRL(input=step01, fmt_pix=vs.YUV420P8)
+step02 = FMT_CTRL(input=step01, fmt_pix=1)
 step03 = MVT_LQ(input=step02, fps_in=container_fps, fps_out=display_fps)
 step03.set_output()
 ```
@@ -67,7 +67,7 @@ import vapoursynth as vs
 from vapoursynth import core
 from k7sfunc import *
 clip = video_in
-clip = FMT_CTRL(clip, fmt_pix=vs.YUV420P8)
+clip = FMT_CTRL(clip, fmt_pix=1)
 clip = MVT_LQ(clip, fps_in=container_fps, fps_out=display_fps)
 clip.set_output()
 ```
@@ -125,14 +125,14 @@ _带 `NV` 后缀的为nvidia显卡专用。各模块的 `input` 都是必填项�
 ### FMT_CTRL
 
 ```
-FMT_CTRL(input=clip, h_max=None, h_ret=False, fmt_pix=None)
+FMT_CTRL(input=clip, h_max=None, h_ret=False, fmt_pix=0)
 ```
 
 用于检测或限制尺寸、像素格式。
 
 - `h_max` （可选）整数值。如果填写则表示检测的最大高度
 - `h_ret` 当为 `True` 时，中断后续执行。否则转换输入源到 `h_max` 指定的高度
-- `fmt_pix` （可选）填写vs的像素格式，例如 vs.YUV420P8。如果填写则转换输入源到指定的格式
+- `fmt_pix` <0|1|2|3> vs的像素格式，0表示自动，其它几个值分别对应 yuv420p8 yuv420p10 yuv444p16
 
 P.S. 还可以简易的使用 `FMT_CTRL(input=clip)` 来只确保输入源限制在YUV10位内
 
@@ -218,7 +218,7 @@ ESRGAN_NV(input=clip, lt_hd=False, model=3, scale=2, gpu=0, gpu_t=2, st_eng=Fals
 用 Real-ESRGAN 固定放大整数倍（只适合Anime风格）。
 
 - `lt_hd` 是否对超过HD分辨率（720P）的源进行处理
-- `model` <2|3|4|5|6|7> 使用的模型，2为realesr-animevideov3，3-7对应janai的最小至最大型号
+- `model` <2|3|4|5> 使用的模型，2为realesr-animevideov3，3为janai的最快型号，4为janai最好质量的标准型号，5为janai最好质量的锐利型号
 - `scale` <1|2|3|4> 放大倍率，1为不放大。animevideov3模型原生放大4倍，janai模型原生放大2倍
 - `gpu` <0|1|2> 指定显卡，0为排序一号
 - `gpu_t` <1|2|3> 指定显卡线程数
