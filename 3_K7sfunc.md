@@ -134,7 +134,7 @@ FMT_CTRL(input=clip, h_max=None, h_ret=False, fmt_pix=0, vs_t=?)
 用于检测或限制尺寸、像素格式。
 
 - `h_max` （可选）整数值。如果填写则表示检测的最大高度
-- `h_ret` 当为 `True` 时，中断后续执行。否则转换输入源到 `h_max` 指定的高度
+- `h_ret` <True|False> 当为 `True` 时，中断后续执行。否则转换输入源到 `h_max` 指定的高度
 - `fmt_pix` <0|1|2|3> vs的像素格式，0表示自动，其它几个值分别对应 yuv420p8 yuv420p10 yuv444p16
 
 P.S. 还可以简易的使用 `FMT_CTRL(input=clip)` 来只确保输入源限制在YUV10位内
@@ -165,7 +165,7 @@ FPS_CTRL(input=clip, fps_in=23.976, fps_max=32.0, fps_out=None, fps_ret=False, v
 - `fps_in` 浮点值。指定输入源的帧率
 - `fps_max` 浮点值。指定检测的最大帧率
 - `fps_out` （可选）浮点值
-- `fps_ret` 当为 `True` 时，中断后续执行。否则转换输入源到 `fps_out` 指定的帧率，如果 `fps_out` 未填写则使用 `fps_max` 的值
+- `fps_ret` <True|False> 当为 `True` 时，中断后续执行。否则转换输入源到 `fps_out` 指定的帧率，如果 `fps_out` 未填写则使用 `fps_max` 的值
 
 ***
 
@@ -201,11 +201,11 @@ CUGAN_NV(input=clip, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_siz
 
 用 Real-CUGAN (pro) 固定放大两倍，附带降噪（只适合Anime风格）。
 
-- `lt_hd` 是否对超过HD分辨率（720P）的源进行处理
+- `lt_hd` <True|False> 是否对超过HD分辨率（720P）的源进行处理
 - `nr_lv` <-1|0|3> 降噪强度，-1为不降噪
 - `gpu` <0|1|2> 指定显卡，0为排序一号
 - `gpu_t` <1|2|3> 指定显卡线程数
-- `st_eng` 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K）
+- `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K）
 - `ws_size` 大于0的整数。约束显存（MiB），静态引擎的最小值为128（动态引擎自动双倍），设为低于此数的值即为不限制
 
 ***
@@ -215,17 +215,17 @@ CUGAN_NV(input=clip, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_siz
 > 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-ESRGAN_NV(input=clip, lt_hd=False, model=3, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+ESRGAN_NV(input=clip, lt_hd=False, model=5000, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
 用 Real-ESRGAN 固定放大整数倍（只适合Anime风格）。
 
-- `lt_hd` 是否对超过HD分辨率（720P）的源进行处理
-- `model` <2|3|4|5> 使用的模型，2为realesr-animevideov3，3为janai的最快型号，4为janai最好质量的标准型号，5为janai最好质量的锐利型号
+- `lt_hd` <True|False> 是否对超过HD分辨率（720P）的源进行处理
+- `model` <2|5000|5001|5002|5003|5004> 使用的模型，2为realesr-animevideov3，5000-5004分别为janai的最快和最好质量型号
 - `scale` <1|2|3|4> 放大倍率，1为不放大。animevideov3模型原生放大4倍，janai模型原生放大2倍
 - `gpu` <0|1|2> 指定显卡，0为排序一号
 - `gpu_t` <1|2|3> 指定显卡线程数
-- `st_eng` 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K）
+- `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K）
 - `ws_size` 大于0的整数。约束显存（MiB），静态引擎的最小值为128（动态引擎自动双倍），设为低于此数的值即为不限制
 
 ***
@@ -241,10 +241,10 @@ NNEDI3_STD(input=clip, ext_proc=True, edi_nsize=4, edi_nns=3, cpu=True, gpu=-1, 
 用nnedi3算法固定放大两倍。  
 追求速度应使用着色器版本，例如 nnedi3_nns128_win8x4.glsl
 
-- `ext_proc` 是否使用外部的格式转换处理（提速）
+- `ext_proc` <True|False> 是否使用外部的格式转换处理（提速）
 - `edi_nsize` <0|4> 分别对应 8x6 8x4
 - `edi_nns` <2|3|4> 分别对应 64 128 256
-- `cpu` 使用cpu还是gpu
+- `cpu` <True|False> 使用cpu还是gpu
 - `gpu` <-1|0|1|2> 指定显卡，0为排序一号，-1为自动
 
 ***
@@ -259,12 +259,12 @@ WAIFU_NV(input=clip, lt_hd=False, nr_lv=1, scale=2, gpu=0, gpu_t=2, st_eng=False
 
 用 waifu2x (upconv_7_anime_style_art_rgb) 固定放大整数倍（只适合Anime风格）。
 
-- `lt_hd` 是否对超过HD分辨率（720P）的源进行处理
+- `lt_hd` <True|False> 是否对超过HD分辨率（720P）的源进行处理
 - `nr_lv` <-1|0|1|2|3> 降噪强度，-1为不降噪
 - `scale` <1|2|3|4> 放大倍率，1为不放大，原生放大倍率为2倍
 - `gpu` <0|1|2> 指定显卡，0为排序一号
 - `gpu_t` <1|2|3> 指定显卡线程数
-- `st_eng` 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K）
+- `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K）
 - `ws_size` 大于0的整数。约束显存（MiB），静态引擎的最小值为128（动态引擎自动双倍），设为低于此数的值即为不限制
 
 ***
@@ -285,8 +285,8 @@ MVT_LQ(input=clip, fps_in=23.976, fps_out=59.940, recal=True, block=True, vs_t=?
 
 - `fps_in` 浮点值。指定输入源的帧率
 - `fps_out` 浮点值。指定输出帧率
-- `recal` 是否使用二次分析
-- `block` 是否使用Block模式
+- `recal` <True|False> 是否使用二次分析
+- `block` <True|False> 是否使用Block模式
 
 ***
 
@@ -349,14 +349,14 @@ RIFE_NV(input=clip, lt_d2k=False, sc_mode=1, fps_num=2, t_tta=False, ext_proc=Tr
 
 用 rife v4.6 补帧至固定整数倍。
 
-- `lt_d2k` 是否对超过DCI2K分辨率的源进行补帧
+- `lt_d2k` <True|False> 是否对超过DCI2K分辨率的源进行补帧
 - `sc_mode` <0|1|2> 场景切换检测的模式，0为禁用
 - `fps_num` <2|3|4> 补帧倍率
-- `t_tta` 是否使用ensemble版模型
-- `ext_proc` 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎）
+- `t_tta` <True|False> 是否使用ensemble版模型
+- `ext_proc` <True|False> 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎）
 - `gpu` <0|1|2> 指定显卡，0为排序一号
 - `gpu_t` <1|2|3> 指定显卡线程数
-- `st_eng` 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（QVGA→DCI4K）
+- `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（QVGA→DCI4K）
 - `ws_size` 大于0的整数。约束显存（MiB），静态引擎的最小值为128（动态引擎自动双倍），设为低于此数的值即为不限制
 
 ***
@@ -543,7 +543,7 @@ DEBAND_STD(input=clip, bd_range=15, bdy_rth=48, bdc_rth=48, grainy=48, grainc=48
 - `grainy` 整数。最后阶段添加的颗粒数 —— Y平面
 - `grainc` 整数。最后阶段添加的颗粒数 —— CbCr平面
 - `spl_m` <1|2|3|4> 采样模式，分别对应 Column Square Row Average(Column&Row)
-- `grain_dy` 是否使用动态颗粒
+- `grain_dy` <True|False> 是否使用动态颗粒
 - `depth` <8|10> 最终输出的色深
 
 ***
@@ -600,5 +600,26 @@ STAB_HQ(input=clip, vs_t=?)
 ```
 
 镜头防抖（此类问题常见于胶片转录作品）
+
+***
+
+### UAI_TRT_NV
+
+> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+
+```python
+UAI_TRT_NV(input=clip, model_pth=None, res_opt=None, res_max=None, fp16=False, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+```
+
+使用自定义的ONNX模型
+
+- `model_pth` 模型路径，当前仅支持读取防止在内建模型路径下的模型，示例 `test/yourmodel.onnx`
+- `res_opt` （如果使用静态引擎则不写）模型的首选优化分辨率，示例 `[1920, 1080]`
+- `res_max` （如果使用静态引擎则不写）模型的最大支持的分辨率，示例 `[3840, 2160]`
+- `fp16` <True|False> 是否使用半精度浮点
+- `gpu` <0|1|2> 指定显卡，0为排序一号
+- `gpu_t` <1|2|3> 指定显卡线程数
+- `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（ 64x64 → `res_max` 的值）
+- `ws_size` 大于0的整数。约束显存（MiB），静态引擎的最小值为128（动态引擎自动双倍），设为低于此数的值即为不限制
 
 ***
