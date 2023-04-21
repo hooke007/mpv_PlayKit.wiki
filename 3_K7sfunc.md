@@ -613,7 +613,7 @@ UAI_TRT_NV(input=clip, model_pth=None, res_opt=None, res_max=None, fp16=False, g
 
 使用自定义的ONNX模型
 
-- `model_pth` 模型路径，当前仅支持读取防止在内建模型路径下的模型，示例 `test/yourmodel.onnx`
+- `model_pth` 模型路径，当前仅支持读取防止在内建模型路径下的模型，示例 `"test/yourmodel.onnx"`
 - `res_opt` （如果使用静态引擎则不写）模型的首选优化分辨率，示例 `[1920, 1080]`
 - `res_max` （如果使用静态引擎则不写）模型的最大支持的分辨率，示例 `[3840, 2160]`
 - `fp16` <True|False> 是否使用半精度浮点
