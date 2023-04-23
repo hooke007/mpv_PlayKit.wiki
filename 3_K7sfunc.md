@@ -37,7 +37,7 @@ step03 = MVT_LQ(input=step02, fps_in=container_fps, fps_out=display_fps)
 step03.set_output()
 ```
 
-前两行为固定内容。第三行为导入K7sfunc的所有模块，如果你只想导入指定的模块，则此处改写为（示例）：
+前两行为固定内容（如果你只使用K7sfunc模块内的功能，可以不写）。第三行为导入K7sfunc的所有模块，如果你只想导入指定的模块，则此处改写为（示例）：
 ```python
 from k7sfunc import FMT_CTRL, MVT_LQ
 ```
@@ -59,6 +59,10 @@ step03 = MVT_LQ(step02, container_fps, display_fps)
 简略的前提是顺序要和模块内一一对应，也可以简略和完整混合，即：
 ```python
 step03 = MVT_LQ(step02, fps_in=container_fps, fps_out=display_fps)
+```
+使用完整写法的参数可以改变顺序，即：
+```python
+step03 = MVT_LQ(step02, fps_out=display_fps, fps_in=container_fps)
 ```
 
 为了进一步方便，会使用同名变量不断更新赋值，即：
