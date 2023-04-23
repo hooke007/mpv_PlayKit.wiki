@@ -579,7 +579,7 @@ IVTC_STD(input=clip, fps_in=23.976, ivtc_m=1, vs_t=?)
 反转错误的帧率变换（仅限伪25/30帧转24帧）。
 
 - `fps_in` 浮点值。指定输入源的帧率
-- `ivtc_m` <1|2> ivtc模式
+- `ivtc_m` <1|2> ivtc模式，分别对应 vivtc tivtc
 
 ***
 
