@@ -132,16 +132,16 @@ _各模块的末尾参数 `vs_t` 是特殊项，表示该模块使用的vs线程
 ### FMT_CTRL
 
 ```python
-FMT_CTRL(input=clip, h_max=None, h_ret=False, fmt_pix=0, vs_t=?)
+FMT_CTRL(input=clip, h_max=0, h_ret=False, fmt_pix=0, vs_t=?)
 ```
 
 用于检测或限制尺寸、像素格式。
 
-- `h_max` （可选）整数值。如果填写则表示检测的最大高度
+- `h_max` 整数值。表示检测的最大高度限制
 - `h_ret` <True|False> 当为 `True` 时，中断后续执行。否则转换输入源到 `h_max` 指定的高度
 - `fmt_pix` <0|1|2|3> vs的像素格式，0表示自动，其它几个值分别对应 yuv420p8 yuv420p10 yuv444p16
 
-P.S. 还可以简易的使用 `FMT_CTRL(input=clip)` 来只确保输入源限制在YUV10位内
+P.S. 简易的使用 `FMT_CTRL(input=clip)` 来限制或转换输入源在YUV10位内
 
 ***
 
@@ -182,7 +182,7 @@ FPS_CTRL(input=clip, fps_in=23.976, fps_max=32.0, fps_out=None, fps_ret=False, v
 > 所需依赖：[Anime4KCPP](https://vsdb.top/plugins/anime4kcpp)
 
 ```python
-ACNET_STD(input=clip, nr=1, nr_lv=1, gpu=0, gpu_m="opencl", vs_t=?)
+ACNET_STD(input=clip, nr=1, nr_lv=1, gpu=0, gpu_m=1, vs_t=?)
 ```
 
 使用acnet算法固定放大两倍，附带降噪（只适合Anime风格）。  
@@ -191,7 +191,7 @@ ACNET_STD(input=clip, nr=1, nr_lv=1, gpu=0, gpu_m="opencl", vs_t=?)
 - `nr` <0|1> 是否降噪，0为禁用
 - `nr_lv` <1|2|3> 降噪强度
 - `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_m` <"opencl"|"cuda"> 选择其中一种显卡加速模式
+- `gpu_m` <1|2> 选择其中一种显卡加速模式，分别对应 opencl cuda
 
 ***
 
@@ -239,16 +239,16 @@ ESRGAN_NV(input=clip, lt_hd=False, model=5000, scale=2, gpu=0, gpu_t=2, st_eng=F
 > 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [mvsfunc](https://vsdb.top/plugins/mvsfunc) + [nnedi3_resample](https://vsdb.top/plugins/nnedi3_resample) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [znedi3](https://vsdb.top/plugins/znedi3)
 
 ```python
-NNEDI3_STD(input=clip, ext_proc=True, edi_nsize=4, edi_nns=3, cpu=True, gpu=-1, vs_t=?)
+NNEDI3_STD(input=clip, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
 ```
 
 用nnedi3算法固定放大两倍。  
 追求速度应使用着色器版本，例如 nnedi3_nns128_win8x4.glsl
 
 - `ext_proc` <True|False> 是否使用外部的格式转换处理（提速）
-- `edi_nsize` <0|4> 分别对应 8x6 8x4
-- `edi_nns` <2|3|4> 分别对应 64 128 256
-- `cpu` <True|False> 使用cpu还是gpu
+- `nsize` <0|4> 分别对应 8x6 8x4
+- `nns` <2|3|4> 分别对应 64 128 256
+- `cpu` <True|False> 分别对应使用cpu还是gpu
 - `gpu` <-1|0|1|2> 指定显卡，0为排序一号，-1为自动
 
 ***
@@ -612,7 +612,7 @@ STAB_HQ(input=clip, vs_t=?)
 > 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-UAI_TRT_NV(input=clip, model_pth=None, res_opt=None, res_max=None, fp16=False, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+UAI_TRT_NV(input=clip, model_pth="", res_opt=None, res_max=None, fp16=False, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
 使用自定义的ONNX模型
