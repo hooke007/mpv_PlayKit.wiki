@@ -612,14 +612,14 @@ STAB_HQ(input=clip, vs_t=?)
 > 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-UAI_TRT_NV(input=clip, model_pth="", res_opt=None, res_max=None, fp16=False, opt_lv=3, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+UAI_TRT_NV(input=clip, model_pth="", res_opt=None, res_max=None, opt_lv=3, fp16=False, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
 使用自定义的ONNX模型
 
 - `model_pth` 模型路径，当前仅支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`
-- `fp16` <True|False> 是否使用半精度浮点
 - `opt_lv` <0|1|2|3|4|5> 构建优化等级
+- `fp16` <True|False> 是否使用半精度浮点
 - `gpu` <0|1|2> 指定显卡，0为排序一号
 - `gpu_t` <1|2|3> 指定显卡线程数
 - `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（ 64x64 → `res_max` 的值）
