@@ -87,7 +87,9 @@ clip.set_output()
 - _各模块的参数 `input` 都是必填项，其它见各自的介绍。示例即默认值。_  
 _各模块的末尾参数 `vs_t` 是特殊项，表示该模块使用的vs线程数量（如无特殊需求就不要设置它），其值通常默认自动处理且最大不超过16，你可以手动指定到其它的固定值。_
 
-如需启用全部功能需要下载外部依赖。只需要指定模块的则只下载模块对应的依赖即可。（注意依赖链接的说明里可能会进一步要求你安装更多前置/附属依赖）
+如需启用全部功能需要下载外部依赖。只需要指定模块的则只下载模块对应的依赖即可。（注意依赖链接的说明里可能会进一步要求你安装更多前置/附属依赖）  
+由于实现限制，需要其它py脚本才能使k7sfunc能被正确导入，参见下方的依赖汇总中的标注。
+
 <details>
 <summary>全部依赖汇总 展开查看</summary>
 
@@ -106,7 +108,7 @@ _各模块的末尾参数 `vs_t` 是特殊项，表示该模块使用的vs线程
 [MVTools](https://vsdb.top/plugins/mv)  
 [Neo_f3kdb](https://vsdb.top/plugins/neo_f3kdb)  
 [Neo_FFT3D](https://vsdb.top/plugins/neo_fft3d)  
-[nnedi3_resample](https://vsdb.top/plugins/nnedi3_resample)  
+[nnedi3_resample](https://vsdb.top/plugins/nnedi3_resample) （**前置1：[vsmlrt.py](https://github.com/mawen1250/VapourSynth-script/blob/master/nnedi3_resample.py)**）  
 [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl)  
 [RemoveGrain](https://vsdb.top/plugins/rgvs)  
 [RIFE](https://vsdb.top/plugins/rife)  
@@ -119,7 +121,7 @@ _各模块的末尾参数 `vs_t` 是特殊项，表示该模块使用的vs线程
 [VMAF](https://vsdb.top/plugins/vmaf)  
 [vs-nlm-ispc](https://github.com/AmusementClub/vs-nlm-ispc)  
 [vs-nlm-cuda](https://github.com/AmusementClub/vs-nlm-cuda)  
-[vsmlrt](https://github.com/AmusementClub/vs-mlrt)  
+[vsmlrt](https://github.com/AmusementClub/vs-mlrt) （**前置2：[vsmlrt.py](https://github.com/AmusementClub/vs-mlrt/blob/master/scripts/vsmlrt.py)**）  
 [Yadifmod](https://vsdb.top/plugins/yadifmod)  
 [znedi3](https://vsdb.top/plugins/znedi3)  
 
