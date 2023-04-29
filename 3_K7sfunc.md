@@ -226,8 +226,8 @@ ESRGAN_NV(input=clip, lt_hd=False, model=5000, scale=2, gpu=0, gpu_t=2, st_eng=F
 用 Real-ESRGAN 固定放大整数倍（只适合Anime风格）。
 
 - `lt_hd` <True|False> 是否对超过HD分辨率（720P）的源进行处理
-- `model` <2|5000|5001|5002|5003|5004> 使用的模型，2为realesr-animevideov3，5000-5004分别为janai的最快和最好质量型号
-- `scale` <1|2|3|4> 放大倍率，1为不放大。animevideov3模型原生放大4倍，janai模型原生放大2倍
+- `model` <0|2|5000|5001|5002|5003|5004> 使用的模型，0为realesr-animevideoxs，2为realesr-animevideov3，5000-5004分别为janai的最快和最好质量型号
+- `scale` <1|2|3|4> 放大倍率，1为不放大。animevideoxs模型原生放大2倍，animevideov3模型原生放大4倍，janai模型原生放大2倍
 - `gpu` <0|1|2> 指定显卡，0为排序一号
 - `gpu_t` <1|2|3> 指定显卡线程数
 - `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K）
