@@ -366,6 +366,24 @@ RIFE_NV(input=clip, lt_d2k=False, sc_mode=1, fps_num=2, t_tta=False, ext_proc=Tr
 
 ***
 
+### RIFE_NV_ORT
+
+> 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+
+```python
+RIFE_NV_ORT(input=clip, sc_mode=1, fps_num=2, ext_proc=False, gpu=0, gpu_t=2, vs_t=?)
+```
+
+用 rife v4.6 补帧至固定整数倍。
+
+- `sc_mode` <0|1|2> 场景切换检测的模式，0为禁用
+- `fps_num` <2|3|4> 补帧倍率
+- `ext_proc` <True|False> 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎）
+- `gpu` <0|1|2> 指定显卡，0为排序一号
+- `gpu_t` <1|2|3> 指定显卡线程数
+
+***
+
 ### SVP_LQ
 
 > 所需依赖：[SVPflow1](https://vsdb.top/plugins/svp1) + [SVPflow2](https://vsdb.top/plugins/svp2)
