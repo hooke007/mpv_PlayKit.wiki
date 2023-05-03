@@ -374,7 +374,7 @@ RIFE_NV(input=clip, lt_d2k=False, sc_mode=1, fps_num=2, t_tta=False, ext_proc=Tr
 RIFE_NV_ORT(input=clip, sc_mode=1, fps_num=2, ext_proc=False, gpu=0, gpu_t=2, vs_t=?)
 ```
 
-用 rife v4.6 补帧至固定整数倍。
+用 rife v4.6 补帧至固定整数倍。（尽量改用 RIFE_STD ，因为此模块的效率比它还低）
 
 - `sc_mode` <0|1|2> 场景切换检测的模式，0为禁用
 - `fps_num` <2|3|4> 补帧倍率
