@@ -378,7 +378,7 @@ RIFE_NV_ORT(input=clip, sc_mode=1, fps_num=2, ext_proc=False, gpu=0, gpu_t=2, vs
 
 - `sc_mode` <0|1|2> 场景切换检测的模式，0为禁用
 - `fps_num` <2|3|4> 补帧倍率
-- `ext_proc` <True|False> 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎）
+- `ext_proc` <True|False> 是否使用外部的填充裁切处理
 - `gpu` <0|1|2> 指定显卡，0为排序一号
 - `gpu_t` <1|2|3> 指定显卡线程数
 
