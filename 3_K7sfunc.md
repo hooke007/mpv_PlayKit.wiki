@@ -397,7 +397,7 @@ SVP_LQ(input=clip, fps_in=23.976, fps_num=2, cpu=0, gpu=0, vs_t=?)
 
 - `fps_in` 浮点值。指定输入源的帧率
 - `fps_num` <2|3|4> 补帧倍率
-- `cpu` <0|1> 是否只使用CPU，1为启用显卡加速
+- `cpu` <0|1> 是否只使用CPU，0为启用显卡加速
 - `gpu` <0|11|12|21> 指定显卡，0为排序一号
 
 ***
@@ -414,7 +414,7 @@ SVP_STD(input=clip, fps_in=23.976, fps_out=1, cpu=0, gpu=0, vs_t=?)
 
 - `fps_in` 浮点值。指定输入源的帧率
 - `fps_out` 浮点值。指定输出的帧率
-- `cpu` <0|1> 是否只使用CPU，1为启用显卡加速
+- `cpu` <0|1> 是否只使用CPU，0为启用显卡加速
 - `gpu` <0|11|12|21> 指定显卡，0为排序一号
 
 ***
@@ -431,7 +431,7 @@ SVP_HQ(input=clip, fps_in=23.976, fps_dp=1, cpu=0, gpu=0, vs_t=?)
 
 - `fps_in` 浮点值。指定输入源的帧率
 - `fps_dp` 浮点值。指定显示器刷新率
-- `cpu` <0|1> 是否只使用CPU，1为启用显卡加速
+- `cpu` <0|1> 是否只使用CPU，0为启用显卡加速
 - `gpu` <0|11|12|21> 指定显卡，0为排序一号
 
 ***
@@ -450,7 +450,7 @@ SVP_PRO(input=clip, fps_in=23.976, fps_num=2, fps_den=1, abs=False, cpu=0, nvof=
 - `fps_num` 整数值
 - `fps_den` 整数值
 - `abs` <True|False> 当为 `True` 时，fps_num/fps_den 的计算结果为输出的帧率；否则为输出的倍率
-- `cpu` <0|1> 是否只使用CPU，1为启用显卡加速
+- `cpu` <0|1> 是否只使用CPU，0为启用显卡加速
 - `nvof` <True|False> 是否使用nvdia optical flow（启用时需要启用显卡加速）
 - `gpu` <0|11|12|21> 指定显卡，0为排序一号
 
