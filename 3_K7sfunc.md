@@ -407,7 +407,7 @@ SVP_LQ(input=clip, fps_in=23.976, fps_num=2, cpu=0, gpu=0, vs_t=?)
 > 所需依赖：[SVPflow1](https://vsdb.top/plugins/svp1) + [SVPflow2](https://vsdb.top/plugins/svp2)
 
 ```python
-SVP_STD(input=clip, fps_in=False, fps_out=1, cpu=2, gpu=0, vs_t=?)
+SVP_STD(input=clip, fps_in=23.976, fps_out=1, cpu=0, gpu=0, vs_t=?)
 ```
 
 用svpflow算法（修改自mvtools的flow模式）补帧至任意帧率（不支持VFR）。
@@ -424,7 +424,7 @@ SVP_STD(input=clip, fps_in=False, fps_out=1, cpu=2, gpu=0, vs_t=?)
 > 所需依赖：[SVPflow1](https://vsdb.top/plugins/svp1) + [SVPflow2](https://vsdb.top/plugins/svp2)
 
 ```python
-SVP_HQ(input=clip, fps_in=False, fps_dp=1, cpu=2, gpu=0, vs_t=?)
+SVP_HQ(input=clip, fps_in=23.976, fps_dp=1, cpu=0, gpu=0, vs_t=?)
 ```
 
 用svpflow算法（修改自mvtools的flow模式）补帧至60（不支持VFR；移植自 [natural-harmonia-gropius](https://github.com/natural-harmonia-gropius) 的旧脚本）。
@@ -432,6 +432,26 @@ SVP_HQ(input=clip, fps_in=False, fps_dp=1, cpu=2, gpu=0, vs_t=?)
 - `fps_in` 浮点值。指定输入源的帧率
 - `fps_dp` 浮点值。指定显示器刷新率
 - `cpu` <0|1> 是否只使用CPU，0为禁用
+- `gpu` <0|11|12|21> 指定显卡，0为排序一号
+
+***
+
+### SVP_PRO
+
+> 所需依赖：[SVPflow1](https://vsdb.top/plugins/svp1) + [SVPflow2](https://vsdb.top/plugins/svp2)
+
+```python
+SVP_PRO(input=clip, fps_in=23.976, fps_num=2, fps_den=1, abs=False, cpu=0, nvof=False, gpu=0, vs_t=?)
+```
+
+用svpflow算法（修改自mvtools的flow模式）补帧（修改自 [BlackMickey](https://github.com/BlackMickey) 的方案）。
+
+- `fps_in` 浮点值。指定输入源的帧率
+- `fps_num` 整数值
+- `fps_den` 整数值
+- `abs` <True|False> 当为 `True` 时，fps_num/fps_den 的计算结果为输出的帧率；否则为输出的倍率
+- `cpu` <0|1> 是否只使用CPU，0为禁用
+- `nvof` <True|False> 是否使用nvdia optical flow（启用时需要禁用cpu）
 - `gpu` <0|11|12|21> 指定显卡，0为排序一号
 
 ***
