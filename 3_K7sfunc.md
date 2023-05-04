@@ -37,9 +37,14 @@ step03 = MVT_LQ(input=step02, fps_in=container_fps, fps_out=display_fps)
 step03.set_output()
 ```
 
-前两行为固定内容（如果你只使用K7sfunc模块内的功能，可以不写）。第三行为导入K7sfunc的所有模块，如果你只想导入指定的模块，则此处改写为（示例）：
+前两行为固定内容（如果你只使用K7sfunc模块内的功能，可以不写）。  
+第三行为导入K7sfunc的所有模块，如果你只想导入指定的模块，则此处改写为（示例）：
 ```python
 from k7sfunc import FMT_CTRL, MVT_LQ
+```
+👉 从减少命名冲突的角度出发，使用另一种“安全方法”导入更好（示例），不过会影响后续的写法（参见Tips）：
+```python
+import k7sfunc as k7f
 ```
 
 第四行将 `video_in` （这是由mpv提供的）即视频，赋值给自己定义的变量 `step01` ;
@@ -51,6 +56,11 @@ from k7sfunc import FMT_CTRL, MVT_LQ
 最后一行即输出 `step03` ，如果无误，即正常输出补帧后的视频。
 
 > TIPS:
+
+👉 如果你使用了“安全方法”进行导入，模块名在使用的时候要修改（第六行的示例）：
+```python
+step03 = k7f.MVT_LQ(input=step02, fps_in=container_fps, fps_out=display_fps)
+```
 
 在向模块内传递参数的时候，可以省略为（第六行的示例）：
 ```python
@@ -560,12 +570,11 @@ NLM_NV(input=clip, blur_m=2, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0,
 > 所需依赖：[EEDI2CUDA](https://github.com/ruihe774/VapourSynth-EEDI2CUDA)
 
 ```python
-AA_NV(input=clip, plane=[0], gpu=-1, gpu_t=2, vs_t=?)
+AA_NV(input=clip, gpu=-1, gpu_t=2, vs_t=?)
 ```
 
-用eedi2算法抗锯齿。（存在问题：不能跳转，不可撤销。）
+用eedi2算法抗锯齿。
 
-- `plane` 整数组。抗锯齿处理的平面，全平面即 `[0, 1, 2]`
 - `gpu` <-1|0|1|2> 指定显卡，0为排序一号，-1为自动
 - `gpu_t` <1|2|3> 指定显卡线程数
 
