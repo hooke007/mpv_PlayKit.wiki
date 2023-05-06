@@ -90,7 +90,7 @@ clip.set_output()
 
 # 模块说明
 
-**对应版本 0.1.4**
+**对应版本 0.1.5**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
 
@@ -332,6 +332,26 @@ MVT_POT(input=clip, fps_in=23.976, fps_out=59.940, vs_t=?)
 
 - `fps_in` 浮点值。指定输入源的帧率
 - `fps_out` 浮点值。指定输出帧率
+
+***
+
+### MVT_MQ
+
+> 所需依赖：[MVTools](https://vsdb.top/plugins/mv)
+
+```python
+MVT_MQ(input=clip, fps_in=23.976, fps_out=59.940, qty_lv=1, block=True, blksize=8, thscd1=360, thscd2=80, vs_t=?)
+```
+
+用mvtools的block或flow模式补帧至任意帧率（不支持VFR；修改自xvs）。
+
+- `fps_in` 浮点值。指定输入源的帧率
+- `fps_out` 浮点值。指定输出帧率
+- `qty_lv` <1|2|3> 质量等级
+- `block` <True|False> 是否使用Block模式
+- `blksize` <4|8|16|32> 块尺寸
+- `thscd1` 整数，块阈值1
+- `thscd2` <0~255> 整数，块阈值2
 
 ***
 
