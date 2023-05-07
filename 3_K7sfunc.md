@@ -57,11 +57,6 @@ import k7sfunc as k7f
 
 > TIPS:
 
-👉 如果你使用了“安全方法”进行导入，模块名在使用的时候要修改（第六行的示例）：
-```python
-step03 = k7f.MVT_LQ(input=step02, fps_in=container_fps, fps_out=display_fps)
-```
-
 在向模块内传递参数的时候，可以省略为（第六行的示例）：
 ```python
 step03 = MVT_LQ(step02, container_fps, display_fps)
@@ -84,6 +79,11 @@ clip = video_in
 clip = FMT_CTRL(clip, fmt_pix=1)
 clip = MVT_LQ(clip, fps_in=container_fps, fps_out=display_fps)
 clip.set_output()
+```
+
+👉 如果你使用了“安全方法”进行导入，模块名在使用的时候要修改（第六行的示例）：
+```python
+step03 = k7f.MVT_LQ(input=step02, fps_in=container_fps, fps_out=display_fps)
 ```
 
 更多示例可参考[仓库内的vpy脚本](https://github.com/hooke007/MPV_lazy/tree/main/portable_config/vs)
