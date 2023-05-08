@@ -676,15 +676,15 @@ STAB_HQ(input=clip, vs_t=?)
 
 ***
 
-### UAI_TRT_NV
+### UAI_NV_TRT
 
 > 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-UAI_TRT_NV(input=clip, model_pth="", res_opt=None, res_max=None, opt_lv=3, fp16=False, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+UAI_NV_TRT(input=clip, model_pth="", res_opt=None, res_max=None, opt_lv=3, fp16=False, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
-使用自定义的ONNX模型
+使用自定义的ONNX模型（仅支持放大类）
 
 - `model_pth` 模型路径，当前仅支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`
 - `opt_lv` <0|1|2|3|4|5> 构建优化等级
