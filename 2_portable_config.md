@@ -137,7 +137,7 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 
 | vpy脚本 | 应用场景 | 所需依赖 |
 | --- | --- | --- |
-| etc_deint_ex | 最好的反交错/去隔行算法（效果好但开销大甚至超级大） | py-scripts: [qtgmc](https://github.com/hooke007/MPV_lazy/blob/main/qtgmc.py)<br>pip3: `vstools` `vsdenoise` `vsexprtools` `vsrgtools`<br>plugins: [Bwdif](https://vsdb.top/plugins/bwdif) [znedi3](https://vsdb.top/plugins/znedi3) [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) [EEDI3](https://vsdb.top/plugins/eedi3m) [FFT3DFilter](https://vsdb.top/plugins/fft3dfilter) [libfftw3f-3.dll](http://fftw.org/install/windows.html) [MVTools](https://vsdb.top/plugins/mv) [Miscellaneous_Filters](https://vsdb.top/plugins/misc) |
+| etc_deint_ex | 最好的反交错/去隔行算法（效果好但开销大甚至超级大） | py-scripts: [qtgmc](https://github.com/hooke007/MPV_lazy/blob/main/qtgmc.py)<br>pip3: `vstools` `vsdenoise` `vsexprtools` `vsrgtools`<br>plugins: [Bwdif](https://vsdb.top/plugins/bwdif) [znedi3](https://vsdb.top/plugins/znedi3) [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) [EEDI3](https://vsdb.top/plugins/eedi3m) [FFT3DFilter](https://vsdb.top/plugins/fft3dfilter) [libfftw3f-3.dll](http://fftw.org/install/windows.html) [MVTools](https://vsdb.top/plugins/mv) [Miscellaneous_Filters](https://vsdb.top/plugins/misc) [RemoveGrain](https://vsdb.top/plugins/rgvs) |
 
 **🔺[K7sfunc](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc) 是下列脚本的共用依赖！！！**
 | vpy脚本 | 应用场景 | 所需依赖 |
