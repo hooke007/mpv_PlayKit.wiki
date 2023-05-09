@@ -604,6 +604,20 @@ AA_NV(input=clip, gpu=-1, gpu_t=2, vs_t=?)
 
 ***
 
+### COLOR_P3W_FIX
+
+> 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc)
+
+```python
+COLOR_P3W_FIX(input=clip, linear=False, vs_t=?)
+```
+
+修复p3错误转换后的白点 https://github.com/mpv-player/mpv/issues/11460
+
+- `linear` <True|False> 是否线性化预处理源
+
+***
+
 ### DEBAND_STD
 
 > 所需依赖：[Neo_f3kdb](https://vsdb.top/plugins/neo_f3kdb)
