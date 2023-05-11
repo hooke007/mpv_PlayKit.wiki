@@ -68,7 +68,7 @@ fontconfig在win的体验比较糟糕不如原生的DirectWrite，不推荐使�
 | 脚本名 | 功能 | 说明 | 备注 |
 | --- | --- | --- | --- |
 | contextmenu_gui（组） | 图形化右键菜单 | [#60](https://github.com/hooke007/MPV_lazy/discussions/60) | 部分功能重合 uosc |
-| uosc（组） | OSC界面 多功能版 | [#186](https://github.com/hooke007/MPV_lazy/discussions/186) | 完全冲突 osc_plus<br>部分功能重合 input_plus ; load_plus ; playlist_osd ; contextmenu_gui ; osc{内部脚本} |
+| uosc（组） | OSC界面 多功能版 | [#186](https://github.com/hooke007/MPV_lazy/discussions/186) | 完全冲突 osc_plus ; osc{内部脚本}<br>部分功能重合 input_plus ; load_plus ; playlist_osd ; contextmenu_gui |
 | |
 | auto_load_fonts.js | fontconfig | [#189](https://github.com/hooke007/MPV_lazy/discussions/189) |
 | |
