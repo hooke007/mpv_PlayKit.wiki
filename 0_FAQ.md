@@ -146,6 +146,12 @@ gpu-context=d3d11
 直通（透传）是指交给显示设备处理映射；  
 移除掉 `[HDR-direct]` 这个profile中的 --target-peak 参数即可
 
+## 观看HDR时不做SDR转换（旧版）
+
+**此方法仅凭回忆记录，未验证。**  
+在 `--vo=gpu` 和 `--gpu-context=d3d11` 的条件下，先启用系统HDR（默认快捷键 <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>），然后打开mpv，加载hdr视频。  
+明显缺点：暂停时画面过曝，可能受显卡驱动影响而无法工作。无法在sdr和hdr片源间自如切换。
+
 ## 高级字幕的异常拉伸
 
 通常仅发生在ASS/SSA字幕上。  
