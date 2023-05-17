@@ -699,7 +699,7 @@ STAB_HQ(input=clip, vs_t=?)
 > 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-UAI_NV_TRT(input=clip, model_pth="", res_opt=None, res_max=None, opt_lv=3, fp16=False, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+UAI_NV_TRT(input=clip, model_pth="", opt_lv=3, fp16=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
 ```
 
 使用自定义的ONNX模型（仅支持放大类）
