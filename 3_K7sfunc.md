@@ -714,6 +714,8 @@ UAI_NV_TRT(input=clip, model_pth="", res_opt=None, res_max=None, opt_lv=3, fp16=
 - `res_max` （如果使用静态引擎则不写，即填`None`）模型的最大支持的分辨率，示例 `[3840, 2160]`
 - `ws_size` 大于0的整数。约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制
 
-如果你使用的是 mpv-lazy ，则内建模型的路径为 `...mpv-lazy/vapoursynth64/plugins/models/` 。
+如果你使用的是 mpv-lazy ，则内建模型的目录为 `...mpv-lazy/vapoursynth64/plugins/models/` 。
+
+[此处](https://github.com/hooke007/dotfiles/releases/tag/onnx_models) 将提供额外的或备份历史模型。
 
 ***
