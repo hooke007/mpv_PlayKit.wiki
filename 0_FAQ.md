@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20230331
+ver.20230518
 
 
 ## 界面操作说明
@@ -32,6 +32,15 @@ gpu-next 新增了很多功能（例如杜比视界的基本播放），一些gp
 _通常不必指定到具体的解码api，不是所有的硬解码api都是正确的（例如`hwdec=dxva2`存在错误的RGB颜色转换）  
 现代Nvidia用户推荐使用`hwdec=nvdec`或`hwdec=nvdec-copy`_
 
+`*-copy` 的解码方式意味着需要可能较强的内存显存性能，尤其是当你尝试4k120fps这种非典型片源时。  
+_建议使用profile来灵活设置自动切换的解码模式，示例（如果使用mpv-lazy，则最好在 profiles.conf 中补充）_
+```ini
+[4k_hw]
+profile-desc=高分辨率源自动尝试纯硬解
+profile-cond=width>=3000
+profile-restore=copy
+hwdec=yes
+```
 
 ## 图形API的选择
 
