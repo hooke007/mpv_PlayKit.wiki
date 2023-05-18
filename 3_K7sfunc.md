@@ -402,7 +402,7 @@ RIFE_NV(input=clip, lt_d2k=False, sc_mode=1, fps_num=2, t_tta=False, ext_proc=Tr
 
 ### RIFE_NV_ORT
 
-> 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+> 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
 RIFE_NV_ORT(input=clip, sc_mode=1, fps_num=2, cudnn=False, ext_proc=False, gpu=0, gpu_t=2, vs_t=?)
