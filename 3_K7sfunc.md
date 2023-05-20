@@ -20,9 +20,12 @@ mpv专用的vs包装器
 _（使用 mpv-lazy 可跳过此步）_
 2. [k7sfunc.py](https://github.com/hooke007/MPV_lazy/blob/main/k7sfunc.py) 为常规的python脚本，下载后放入python path即可被自动读取。（以mpv-lazy的预设方式，放在 `python.exe` 同路径下即可）  
 执行完此步骤即视为“安装完毕”。  
+_（使用 mpv-lazy 可跳过此步）_
 3. 依据自己要使用的模块下载对应的依赖，此步骤的教程可参考步骤1  
 _（使用 mpv-lazy 则可直接下载release页面的 vsLite 或 vsMega 包）_
-4. 根据此包装器编写自己的滤镜组合脚本，然后通过mpv的 `vf=vapoursynth="X/path/to/test.vpy"` 启用它。
+4. 根据此包装器编写自己的滤镜组合脚本，然后通过mpv的 `vf=vapoursynth="X/path/to/test.vpy"` 启用它  
+（优先推荐使用快捷键开关 `vf toggle vapoursynth="X/path/to/test.vpy"` ）。  
+> https://mpv.io/manual/master/#video-filters-vapoursynth
 
 ### 创建自定义vpy脚本
 
