@@ -12,7 +12,7 @@ mpv专用的vs包装器
 
 大致分为五个组：“格式控制” “超分”(SR) “运动补偿”(MEMC) “降噪”(NR) “其它”(ETC)
 
-每组可用的具体模块说明跳转后方的详细介绍。
+每组可用的具体模块说明跳转后方的[详细介绍](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc/_edit#%E6%A8%A1%E5%9D%97%E8%AF%B4%E6%98%8E)。
 
 ## 使用引导
 
@@ -89,7 +89,8 @@ clip.set_output()
 step03 = k7f.MVT_LQ(input=step02, fps_in=container_fps, fps_out=display_fps)
 ```
 
-更多示例可参考[仓库内的vpy脚本](https://github.com/hooke007/MPV_lazy/tree/main/portable_config/vs)
+更多示例可参考[仓库内的vpy脚本](https://github.com/hooke007/MPV_lazy/tree/main/portable_config/vs)  
+扩展阅读 [《vpy的设计与优化思路》](https://github.com/hooke007/MPV_lazy/discussions/313)
 
 # 模块说明
 
