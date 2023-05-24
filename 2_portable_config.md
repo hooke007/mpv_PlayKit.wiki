@@ -149,7 +149,6 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 | NR_CCD_STD | 降低彩噪 | [akarin](https://vsdb.top/plugins/akarin) |
 | NR_NLM_STD | 保护边缘的非局部平均降噪 | [RemoveGrain](https://vsdb.top/plugins/rgvs)<br>[KNLMeansCL](https://vsdb.top/plugins/knlm) [vs-nlm-ispc](https://github.com/AmusementClub/vs-nlm-ispc) |
 | NR_NLM_NV | 保护边缘的非局部平均降噪 | [RemoveGrain](https://vsdb.top/plugins/rgvs)<br>[vs-nlm-cuda](https://github.com/AmusementClub/vs-nlm-cuda) |
-| SR_CUGAN_NV | 放大//降噪（开销超级大） | [vsmlrt](https://github.com/AmusementClub/vs-mlrt) |
 | SR_ESRGAN_NV | 放大//降噪（开销极大） | [fmtconv](https://vsdb.top/plugins/fmtc)<br>[vsmlrt](https://github.com/AmusementClub/vs-mlrt) |
 | SR_WAIFU_NV | 放大//降噪（开销非常大） | [fmtconv](https://vsdb.top/plugins/fmtc)<br>[vsmlrt](https://github.com/AmusementClub/vs-mlrt) |
 
