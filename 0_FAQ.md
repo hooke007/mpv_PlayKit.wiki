@@ -178,6 +178,7 @@ gpu-context=d3d11
 ```ini
 sub-ass-vsfilter-blur-compat=no
 ```
+注意：这会使部分字幕的边框阴影加粗。
 
 ## 复杂特效字幕部分掉帧
 
