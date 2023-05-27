@@ -106,22 +106,31 @@ _各模块的末尾参数 `vs_t` 是特殊项，表示该模块使用的vs线程
 <details>
 <summary>全部依赖汇总 展开查看</summary>
 
+py-scripts  
+[mvsfunc](https://vsdb.top/plugins/mvsfunc)  
+[nnedi3_resample](https://vsdb.top/plugins/nnedi3_resample)  
+[qtgmc](https://github.com/hooke007/MPV_lazy/blob/main/qtgmc.py)
+
+pip3  
+`vstools` `vsdenoise` `vsexprtools` `vsrgtools`
+
+plugins  
 [Anime4KCPP](https://vsdb.top/plugins/anime4kcpp)  
 [akarin](https://vsdb.top/plugins/akarin)  
+[BM3D](https://vsdb.top/plugins/bm3d)  
 [BM3DCUDA_RTC](https://vsdb.top/plugins/bm3dcuda_rtc)  
 [Bwdif](https://vsdb.top/plugins/bwdif)  
+[DFTTest](https://vsdb.top/plugins/dfttest)  
 [EEDI2CUDA](https://github.com/ruihe774/VapourSynth-EEDI2CUDA)  
-[EEDI3](https://vsdb.top/plugins/eedi3m)
+[EEDI3](https://vsdb.top/plugins/eedi3m)  
 [FFT3DFilter](https://vsdb.top/plugins/fft3dfilter)  
 [fmtconv](https://vsdb.top/plugins/fmtc)  
 [KNLMeansCL](https://vsdb.top/plugins/knlm)  
 [libfftw3f-3.dll](http://fftw.org/install/windows.html)  
 [Miscellaneous_Filters](https://vsdb.top/plugins/misc)  
-[mvsfunc](https://vsdb.top/plugins/mvsfunc)  
 [MVTools](https://vsdb.top/plugins/mv)  
 [Neo_f3kdb](https://vsdb.top/plugins/neo_f3kdb)  
 [Neo_FFT3D](https://vsdb.top/plugins/neo_fft3d)  
-[nnedi3_resample](https://vsdb.top/plugins/nnedi3_resample)  
 [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl)  
 [RemoveGrain](https://vsdb.top/plugins/rgvs)  
 [RIFE](https://vsdb.top/plugins/rife)  
