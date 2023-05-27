@@ -112,7 +112,7 @@ py-scripts
 [qtgmc](https://github.com/hooke007/MPV_lazy/blob/main/qtgmc.py)
 
 pip3  
-`vstools` `vsdenoise` `vsexprtools` `vsrgtools`
+`numpy` `onnx` `vstools` `vsdenoise` `vsexprtools` `vsrgtools`
 
 plugins  
 [Anime4KCPP](https://vsdb.top/plugins/anime4kcpp)  
@@ -423,7 +423,12 @@ RIFE_STD(input=clip, sc_mode=1, skip=True, stat_th=60.0, fps_num=2, fps_den=1, g
 
 ### RIFE_NV
 
-> 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
+> 所需依赖：  
+> （必要）  
+> pip3: `numpy` `onnx`  
+> plugins:  [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)  
+> （可选）  
+> plugins: [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
 RIFE_NV(input=clip, lt_d2k=False, sc_mode=1, fps_num=2, t_tta=False, ext_proc=True, gpu=0, gpu_t=2, vs_t=?)
@@ -445,7 +450,11 @@ RIFE_NV(input=clip, lt_d2k=False, sc_mode=1, fps_num=2, t_tta=False, ext_proc=Tr
 
 ### RIFE_NV_ORT
 
-> 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
+> 所需依赖：  
+> （必要）  
+> plugins: [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)  
+> （可选）  
+> plugins: [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
 RIFE_NV_ORT(input=clip, sc_mode=1, fps_num=2, cudnn=False, ext_proc=False, gpu=0, gpu_t=2, vs_t=?)
@@ -737,12 +746,13 @@ DEINT_STD(input=clip, ref_m=1, tff=True, gpu=-1, deint_m=1, vs_t=?)
 ### DEINT_EX (开发版)
 
 > 所需依赖：  
->（必要）  
->py-scripts: [qtgmc](https://github.com/hooke007/MPV_lazy/blob/main/qtgmc.py)  
->plugins: [znedi3](https://vsdb.top/plugins/znedi3) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [EEDI3](https://vsdb.top/plugins/eedi3m) + [FFT3DFilter](https://vsdb.top/plugins/fft3dfilter) + [TemporalSoften2](https://vsdb.top/plugins/focus2) + [libfftw3f-3.dll](http://fftw.org/install/windows.html) + [MVTools](https://vsdb.top/plugins/mv) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc)  
->（可选）  
->pip3: `vstools` `vsdenoise` `vsexprtools` `vsrgtools`  
->plugins: [Bwdif](https://vsdb.top/plugins/bwdif) + [mvsfunc](https://vsdb.top/plugins/mvsfunc) + [fmtconv](https://vsdb.top/plugins/fmtc) + [BM3D](https://vsdb.top/plugins/bm3d) + [RemoveGrain](https://vsdb.top/plugins/rgvs) + [KNLMeansCL](https://vsdb.top/plugins/knlm) + [DFTTest](https://vsdb.top/plugins/dfttest)
+> （必要）  
+> py-scripts: [qtgmc](https://github.com/hooke007/MPV_lazy/blob/main/qtgmc.py)  
+> plugins: [znedi3](https://vsdb.top/plugins/znedi3) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [EEDI3](https://vsdb.top/plugins/eedi3m) + [FFT3DFilter](https://vsdb.top/plugins/fft3dfilter) + [TemporalSoften2](https://vsdb.top/plugins/focus2) + [libfftw3f-3.dll](http://fftw.org/install/windows.html) + [MVTools](https://vsdb.top/plugins/mv) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc)  
+> （可选）  
+> py-scripts: [mvsfunc](https://vsdb.top/plugins/mvsfunc)  
+> pip3: `vstools` `vsdenoise` `vsexprtools` `vsrgtools`  
+> plugins: [Bwdif](https://vsdb.top/plugins/bwdif) + [fmtconv](https://vsdb.top/plugins/fmtc) + [BM3D](https://vsdb.top/plugins/bm3d) + [RemoveGrain](https://vsdb.top/plugins/rgvs) + [KNLMeansCL](https://vsdb.top/plugins/knlm) + [DFTTest](https://vsdb.top/plugins/dfttest)
 
 ```python
 DEINT_EX(input=?, fps_in=23.976, obs=True, deint_lv=6, src_type=0, deint_den=1, tff=0, cpu=True, gpu=-1, vs_t=?)
@@ -802,7 +812,7 @@ STAB_HQ(input=clip, vs_t=?)
 
 ### UAI_NV_TRT
 
-> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+> 所需依赖： [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
 UAI_NV_TRT(input=clip, model_pth="", opt_lv=3, fp16=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
