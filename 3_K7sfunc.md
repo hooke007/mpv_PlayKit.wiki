@@ -144,16 +144,41 @@ _各模块的末尾参数 `vs_t` 是特殊项，表示该模块使用的vs线程
 
 ***
 
+### FMT_CHANGE (开发版)
+
+```python
+FMT_CHANGE(input=?, fmtc=False, algo=1, param_a=0.0, param_b=0.0, w_out=0, h_out=0, fmt_pix=-1, dither=0, vs_t=?)
+```
+
+（备用）格式转换
+
+- `fmtc` <True|False>
+- `algo` <1|2|3|4> 缩放算法，分别对应： bilinear bicubic lanczos spline36
+- `param_a` 浮点值。仅当 algo 为 2 或 3 时有效
+- `param_b` 浮点值。仅当 algo 为 2 时有效
+- `w_out` 整数值。输出宽度
+- `h_out` 整数值。输出高度
+- `fmt_pix` <-1|0|1|2|3> 像素格式，分别对应： 同源 自动 yuv420p8 yuv420p10 yuv444p16
+- `dither` <0|1|2|3> 色深抖动算法，分别对应： none ordered random error_diffusion
+
+***
+
 ### FMT_CTRL
 
 ```python
 FMT_CTRL(input=clip, h_max=0, h_ret=False, fmt_pix=0, vs_t=?)
+```
+```python
+# 开发版
+FMT_CTRL(input=clip, h_max=0, h_ret=False, spl_b=1/3, spl_c=1/3, fmt_pix=0, vs_t=?)
 ```
 
 用于检测或限制尺寸、像素格式。
 
 - `h_max` 整数值。表示检测的最大高度限制
 - `h_ret` <True|False> 当为 `True` 时，中断后续执行。否则转换输入源到 `h_max` 指定的高度
+- (开发版) `spl_b` 浮点值。转换时所用的算法为bcspline，此项和下一项分别对应B、C的值
+- (开发版) `spl_c` 浮点值。
 - `fmt_pix` <0|1|2|3> vs的像素格式，0表示自动，其它几个值分别对应 yuv420p8 yuv420p10 yuv444p16
 
 P.S. 简易的使用 `FMT_CTRL(input=clip)` 来限制或转换输入源在YUV10位内
@@ -370,10 +395,15 @@ MVT_MQ(input=clip, fps_in=23.976, fps_out=59.940, qty_lv=1, block=True, blksize=
 ```python
 RIFE_STD(input=clip, sc_mode=1, stat_th=60.0, fps_num=2, fps_den=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
+```python
+# 开发版
+RIFE_STD(input=clip, sc_mode=1, skip=True, stat_th=60.0, fps_num=2, fps_den=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+```
 
 用 rife v4.6 补帧至任意倍率。
 
 - `sc_mode` <0|1|2> 场景切换检测的模式，0为禁用
+- (开发版) `skip` <True|False> 是否跳过静止帧，不对该类帧进行补偿计算
 - `stat_th` 浮点值。静止帧的检测阈值，不对该类帧进行补偿计算
 - `fps_num` 整数
 - `fps_den` 整数。fps_num/fps_den 的值即帧率倍数（计算结果可为浮点）
@@ -622,6 +652,22 @@ COLOR_P3W_FIX(input=clip, linear=False, vs_t=?)
 
 ***
 
+### CSC_RB (开发版)
+
+```python
+CSC_RB(input=?, cx=4, cy=4, sat_lv1=4.0, sat_lv2=0.8, blur=False, vs_t=?)
+```
+
+红蓝色度偏移修正。
+
+- `cx` 整数值。色度平面的水平移动，正值向左
+- `cy` 整数值。色度平面的垂直移动，正值向左
+- `sat_lv1` 浮点值。mask阈值
+- `sat_lv2` 浮点值。合并饱和度，小于 1.0 则降低饱和度
+- `blur` <True|False> 是否模糊mask
+
+***
+
 ### DEBAND_STD
 
 > 所需依赖：[Neo_f3kdb](https://vsdb.top/plugins/neo_f3kdb)
@@ -643,6 +689,21 @@ DEBAND_STD(input=clip, bd_range=15, bdy_rth=48, bdc_rth=48, grainy=48, grainc=48
 
 ***
 
+### DEINT_LQ (开发版)
+
+> 所需依赖：[Bwdif](https://vsdb.top/plugins/bwdif)
+
+```python
+DEINT_LQ(input=?, deint_m=1, tff=True, vs_t=?)
+```
+
+简易反交错。输出帧率为双倍
+
+- `deint_m` <1|2> 去隔行的执行核心，分别对应： bob bwdif
+- `tff` <True|False> 是否顶场优先
+
+***
+
 ### DEINT_STD
 
 > 所需依赖：[Bwdif](https://vsdb.top/plugins/bwdif) + [EEDI3](https://vsdb.top/plugins/eedi3m) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [TDeintMod](https://vsdb.top/plugins/tdm) + [Yadifmod](https://vsdb.top/plugins/yadifmod) + [znedi3](https://vsdb.top/plugins/znedi3)
@@ -650,12 +711,44 @@ DEBAND_STD(input=clip, bd_range=15, bdy_rth=48, bdc_rth=48, grainy=48, grainc=48
 ```python
 DEINT_STD(input=clip, ref_m=1, gpu=-1, deint_m=1, vs_t=?)
 ```
+```python
+# 开发版
+DEINT_STD(input=clip, ref_m=1, tff=True, gpu=-1, deint_m=1, vs_t=?)
+```
 
 反交错。输出帧率为双倍
 
 - `ref_m` <1|2|3> 参考模式，分别对应 nnedi3(cpu) nnedi3(opencl) eedi3(opencl)
+- (开发版) `tff` <True|False> 是否顶场优先
 - `gpu` <-1|0|1|2> 指定显卡，0为排序一号，-1为自动
 - `deint_m` <1|2|3> 去隔行的执行核心，分别对应 bwdif yadifmod tdm
+
+***
+
+### DEINT_EX (开发版)
+
+> 所需依赖：  
+>（必要）  
+>py-scripts: [qtgmc](https://github.com/hooke007/MPV_lazy/blob/main/qtgmc.py)  
+>plugins: [znedi3](https://vsdb.top/plugins/znedi3) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [EEDI3](https://vsdb.top/plugins/eedi3m) + [FFT3DFilter](https://vsdb.top/plugins/fft3dfilter) + [TemporalSoften2](https://vsdb.top/plugins/focus2) + [libfftw3f-3.dll](http://fftw.org/install/windows.html) + [MVTools](https://vsdb.top/plugins/mv) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc)  
+>（可选）  
+>pip3: `vstools` `vsdenoise` `vsexprtools` `vsrgtools`  
+>plugins: [Bwdif](https://vsdb.top/plugins/bwdif) + [mvsfunc](https://vsdb.top/plugins/mvsfunc) + [fmtconv](https://vsdb.top/plugins/fmtc) + [BM3D](https://vsdb.top/plugins/bm3d) + [RemoveGrain](https://vsdb.top/plugins/rgvs) + [KNLMeansCL](https://vsdb.top/plugins/knlm) + [DFTTest](https://vsdb.top/plugins/dfttest)
+
+```python
+DEINT_EX(input=?, fps_in=23.976, obs=True, deint_lv=6, src_type=0, deint_den=1, tff=0, cpu=True, gpu=-1, vs_t=?)
+```
+
+- `fps_in` 浮点值。指定输入源的帧率
+- `obs` <True|False> 是否使用旧版实现（只需要必要依赖即可运行）
+- `deint_lv` <1|2|3|4|5|6|7|8|9|10|11> 质量等级
+- `src_type` <0|1|2|3> 源类型（当0时倍帧），分别对应： interlaced(0) general-progressive(1) badly-deinterlaced(2/3)
+- `deint_den` <1|2> 输出帧率处理，当为 2 时减半。
+- `tff` <0|1|2> 场序，分别对应： 自动检测 顶场优先 底场优先
+- `cpu` <True|False> 是否仅使用CPU
+- `gpu` <-1|0|1|2> 使用的显卡序号，-1 为自动，0 为排序一号
+
+终极反交错。
 
 ***
 
@@ -705,12 +798,19 @@ STAB_HQ(input=clip, vs_t=?)
 ```python
 UAI_NV_TRT(input=clip, model_pth="", opt_lv=3, fp16=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
 ```
+```python
+# 开发版
+UAI_NV_TRT(input=clip, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp16=False, tf32=True, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
+```
 
 使用自定义的ONNX模型（仅支持放大类）
 
+- (开发版) `clamp` <True|False> 是否裁剪像素值
 - `model_pth` 模型路径，当前仅支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`
-- `opt_lv` <0|1|2|3|4|5> 构建优化等级
+- `opt_lv` <0|1|2|3|4|5> 构建优化等级。等级越低引擎的生成越快，但可能需要占用更多的性能开销。等级过高可能无法正常生成引擎
+- (开发版) `cuda_opt` 整数组（仅限0或1）是否启用cuda的相关优化，例如 `[1, 1, 1]` 即对应启用 cuda_graph cudnn cublas 。如果要加速引擎生成，则应全部禁用
 - `fp16` <True|False> 是否使用半精度浮点
+- (开发版) `tf32` <True|False> 是否启用混合精度(fp16+fp32)的支持。当 fp16 为 True 时，禁用该项可能提升性能，但并非所有模型都可在纯fp16的条件下正常工作
 - `gpu` <0|1|2> 指定显卡，0为排序一号
 - `gpu_t` <1|2|3> 指定显卡线程数
 - `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（ 64x64 → `res_max` 的值）
