@@ -89,8 +89,9 @@ clip.set_output()
 step03 = k7f.MVT_LQ(input=step02, fps_in=container_fps, fps_out=display_fps)
 ```
 
-更多示例可参考[仓库内的vpy脚本](https://github.com/hooke007/MPV_lazy/tree/main/portable_config/vs)  
 扩展阅读 [《vpy的设计与优化思路》](https://github.com/hooke007/MPV_lazy/discussions/313)
+
+更多示例（如果你不具备相关知识或不熟悉上文，则不建议）参考 [仓库内的vpy脚本](https://github.com/hooke007/MPV_lazy/tree/main/portable_config/vs)  
 
 # 模块说明
 
