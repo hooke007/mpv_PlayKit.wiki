@@ -811,6 +811,27 @@ STAB_HQ(input=?, vs_t=?)
 
 ***
 
+### UAI_DML (开发版)
+
+> 所需依赖： [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
+
+```python
+UAI_NV_TRT(input=?, clamp=False, model_pth="", gpu=0, gpu_t=2, vs_t=?)
+```
+
+基于dx12显卡加速的使用自定义的ONNX模型（仅支持放大类）
+
+- `clamp` <True|False> 是否裁剪像素值
+- `model_pth` 模型路径（仅支持fp32接口的模型），当前仅支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`
+- `gpu` <0|1|2> 指定显卡，0为排序一号
+- `gpu_t` <1|2|3> 指定显卡线程数
+
+如果你使用的是 mpv-lazy ，则内建模型的目录为 `...mpv-lazy/vapoursynth64/plugins/models/` 。
+
+[此处](https://github.com/hooke007/dotfiles/releases/tag/onnx_models) 将提供额外的或备份历史模型。
+
+***
+
 ### UAI_NV_TRT
 
 > 所需依赖： [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
