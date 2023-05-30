@@ -271,7 +271,7 @@ CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0
 > 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-ESRGAN_NV(input=?, lt_hd=False, model=5000, scale=2, gpu=0, gpu_t=2, vs_t=?)
+ESRGAN_DML(input=?, lt_hd=False, model=5000, scale=2, gpu=0, gpu_t=2, vs_t=?)
 ```
 
 用 Real-ESRGAN 固定放大整数倍（只适合Anime风格）。
@@ -325,6 +325,25 @@ NNEDI3_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
 
 ***
 
+### WAIFU_DML (开发版)
+
+> 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+
+```python
+WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, scale=2, gpu=0, gpu_t=2, vs_t=?)
+```
+
+用 waifu2x 固定放大整数倍（只适合Anime风格）。
+
+- `lt_hd` <True|False> 是否对超过HD分辨率（720P）的源进行处理
+- `model` <3|5|6> 使用的模型，3为upconv_7_anime_style_art_rgb，5为upresnet10，6为cunet
+- `nr_lv` <-1|0|1|2|3> 降噪强度，-1为不降噪
+- `scale` <1|2|3|4> 放大倍率，1为不放大，原生放大倍率为2倍
+- `gpu` <0|1|2> 指定显卡，0为排序一号
+- `gpu_t` <1|2|3> 指定显卡线程数
+
+***
+
 ### WAIFU_NV
 
 > 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
@@ -332,10 +351,15 @@ NNEDI3_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
 ```python
 WAIFU_NV(input=?, lt_hd=False, nr_lv=1, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
+```python
+# 开发版
+WAIFU_NV(input=?, lt_hd=False, model=3, nr_lv=1, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+```
 
-用 waifu2x (upconv_7_anime_style_art_rgb) 固定放大整数倍（只适合Anime风格）。
+用 waifu2x 固定放大整数倍（只适合Anime风格）。
 
 - `lt_hd` <True|False> 是否对超过HD分辨率（720P）的源进行处理
+- （开发版）`model` <3|5|6> 使用的模型，3为upconv_7_anime_style_art_rgb，5为upresnet10，6为cunet
 - `nr_lv` <-1|0|1|2|3> 降噪强度，-1为不降噪
 - `scale` <1|2|3|4> 放大倍率，1为不放大，原生放大倍率为2倍
 - `gpu` <0|1|2> 指定显卡，0为排序一号
@@ -834,7 +858,7 @@ STAB_HQ(input=?, vs_t=?)
 > 所需依赖： [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
-UAI_NV_TRT(input=?, clamp=False, model_pth="", gpu=0, gpu_t=2, vs_t=?)
+UAI_NV_DML(input=?, clamp=False, model_pth="", gpu=0, gpu_t=2, vs_t=?)
 ```
 
 基于dx12显卡加速的使用自定义的ONNX模型（仅支持放大类）
