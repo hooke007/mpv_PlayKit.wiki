@@ -118,6 +118,7 @@ pip3
 plugins  
 [Anime4KCPP](https://vsdb.top/plugins/anime4kcpp)  
 [akarin](https://vsdb.top/plugins/akarin)  
+[BilateralGPU_RTC](https://vsdb.top/plugins/bilateralgpu_rtc)  
 [BM3D](https://vsdb.top/plugins/bm3d)  
 [BM3DCUDA_RTC](https://vsdb.top/plugins/bm3dcuda_rtc)  
 [Bwdif](https://vsdb.top/plugins/bwdif)  
@@ -586,6 +587,23 @@ SVP_PRO(input=?, fps_in=23.976, fps_num=2, fps_den=1, abs=False, cpu=0, nvof=Fal
 ***
 
 ## 降噪
+
+***
+
+### BILA_NV
+
+> 所需依赖：[BilateralGPU_RTC](https://vsdb.top/plugins/bilateralgpu_rtc)
+
+```python
+BILA_NV(input=?, nr_spat=[3.0, 0.0, 0.0], nr_csp=[0.02, 0.0, 0.0], gpu=0, gpu_t=2, vs_t=?)
+```
+
+用双边滤波算法降噪。
+
+- `nr_spat` 浮点数组。每平面的降噪强度
+- `nr_csp` 浮点数组。每平面的模糊强度
+- `gpu` <0|1|2> 指定显卡，0为排序一号
+- `gpu_t` <1|2|3> 指定显卡线程数
 
 ***
 
