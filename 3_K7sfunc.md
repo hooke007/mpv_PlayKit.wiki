@@ -590,7 +590,7 @@ SVP_PRO(input=?, fps_in=23.976, fps_num=2, fps_den=1, abs=False, cpu=0, nvof=Fal
 
 ***
 
-### BILA_NV
+### BILA_NV (开发版)
 
 > 所需依赖：[BilateralGPU_RTC](https://vsdb.top/plugins/bilateralgpu_rtc)
 
