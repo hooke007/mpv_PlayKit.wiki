@@ -259,7 +259,7 @@ CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0
 - `lt_hd` <True|False> 是否对超过HD分辨率（720P）的源进行处理
 - `nr_lv` <-1|0|3> 降噪强度，-1为不降噪
 - `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过3）
+- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
 - `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K）
 - `ws_size` 大于0的整数。约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制
 
@@ -281,7 +281,7 @@ ESRGAN_DML(input=?, lt_hd=False, model=5000, scale=2, gpu=0, gpu_t=2, vs_t=?)
 - `model` <0|2|5000|5001|5002|5003|5004> 使用的模型，0为realesr-animevideoxs，2为realesr-animevideov3，5000-5004分别为janai的最快和最好质量型号
 - `scale` <1|2|3|4> 放大倍率，1为不放大。animevideoxs模型原生放大2倍，animevideov3模型原生放大4倍，janai模型原生放大2倍
 - `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过3）
+- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
 
 ***
 
@@ -299,7 +299,7 @@ ESRGAN_NV(input=?, lt_hd=False, model=5000, scale=2, gpu=0, gpu_t=2, st_eng=Fals
 - `model` <0|2|5000|5001|5002|5003|5004> 使用的模型，0为realesr-animevideoxs，2为realesr-animevideov3，5000-5004分别为janai的最快和最好质量型号
 - `scale` <1|2|3|4> 放大倍率，1为不放大。animevideoxs模型原生放大2倍，animevideov3模型原生放大4倍，janai模型原生放大2倍
 - `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过3）
+- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
 - `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K）
 - `ws_size` 大于0的整数。约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制
 
@@ -341,7 +341,7 @@ WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, scale=2, gpu=0, gpu_t=2, vs_t=
 - `nr_lv` <-1|0|1|2|3> 降噪强度，-1为不降噪
 - `scale` <1|2|3|4> 放大倍率，1为不放大，原生放大倍率为2倍
 - `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过3）
+- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
 
 ***
 
@@ -364,7 +364,7 @@ WAIFU_NV(input=?, lt_hd=False, model=3, nr_lv=1, scale=2, gpu=0, gpu_t=2, st_eng
 - `nr_lv` <-1|0|1|2|3> 降噪强度，-1为不降噪
 - `scale` <1|2|3|4> 放大倍率，1为不放大，原生放大倍率为2倍
 - `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过3）
+- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
 - `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K）
 - `ws_size` 大于0的整数。约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制
 
@@ -461,7 +461,7 @@ RIFE_STD(input=?, sc_mode=1, skip=True, stat_th=60.0, fps_num=2, fps_den=1, gpu=
 - `fps_num` 整数
 - `fps_den` 整数。fps_num/fps_den 的值即帧率倍数（计算结果可为浮点）
 - `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过3）
+- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
 
 ***
 
@@ -486,7 +486,7 @@ RIFE_NV(input=?, lt_d2k=False, sc_mode=1, fps_num=2, t_tta=False, ext_proc=True,
 - `t_tta` <True|False> 是否使用ensemble版模型
 - `ext_proc` <True|False> 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎）
 - `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过3）
+- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
 - `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（QVGA→DCI4K）
 - `ws_size` 大于0的整数。约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制
 
@@ -511,7 +511,7 @@ RIFE_NV_ORT(input=?, sc_mode=1, fps_num=2, cudnn=False, ext_proc=False, gpu=0, g
 - `cudnn` <True|False> 是否使用cudnn（提速但会导致跳转变慢与瞬时的高显存消耗）
 - `ext_proc` <True|False> 是否使用外部的填充裁切处理
 - `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过3）
+- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
 
 ***
 
@@ -922,7 +922,7 @@ UAI_NV_DML(input=?, clamp=False, model_pth="", gpu=0, gpu_t=2, vs_t=?)
 - `clamp` <True|False> 是否裁剪像素值
 - `model_pth` 模型路径（仅支持fp32接口的模型），当前仅支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`
 - `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过3）
+- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
 
 如果你使用的是 mpv-lazy ，则内建模型的目录为 `...mpv-lazy/vapoursynth64/plugins/models/` 。
 
@@ -951,7 +951,7 @@ UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp1
 - `fp16` <True|False> 是否使用半精度浮点
 - (开发版) `tf32` <True|False> 是否启用混合精度(fp16+fp32)的支持。当 fp16 为 True 时，禁用该项可能提升性能，但并非所有模型都可在纯fp16的条件下正常工作
 - `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` <1|2|3> 整数。指定显卡线程数（最大不要超过3）
+- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
 - `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（ 64x64 → `res_max` 的值）
 - `res_opt` （如果使用静态引擎则不写，即填`None`）模型的首选优化分辨率，示例 `[1920, 1080]`
 - `res_max` （如果使用静态引擎则不写，即填`None`）模型的最大支持的分辨率，示例 `[3840, 2160]`
