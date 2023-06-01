@@ -638,6 +638,40 @@ CCD_STD(input=?, nr_lv=20.0, vs_t=?)
 
 ***
 
+### DFTT_STD (开发版)
+
+```python
+DFTT_STD(input=?, plane=[0], nr_lv=8.0, size_sb=16, size_so=12, size_tb=3, vs_t=?)
+```
+
+DFTTest算法降噪
+
+- `plane` 整数组。降噪处理的平面，全平面即 `[0, 1, 2]`
+- `nr_lv` 浮点值。降噪强度
+- `size_sb` 整数值。空域窗口长度
+- `size_so` 整数值。空域重叠量
+- `size_tb` 整数值。时域长度（帧数）
+
+***
+
+### DFTT_NV (开发版)
+
+```python
+DFTT_NV(input=?, plane=[0], nr_lv=8.0, size_sb=16, size_so=12, size_tb=3, gpu=0, gpu_t=2, vs_t=?)
+```
+
+DFTTest算法降噪
+
+- `plane` 整数组。降噪处理的平面，全平面即 `[0, 1, 2]`
+- `nr_lv` 浮点值。降噪强度
+- `size_sb` 整数值。空域窗口长度
+- `size_so` 整数值。空域重叠量
+- `size_tb` 整数值。时域长度（帧数）
+- `gpu` <0|1|2> 指定显卡，0为排序一号
+- `gpu_t` <1|2|3> 指定显卡线程数
+
+***
+
 ### FFT3D_STD
 
 > 所需依赖：[FFT3DFilter](https://vsdb.top/plugins/fft3dfilter) + [libfftw3f-3.dll](http://fftw.org/install/windows.html) + [Neo_FFT3D](https://vsdb.top/plugins/neo_fft3d)
