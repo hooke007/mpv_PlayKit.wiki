@@ -122,7 +122,7 @@ plugins
 [BM3D](https://vsdb.top/plugins/bm3d)  
 [BM3DCUDA_RTC](https://vsdb.top/plugins/bm3dcuda_rtc)  
 [Bwdif](https://vsdb.top/plugins/bwdif)  
-[DFTTest](https://vsdb.top/plugins/dfttest)  
+[dfttest2](https://github.com/AmusementClub/vs-dfttest2)  
 [EEDI2CUDA](https://github.com/ruihe774/VapourSynth-EEDI2CUDA)  
 [EEDI3](https://vsdb.top/plugins/eedi3m)  
 [FFT3DFilter](https://vsdb.top/plugins/fft3dfilter)  
@@ -640,6 +640,8 @@ CCD_STD(input=?, nr_lv=20.0, vs_t=?)
 
 ### DFTT_STD (开发版)
 
+> 所需依赖：[dfttest2_CPU](https://github.com/AmusementClub/vs-dfttest2)
+
 ```python
 DFTT_STD(input=?, plane=[0], nr_lv=8.0, size_sb=16, size_so=12, size_tb=3, vs_t=?)
 ```
@@ -655,6 +657,8 @@ DFTTest算法降噪
 ***
 
 ### DFTT_NV (开发版)
+
+> 所需依赖：[dfttest2_GPURTC](https://github.com/AmusementClub/vs-dfttest2)
 
 ```python
 DFTT_NV(input=?, plane=[0], nr_lv=8.0, size_sb=16, size_so=12, size_tb=3, gpu=0, gpu_t=2, vs_t=?)
@@ -847,7 +851,7 @@ DEINT_STD(input=?, ref_m=1, tff=True, gpu=-1, deint_m=1, vs_t=?)
 > （可选）  
 > py-scripts: [mvsfunc](https://vsdb.top/plugins/mvsfunc)  
 > pip3: `vstools` `vsdenoise` `vsexprtools` `vsrgtools`  
-> plugins: [Bwdif](https://vsdb.top/plugins/bwdif) + [fmtconv](https://vsdb.top/plugins/fmtc) + [BM3D](https://vsdb.top/plugins/bm3d) + [RemoveGrain](https://vsdb.top/plugins/rgvs) + [KNLMeansCL](https://vsdb.top/plugins/knlm) + [DFTTest](https://vsdb.top/plugins/dfttest)
+> plugins: [Bwdif](https://vsdb.top/plugins/bwdif) + [fmtconv](https://vsdb.top/plugins/fmtc) + [BM3D](https://vsdb.top/plugins/bm3d) + [RemoveGrain](https://vsdb.top/plugins/rgvs) + [KNLMeansCL](https://vsdb.top/plugins/knlm) + [dfttest2](https://github.com/AmusementClub/vs-dfttest2)
 
 ```python
 DEINT_EX(input=?, fps_in=23.976, obs=True, deint_lv=6, src_type=0, deint_den=1, tff=0, cpu=True, gpu=-1, vs_t=?)
