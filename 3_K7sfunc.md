@@ -272,13 +272,13 @@ CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0
 > 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-ESRGAN_DML(input=?, lt_hd=False, model=5000, scale=2, gpu=0, gpu_t=2, vs_t=?)
+ESRGAN_DML(input=?, lt_hd=False, model=5005, scale=2, gpu=0, gpu_t=2, vs_t=?)
 ```
 
 用 Real-ESRGAN 固定放大整数倍（只适合Anime风格）。
 
 - `lt_hd` <True|False> 是否对超过HD分辨率（720P）的源进行处理
-- `model` <0|2|5000|5001|5002|5003|5004> 使用的模型，0为realesr-animevideoxs，2为realesr-animevideov3，5000-5004分别为janai的最快和最好质量型号
+- `model` <0|2|5005|5006|5007> 使用的模型，0为realesr-animevideoxs，2为realesr-animevideov3，5005-5007分别为janai的最快和最好质量型号
 - `scale` <1|2|3|4> 放大倍率，1为不放大。animevideoxs模型原生放大2倍，animevideov3模型原生放大4倍，janai模型原生放大2倍
 - `gpu` <0|1|2> 指定显卡，0为排序一号
 - `gpu_t` 整数。指定显卡线程数（最大不要超过4）
@@ -292,11 +292,16 @@ ESRGAN_DML(input=?, lt_hd=False, model=5000, scale=2, gpu=0, gpu_t=2, vs_t=?)
 ```python
 ESRGAN_NV(input=?, lt_hd=False, model=5000, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
+```python
+# 开发版
+ESRGAN_NV(input=?, lt_hd=False, model=5005, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+```
 
 用 Real-ESRGAN 固定放大整数倍（只适合Anime风格）。
 
 - `lt_hd` <True|False> 是否对超过HD分辨率（720P）的源进行处理
 - `model` <0|2|5000|5001|5002|5003|5004> 使用的模型，0为realesr-animevideoxs，2为realesr-animevideov3，5000-5004分别为janai的最快和最好质量型号
+- （开发版） `model` <0|2|5005|5006|5007> 使用的模型，0为realesr-animevideoxs，2为realesr-animevideov3，5005-5007分别为janai的最快和最好质量型号
 - `scale` <1|2|3|4> 放大倍率，1为不放大。animevideoxs模型原生放大2倍，animevideov3模型原生放大4倍，janai模型原生放大2倍
 - `gpu` <0|1|2> 指定显卡，0为排序一号
 - `gpu_t` 整数。指定显卡线程数（最大不要超过4）
