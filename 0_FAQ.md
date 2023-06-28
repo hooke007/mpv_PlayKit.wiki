@@ -133,6 +133,11 @@ _也可以从控制台<kbd>`</kbd>查看是否存在报错_
 
 常见于使用`--gpu-context=d3d11`时，此时应尝试`--d3d11-flip=no`
 
+## 杜比视界偏色
+
+`--vo=gpu` 不支持dovi的正常渲染，改用 `--vo=gpu-next` 。  
+_但是 gpu-next 存在大量功能差异，参见 [#39](https://github.com/hooke007/MPV_lazy/discussions/39)_
+
 
 ## 观看HDR时不做SDR转换
 
