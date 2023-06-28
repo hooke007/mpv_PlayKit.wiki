@@ -155,22 +155,24 @@ plugins
 
 ***
 
-### FMT_CHANGE (开发版)
+### FMT_CHANGE
 
 ```python
 FMT_CHANGE(input=?, fmtc=False, algo=1, param_a=0.0, param_b=0.0, w_out=0, h_out=0, fmt_pix=-1, dither=0, vs_t=?)
 ```
 
-（备用）格式转换
+(开发版)（备用）格式转换
 
-- `fmtc` <True|False>
-- `algo` <1|2|3|4> 缩放算法，分别对应： bilinear bicubic lanczos spline36
-- `param_a` 浮点值。仅当 algo 为 2 或 3 时有效
-- `param_b` 浮点值。仅当 algo 为 2 时有效
-- `w_out` 整数值。输出宽度
-- `h_out` 整数值。输出高度
-- `fmt_pix` <-1|0|1|2|3> 像素格式，分别对应： 同源 自动 yuv420p8 yuv420p10 yuv444p16
-- `dither` <0|1|2|3> 色深抖动算法，分别对应： none ordered random error_diffusion
+||||
+|:---|:---|:---|
+| `fmtc` | <True/False> ||
+| `algo` | <1/2/3/4> | 缩放算法，分别对应： bilinear bicubic lanczos spline36 |
+| `param_a` | 浮点 | 仅当 algo 为 2 或 3 时有效 |
+| `param_b` | 浮点 | 仅当 algo 为 2 时有效 |
+| `w_out` | 整数 | 输出宽度 |
+| `h_out` | 整数 | 输出高度 |
+| `fmt_pix` | <-1/0/1/2/3> | 像素格式，分别对应： 同源 自动 yuv420p8 yuv420p10 yuv444p16 |
+| `dither` | <0/1/2/3> | 色深抖动算法，分别对应： none ordered random error_diffusion |
 
 ***
 
@@ -186,11 +188,13 @@ FMT_CTRL(input=?, h_max=0, h_ret=False, spl_b=1/3, spl_c=1/3, fmt_pix=0, vs_t=?)
 
 用于检测或限制尺寸、像素格式。
 
-- `h_max` 整数值。表示检测的最大高度限制
-- `h_ret` <True|False> 当为 `True` 时，中断后续执行。否则转换输入源到 `h_max` 指定的高度
-- (开发版) `spl_b` 浮点值。转换时所用的算法为bcspline，此项和下一项分别对应B、C的值
-- (开发版) `spl_c` 浮点值。
-- `fmt_pix` <0|1|2|3> vs的像素格式，0表示自动，其它几个值分别对应 yuv420p8 yuv420p10 yuv444p16
+||||
+|:---|:---|:---|
+| `h_max` | 整数 | 表示检测的最大高度限制 |
+| `h_ret` | <True/False> | 当为 `True` 时，中断后续执行。否则转换输入源到 `h_max` 指定的高度 |
+| (开发版) `spl_b` | 浮点 | 转换时所用的算法为bcspline，此项和下一项分别对应B、C的值 |
+| (开发版) `spl_c` | 浮点 ||
+| `fmt_pix` | <0/1/2/3> | 像素格式，0表示自动，其它几个值分别对应 yuv420p8 yuv420p10 yuv444p16 |
 
 P.S. 简易的使用 `FMT_CTRL(input=?)` 来限制或转换输入源在YUV10位内
 
@@ -204,8 +208,10 @@ FPS_CHANGE(input=?, fps_in=24.0, fps_out=60.0, vs_t=?)
 
 用于转换帧率（不支持VFR）。
 
-- `fps_in` 浮点值。指定输入源的帧率
-- `fps_out` 浮点值。指定输出的帧率
+||||
+|:---|:---|:---|
+| `fps_in` | 浮点 | 指定输入源的帧率 |
+| `fps_out` | 浮点 | 指定输出的帧率 |
 
 ***
 
@@ -217,10 +223,12 @@ FPS_CTRL(input=?, fps_in=23.976, fps_max=32.0, fps_out=None, fps_ret=False, vs_t
 
 用于检测或限制帧率。
 
-- `fps_in` 浮点值。指定输入源的帧率
-- `fps_max` 浮点值。指定检测的最大帧率
-- `fps_out` （可选）浮点值
-- `fps_ret` <True|False> 当为 `True` 时，中断后续执行。否则转换输入源到 `fps_out` 指定的帧率，如果 `fps_out` 未填写则使用 `fps_max` 的值
+||||
+|:---|:---|:---|
+| `fps_in` | 浮点 | 指定输入源的帧率 |
+| `fps_max` | 浮点 | 指定检测的最大帧率 |
+| `fps_out` | （可选）浮点 | 指定输出的帧率 |
+| `fps_ret` | <True/False> | 当为 `True` 时，中断后续执行。否则转换输入源到 `fps_out` 指定的帧率，如果 `fps_out` 未填写则使用 `fps_max` 的值 |
 
 ***
 
@@ -239,10 +247,12 @@ ACNET_STD(input=?, nr=1, nr_lv=1, gpu=0, gpu_m=1, vs_t=?)
 使用acnet算法固定放大两倍，附带降噪（只适合Anime风格）。  
 追求速度应使用着色器版本，例如 ACNet_HDN_L1.glsl
 
-- `nr` <0|1> 是否降噪，0为禁用
-- `nr_lv` <1|2|3> 降噪强度
-- `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_m` <1|2> 选择其中一种显卡加速模式，分别对应 opencl cuda
+||||
+|:---|:---|:---|
+| `nr` | <0/1> | 是否降噪，0为禁用 |
+| `nr_lv` | <1/2/3> | 降噪强度 |
+| `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
+| `gpu_m` | <1/2> | 选择其中一种显卡加速模式，分别对应 opencl cuda |
 
 ***
 
@@ -256,18 +266,20 @@ CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0
 
 用 Real-CUGAN (pro) 固定放大两倍，附带降噪（只适合Anime风格）。
 
-- `lt_hd` <True|False> 是否对超过HD分辨率（720P）的源进行处理
-- `nr_lv` <-1|0|3> 降噪强度，-1为不降噪
-- `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
-- `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K）
-- `ws_size` 大于0的整数。约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制
+||||
+|:---|:---|:---|
+| `lt_hd` | <True/False> | 是否对超过HD分辨率（720P）的源进行处理 |
+| `nr_lv` | <-1/0/3> | 降噪强度，-1为不降噪 |
+| `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
+| `gpu_t` | 整数 | 指定显卡线程数（最大不要超过4） |
+| `st_eng` | <True/False> | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K） |
+| `ws_size` | 大于0的整数 | 约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
 在禁用 `lt_hd` 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。
 
 ***
 
-### ESRGAN_DML (开发版)
+### ESRGAN_DML
 
 > 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
@@ -275,13 +287,15 @@ CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0
 ESRGAN_DML(input=?, lt_hd=False, model=5005, scale=2, gpu=0, gpu_t=2, vs_t=?)
 ```
 
-用 Real-ESRGAN 固定放大整数倍（只适合Anime风格）。
+(开发版)用 Real-ESRGAN 固定放大整数倍（只适合Anime风格）。
 
-- `lt_hd` <True|False> 是否对超过HD分辨率（720P）的源进行处理
-- `model` <0|2|5005|5006|5007> 使用的模型，0为realesr-animevideoxs，2为realesr-animevideov3，5005-5007分别为janai的最快和最好质量型号
-- `scale` <1|2|3|4> 放大倍率，1为不放大。animevideoxs模型原生放大2倍，animevideov3模型原生放大4倍，janai模型原生放大2倍
-- `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
+||||
+|:---|:---|:---|
+| `lt_hd` | <True/False> | 是否对超过HD分辨率（720P）的源进行处理 |
+| `model` | <0/2/5005/5006/5007> | 使用的模型，0为realesr-animevideoxs，2为realesr-animevideov3，5005-5007分别为janaiv2的最快和最好质量型号 |
+| `scale` | <1/2/3/4> | 放大倍率，1为不放大。animevideoxs模型原生放大2倍，animevideov3模型原生放大4倍，janaiv2模型原生放大2倍 |
+| `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
+| `gpu_t` | 整数 | 指定显卡线程数（最大不要超过4） |
 
 ***
 
@@ -299,14 +313,16 @@ ESRGAN_NV(input=?, lt_hd=False, model=5005, scale=2, gpu=0, gpu_t=2, st_eng=Fals
 
 用 Real-ESRGAN 固定放大整数倍（只适合Anime风格）。
 
-- `lt_hd` <True|False> 是否对超过HD分辨率（720P）的源进行处理
-- `model` <0|2|5000|5001|5002|5003|5004> 使用的模型，0为realesr-animevideoxs，2为realesr-animevideov3，5000-5004分别为janai的最快和最好质量型号
-- （开发版） `model` <0|2|5005|5006|5007> 使用的模型，0为realesr-animevideoxs，2为realesr-animevideov3，5005-5007分别为janai的最快和最好质量型号
-- `scale` <1|2|3|4> 放大倍率，1为不放大。animevideoxs模型原生放大2倍，animevideov3模型原生放大4倍，janai模型原生放大2倍
-- `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
-- `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K）
-- `ws_size` 大于0的整数。约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制
+||||
+|:---|:---|:---|
+| `lt_hd` | <True/False> | 是否对超过HD分辨率（720P）的源进行处理 |
+| `model` | <0/2/5000/5001/5002/5003/5004> | 使用的模型，0为realesr-animevideoxs，2为realesr-animevideov3，5000-5004分别为janai的最快和最好质量型号 |
+| （开发版）`model` | <0/2/5005/5006/5007> | 使用的模型，0为realesr-animevideoxs，2为realesr-animevideov3，5005-5007分别为janaiv2的最快和最好质量型号 |
+| `scale` | <1/2/3/4> | 放大倍率，1为不放大。animevideoxs模型原生放大2倍，animevideov3模型原生放大4倍，janaiv2模型原生放大2倍 |
+| `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
+| `gpu_t` | 整数 | 指定显卡线程数（最大不要超过4） |
+| `st_eng` | <True/False> | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K） |
+| `ws_size` | 大于0的整数 | 约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
 在禁用 `lt_hd` 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。
 
@@ -323,15 +339,17 @@ NNEDI3_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
 用nnedi3算法固定放大两倍。  
 追求速度应使用着色器版本，例如 nnedi3_nns128_win8x4.glsl
 
-- `ext_proc` <True|False> 是否使用外部的格式转换处理（提速）
-- `nsize` <0|4> 分别对应 8x6 8x4
-- `nns` <2|3|4> 分别对应 64 128 256
-- `cpu` <True|False> 分别对应使用cpu还是gpu
-- `gpu` <-1|0|1|2> 指定显卡，0为排序一号，-1为自动
+||||
+|:---|:---|:---|
+| `ext_proc` | <True/False> | 是否使用外部的格式转换处理（提速） |
+| `nsize` | <0/4> | 分别对应 8x6 8x4 |
+| `nns` | <2/3/4> | 分别对应 64 128 256 |
+| `cpu` | <True/False> | 分别对应使用cpu还是gpu |
+| `gpu` | <-1/0/1/2> | 指定显卡，0为排序一号，-1为自动 |
 
 ***
 
-### WAIFU_DML (开发版)
+### WAIFU_DML
 
 > 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
@@ -339,14 +357,16 @@ NNEDI3_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
 WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, scale=2, gpu=0, gpu_t=2, vs_t=?)
 ```
 
-用 waifu2x 固定放大整数倍（只适合Anime风格）。
+(开发版)用 waifu2x 固定放大整数倍（只适合Anime风格）。
 
-- `lt_hd` <True|False> 是否对超过HD分辨率（720P）的源进行处理
-- `model` <3|5|6> 使用的模型，3为upconv_7_anime_style_art_rgb，5为upresnet10，6为cunet
-- `nr_lv` <-1|0|1|2|3> 降噪强度，-1为不降噪
-- `scale` <1|2|3|4> 放大倍率，1为不放大，原生放大倍率为2倍
-- `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
+||||
+|:---|:---|:---|
+| `lt_hd` | <True/False> | 是否对超过HD分辨率（720P）的源进行处理 |
+| `model` | <3/5/6> | 使用的模型，3为upconv_7_anime_style_art_rgb，5为upresnet10，6为cunet |
+| `nr_lv` | <-1/0/1/2/3> | 降噪强度，-1为不降噪 |
+| `scale` | <1/2/3/4> | 放大倍率，1为不放大。原生放大倍率为2倍 |
+| `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
+| `gpu_t` | 整数 | 指定显卡线程数（最大不要超过4） |
 
 ***
 
@@ -364,14 +384,16 @@ WAIFU_NV(input=?, lt_hd=False, model=3, nr_lv=1, scale=2, gpu=0, gpu_t=2, st_eng
 
 用 waifu2x 固定放大整数倍（只适合Anime风格）。
 
-- `lt_hd` <True|False> 是否对超过HD分辨率（720P）的源进行处理
-- （开发版）`model` <3|5|6> 使用的模型，3为upconv_7_anime_style_art_rgb，5为upresnet10，6为cunet
-- `nr_lv` <-1|0|1|2|3> 降噪强度，-1为不降噪
-- `scale` <1|2|3|4> 放大倍率，1为不放大，原生放大倍率为2倍
-- `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
-- `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K）
-- `ws_size` 大于0的整数。约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制
+||||
+|:---|:---|:---|
+| `lt_hd` | <True/False> | 是否对超过HD分辨率（720P）的源进行处理 |
+| （开发版）`model` | <3/5/6> | 使用的模型，3为upconv_7_anime_style_art_rgb，5为upresnet10，6为cunet |
+| `nr_lv` | <-1/0/1/2/3> | 降噪强度，-1为不降噪 |
+| `scale` | <1/2/3/4> | 放大倍率，1为不放大。原生放大倍率为2倍 |
+| `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
+| `gpu_t` | 整数 | 指定显卡线程数（最大不要超过4） |
+| `st_eng` | <True/False> | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K） |
+| `ws_size` | 大于0的整数 | 约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
 ***
 
@@ -389,10 +411,12 @@ MVT_LQ(input=?, fps_in=23.976, fps_out=59.940, recal=True, block=True, vs_t=?)
 
 补帧至任意帧率（不支持VFR）。
 
-- `fps_in` 浮点值。指定输入源的帧率
-- `fps_out` 浮点值。指定输出帧率
-- `recal` <True|False> 是否使用二次分析
-- `block` <True|False> 是否使用Block模式
+||||
+|:---|:---|:---|
+| `fps_in` | 浮点 | 指定输入源的帧率 |
+| `fps_out` | 浮点 | 指定输出帧率 |
+| `recal` | <True/False> | 是否使用二次分析 |
+| `block` | <True/False> | 是否使用Block模式（速度快） |
 
 ***
 
@@ -406,8 +430,10 @@ MVT_STD(input=?, fps_in=23.976, fps_out=59.940, vs_t=?)
 
 补帧至任意帧率（不支持VFR）。
 
-- `fps_in` 浮点值。指定输入源的帧率
-- `fps_out` 浮点值。指定输出帧率
+||||
+|:---|:---|:---|
+| `fps_in` | 浮点 | 指定输入源的帧率 |
+| `fps_out` | 浮点 | 指定输出帧率 |
 
 ***
 
@@ -421,8 +447,10 @@ MVT_POT(input=?, fps_in=23.976, fps_out=59.940, vs_t=?)
 
 用mvtools的block或flow模式补帧至任意帧率（不支持VFR；移植自Potplayer）。
 
-- `fps_in` 浮点值。指定输入源的帧率
-- `fps_out` 浮点值。指定输出帧率
+||||
+|:---|:---|:---|
+| `fps_in` | 浮点 | 指定输入源的帧率 |
+| `fps_out` | 浮点 | 指定输出帧率 |
 
 ***
 
@@ -436,13 +464,15 @@ MVT_MQ(input=?, fps_in=23.976, fps_out=59.940, qty_lv=1, block=True, blksize=8, 
 
 用mvtools的block或flow模式补帧至任意帧率（不支持VFR；修改自xvs）。
 
-- `fps_in` 浮点值。指定输入源的帧率
-- `fps_out` 浮点值。指定输出帧率
-- `qty_lv` <1|2|3> 质量等级
-- `block` <True|False> 是否使用Block模式
-- `blksize` <4|8|16|32> 块尺寸
-- `thscd1` 整数，块阈值1
-- `thscd2` <0~255> 整数，块阈值2
+||||
+|:---|:---|:---|
+| `fps_in` | 浮点 | 指定输入源的帧率 |
+| `fps_out` | 浮点 | 指定输出帧率 |
+| `qty_lv` | <1/2/3> | 质量等级 |
+| `block` | <True/False> | 是否使用Block模式（速度快） |
+| `blksize` | <4/8/16/32> | 块尺寸 |
+| `thscd1` | 整数 | 块阈值1 |
+| `thscd2` | <0~255> 整数 | 块阈值2 |
 
 ***
 
@@ -460,13 +490,15 @@ RIFE_STD(input=?, sc_mode=1, skip=True, stat_th=60.0, fps_num=2, fps_den=1, gpu=
 
 用 rife v4.6 补帧至任意倍率。
 
-- `sc_mode` <0|1|2> 场景切换检测的模式，0为禁用
-- (开发版) `skip` <True|False> 是否跳过静止帧，不对该类帧进行补偿计算
-- `stat_th` 浮点值。静止帧的检测阈值，不对该类帧进行补偿计算
-- `fps_num` 整数
-- `fps_den` 整数。fps_num/fps_den 的值即帧率倍数（计算结果可为浮点）
-- `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
+||||
+|:---|:---|:---|
+| `sc_mode` | <0/1/2> | 场景切换检测的模式，0为禁用 |
+| (开发版) `skip` | <True/False> | 是否跳过静止帧，不对该类帧进行补偿计算 |
+| `stat_th` | 浮点 | 静止帧的检测阈值，不对该类帧进行补偿计算 |
+| `fps_num` | 整数 | fps_num/fps_den 的值即帧率倍数（计算结果可为浮点） |
+| `fps_den` | 整数 ||
+| `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
+| `gpu_t` | 整数 | 指定显卡线程数（最大不要超过4） |
 
 ***
 
@@ -480,20 +512,22 @@ RIFE_STD(input=?, sc_mode=1, skip=True, stat_th=60.0, fps_num=2, fps_den=1, gpu=
 > plugins: [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
-RIFE_NV(input=?, lt_d2k=False, sc_mode=1, fps_num=2, t_tta=False, ext_proc=True, gpu=0, gpu_t=2, vs_t=?)
+RIFE_NV(input=?, lt_d2k=False, sc_mode=1, fps_num=2, t_tta=False, ext_proc=True, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
 用 rife v4.6 补帧至固定整数倍。
 
-- `lt_d2k` <True|False> 是否对超过DCI2K分辨率的源进行补帧
-- `sc_mode` <0|1|2> 场景切换检测的模式，0为禁用
-- `fps_num` <2|3|4> 补帧倍率
-- `t_tta` <True|False> 是否使用ensemble版模型
-- `ext_proc` <True|False> 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎）
-- `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
-- `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（QVGA→DCI4K）
-- `ws_size` 大于0的整数。约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制
+||||
+|:---|:---|:---|
+| `lt_d2k` | <True/False> | 是否对超过DCI2K分辨率的源进行补帧 |
+| `sc_mode` | <0/1/2> | 场景切换检测的模式，0为禁用 |
+| `fps_num` | <2/3/4> | 补帧倍率 |
+| `t_tta` | <True/False> | 是否使用ensemble版模型 |
+| `ext_proc` | <True/False> | 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎） |
+| `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
+| `gpu_t` | 整数 | 指定显卡线程数（最大不要超过4） |
+| `st_eng` | <True/False> | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（QVGA→DCI4K） |
+| `ws_size` | 大于0的整数 | 约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
 ***
 
@@ -511,12 +545,14 @@ RIFE_NV_ORT(input=?, sc_mode=1, fps_num=2, cudnn=False, ext_proc=False, gpu=0, g
 
 用 rife v4.6 补帧至固定整数倍。（尽量改用 RIFE_STD ，因为此模块的效率比它还低）
 
-- `sc_mode` <0|1|2> 场景切换检测的模式，0为禁用
-- `fps_num` <2|3|4> 补帧倍率
-- `cudnn` <True|False> 是否使用cudnn（提速但会导致跳转变慢与瞬时的高显存消耗）
-- `ext_proc` <True|False> 是否使用外部的填充裁切处理
-- `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
+||||
+|:---|:---|:---|
+| `sc_mode` | <0/1/2> | 场景切换检测的模式，0为禁用 |
+| `fps_num` | <2/3/4> | 补帧倍率 |
+| `cudnn` | <True/False> | 是否使用cudnn（提速但会导致跳转变慢与瞬时的高显存消耗） |
+| `ext_proc` | <True/False> | 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎） |
+| `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
+| `gpu_t` | 整数 | 指定显卡线程数（最大不要超过4） |
 
 ***
 
@@ -530,10 +566,12 @@ SVP_LQ(input=?, fps_in=23.976, fps_num=2, cpu=0, gpu=0, vs_t=?)
 
 用svpflow算法（修改自mvtools的flow模式）补帧至固定整数倍。
 
-- `fps_in` 浮点值。指定输入源的帧率
-- `fps_num` <2|3|4> 补帧倍率
-- `cpu` <0|1> 是否只使用CPU，0为启用显卡加速
-- `gpu` <0|11|12|21> 指定显卡，0为排序一号
+||||
+|:---|:---|:---|
+| `fps_in` | 浮点 | 指定输入源的帧率 |
+| `fps_num` | <2/3/4> | 补帧倍率 |
+| `cpu` | <0/1> | 是否只使用CPU，0为启用显卡加速 |
+| `gpu` | <0/11/12/21> | 指定显卡，0为排序一号 |
 
 ***
 
@@ -547,10 +585,12 @@ SVP_STD(input=?, fps_in=23.976, fps_out=1, cpu=0, gpu=0, vs_t=?)
 
 用svpflow算法（修改自mvtools的flow模式）补帧至任意帧率（不支持VFR）。
 
-- `fps_in` 浮点值。指定输入源的帧率
-- `fps_out` 浮点值。指定输出的帧率
-- `cpu` <0|1> 是否只使用CPU，0为启用显卡加速
-- `gpu` <0|11|12|21> 指定显卡，0为排序一号
+||||
+|:---|:---|:---|
+| `fps_in` | 浮点 | 指定输入源的帧率 |
+| `fps_num` | <2/3/4> | 补帧倍率 |
+| `cpu` | <0/1> | 是否只使用CPU，0为启用显卡加速 |
+| `gpu` | <0/11/12/21> | 指定显卡，0为排序一号 |
 
 ***
 
@@ -564,10 +604,12 @@ SVP_HQ(input=?, fps_in=23.976, fps_dp=1, cpu=0, gpu=0, vs_t=?)
 
 用svpflow算法（修改自mvtools的flow模式）补帧至60（不支持VFR；移植自 [natural-harmonia-gropius](https://github.com/natural-harmonia-gropius) 的旧脚本）。
 
-- `fps_in` 浮点值。指定输入源的帧率
-- `fps_dp` 浮点值。指定显示器刷新率
-- `cpu` <0|1> 是否只使用CPU，0为启用显卡加速
-- `gpu` <0|11|12|21> 指定显卡，0为排序一号
+||||
+|:---|:---|:---|
+| `fps_in` | 浮点 | 指定输入源的帧率 |
+| `fps_dp` | 浮点 | 指定显示器刷新率 |
+| `cpu` | <0/1> | 是否只使用CPU，0为启用显卡加速 |
+| `gpu` | <0/11/12/21> | 指定显卡，0为排序一号 |
 
 ***
 
@@ -581,13 +623,15 @@ SVP_PRO(input=?, fps_in=23.976, fps_num=2, fps_den=1, abs=False, cpu=0, nvof=Fal
 
 用svpflow算法（修改自mvtools的flow模式）补帧（修改自 [BlackMickey](https://github.com/BlackMickey) 的方案）。
 
-- `fps_in` 浮点值。指定输入源的帧率
-- `fps_num` 整数值
-- `fps_den` 整数值
-- `abs` <True|False> 当为 `True` 时，fps_num/fps_den 的计算结果为输出的帧率；否则为输出的倍率
-- `cpu` <0|1> 是否只使用CPU，0为启用显卡加速
-- `nvof` <True|False> 是否使用nvdia optical flow（启用时需要启用显卡加速）
-- `gpu` <0|11|12|21> 指定显卡，0为排序一号
+||||
+|:---|:---|:---|
+| `fps_in` | 浮点 | 指定输入源的帧率 |
+| `fps_num` | 整数 ||
+| `fps_den` | 整数 ||
+| `abs` | <True/False> | 当为 `True` 时，fps_num/fps_den 的计算结果为输出的帧率；否则为输出的倍率 |
+| `cpu` | <0/1> | 是否只使用CPU，0为启用显卡加速 |
+| `nvof` | <True/False> | 是否使用nvdia optical flow（启用时需要启用显卡加速） |
+| `gpu` | <0/11/12/21> | 指定显卡，0为排序一号 |
 
 ***
 
@@ -595,7 +639,7 @@ SVP_PRO(input=?, fps_in=23.976, fps_num=2, fps_den=1, abs=False, cpu=0, nvof=Fal
 
 ***
 
-### BILA_NV (开发版)
+### BILA_NV
 
 > 所需依赖：[BilateralGPU_RTC](https://vsdb.top/plugins/bilateralgpu_rtc)
 
@@ -603,12 +647,14 @@ SVP_PRO(input=?, fps_in=23.976, fps_num=2, fps_den=1, abs=False, cpu=0, nvof=Fal
 BILA_NV(input=?, nr_spat=[3.0, 0.0, 0.0], nr_csp=[0.02, 0.0, 0.0], gpu=0, gpu_t=4, vs_t=?)
 ```
 
-用双边滤波算法降噪。
+ (开发版)用双边滤波算法降噪。
 
-- `nr_spat` 浮点数组。每平面的降噪强度
-- `nr_csp` 浮点数组。每平面的模糊强度
-- `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过CPU线程数）
+||||
+|:---|:---|:---|
+| `nr_spat` | 浮点数组 | 每平面的降噪强度 |
+| `nr_csp` | 浮点数组 | 每平面的模糊强度 |
+| `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
+| `gpu_t` | 整数 | 指定显卡线程数（最大不要超过CPU线程数） |
 
 ***
 
@@ -622,10 +668,12 @@ BM3D_NV(input=?, nr_lv=[5,1,1], bs_ref=8, bs_out=7, gpu=0, vs_t=?)
 
 用bm3d算法降噪。
 
-- `nr_lv` 整数组。每平面的降噪强度
-- `bs_ref` <1|2|3|4|5|6|7|8> 参考帧的block_step
-- `bs_out` <1|2|3|4|5|6|7|8> 处理帧的block_step，应小于 bs_ref 的值
-- `gpu` <0|1|2> 指定显卡，0为排序一号
+||||
+|:---|:---|:---|
+| `nr_lv` | 整数组 | 每平面的降噪强度 |
+| `bs_ref` | <1/2/3/4/5/6/7/8> | 参考帧的block_step |
+| `bs_out` | <1/2/3/4/5/6/7/8> | 处理帧的block_step，应小于 `bs_ref` 的值 |
+| `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
 
 ***
 
@@ -639,11 +687,13 @@ CCD_STD(input=?, nr_lv=20.0, vs_t=?)
 
 降低彩噪。
 
-- `nr_lv` 浮点值。降噪强度
+||||
+|:---|:---|:---|
+| `nr_lv` | 浮点 | 降噪强度 |
 
 ***
 
-### DFTT_STD (开发版)
+### DFTT_STD
 
 > 所需依赖：[dfttest2_CPU](https://github.com/AmusementClub/vs-dfttest2)
 
@@ -651,17 +701,19 @@ CCD_STD(input=?, nr_lv=20.0, vs_t=?)
 DFTT_STD(input=?, plane=[0], nr_lv=8.0, size_sb=16, size_so=12, size_tb=3, vs_t=?)
 ```
 
-DFTTest算法降噪
+ (开发版)DFTTest算法降噪
 
-- `plane` 整数组。降噪处理的平面，全平面即 `[0, 1, 2]`
-- `nr_lv` 浮点值。降噪强度
-- `size_sb` 整数值。空域窗口长度
-- `size_so` 整数值。空域重叠量
-- `size_tb` 整数值。时域长度（帧数）
+||||
+|:---|:---|:---|
+| `plane` | 整数组 | 降噪处理的平面，全平面即 `[0, 1, 2]` |
+| `nr_lv` | 浮点 | 降噪强度 |
+| `size_sb` | 整数 | 空域窗口长度 |
+| `size_so` | 整数 | 空域重叠量 |
+| `size_tb` | 整数 | 时域长度（帧数） |
 
 ***
 
-### DFTT_NV (开发版)
+### DFTT_NV
 
 > 所需依赖：[dfttest2_GPURTC](https://github.com/AmusementClub/vs-dfttest2)
 
@@ -669,15 +721,17 @@ DFTTest算法降噪
 DFTT_NV(input=?, plane=[0], nr_lv=8.0, size_sb=16, size_so=12, size_tb=3, gpu=0, gpu_t=4, vs_t=?)
 ```
 
-DFTTest算法降噪
+ (开发版)DFTTest算法降噪
 
-- `plane` 整数组。降噪处理的平面，全平面即 `[0, 1, 2]`
-- `nr_lv` 浮点值。降噪强度
-- `size_sb` 整数值。空域窗口长度
-- `size_so` 整数值。空域重叠量
-- `size_tb` 整数值。时域长度（帧数）
-- `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过CPU线程数）
+||||
+|:---|:---|:---|
+| `plane` | 整数组 | 降噪处理的平面，全平面即 `[0, 1, 2]` |
+| `nr_lv` | 浮点 | 降噪强度 |
+| `size_sb` | 整数 | 空域窗口长度 |
+| `size_so` | 整数 | 空域重叠量 |
+| `size_tb` | 整数 | 时域长度（帧数） |
+| `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
+| `gpu_t` | 整数 | 指定显卡线程数（最大不要超过CPU线程数） |
 
 ***
 
@@ -691,11 +745,13 @@ FFT3D_STD(input=?, mode=1, nr_lv=2.0, plane=[0], frame_bk=3, cpu_t=6, vs_t=?)
 
 用fft3d算法降噪。
 
-- `mode` <1|2> fft3d内核，分别对应 FFT3DFilter Neo-FFT3D
-- `nr_lv` 浮点值。降噪强度
-- `plane` 整数组。降噪处理的平面，全平面即 `[0, 1, 2]`
-- `frame_bk` <-1|0|1|2|3|4|5> -1=仅锐化和去光晕 // 0=Temporal Kalman // 1=2D (spatial) Wiener // 2 --- 5 =N帧的3D Wiener
-- `cpu_t` 整数。使用的处理器线程
+||||
+|:---|:---|:---|
+| `mode` | <1/2> | fft3d内核，分别对应 FFT3DFilter Neo-FFT3D |
+| `nr_lv` | 浮点 | 降噪强度 |
+| `plane` | 整数组 | 降噪处理的平面，全平面即 `[0, 1, 2]` |
+| `frame_bk` | <-1/0/1/2/3/4/5> | -1为仅锐化和去光晕 // 0为Temporal Kalman // 1为2D (spatial) Wiener // 2 --- 5 为N帧的3D Wiener |
+| `cpu_t` | 整数 | 使用的处理器线程数 |
 
 ***
 
@@ -710,13 +766,15 @@ NLM_STD(input=?, blur_m=2, nlm_m=1, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0,
 用NL-means算法降噪。  
 追求速度应使用着色器版本，例如 ../shaders/nlmeans.glsl
 
-- `blur_m` <0|1|2> 分离模式。0为不使用
-- `nlm_m` <1|2> 降噪核心，分别对应 OpenCL cpu
-- `frame_num` 整数。降噪帧数
-- `rad_sw` 整数。搜索窗口半径
-- `rad_snw` 整数。近邻窗口半径
-- `nr_lv` 浮点值。降噪强度
-- `gpu` <0|1|2> 指定显卡，0为排序一号
+||||
+|:---|:---|:---|
+| `blur_m` | <0/1/2> | 分离模式。0为不使用 |
+| `nlm_m` | <1/2> | 降噪核心，分别对应 OpenCL cpu |
+| `frame_num` | 整数 | 降噪帧数 |
+| `rad_sw` | 整数 | 搜索窗口半径 |
+| `rad_snw` | 整数 | 近邻窗口半径 |
+| `nr_lv` | 浮点 | 降噪强度 |
+| `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
 
 ***
 
@@ -731,13 +789,15 @@ NLM_NV(input=?, blur_m=2, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0, gp
 用NL-means算法降噪。  
 追求速度应使用着色器版本，例如 ../shaders/nlmeans.glsl
 
-- `blur_m` <0|1|2> 分离模式。0为不使用
-- `frame_num` 整数。降噪帧数
-- `rad_sw` 整数。搜索窗口半径
-- `rad_snw` 整数。近邻窗口半径
-- `nr_lv` 浮点值。降噪强度
-- `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过CPU线程数）
+||||
+|:---|:---|:---|
+| `blur_m` | <0/1/2> | 分离模式。0为不使用 |
+| `frame_num` | 整数 | 降噪帧数 |
+| `rad_sw` | 整数 | 搜索窗口半径 |
+| `rad_snw` | 整数 | 近邻窗口半径 |
+| `nr_lv` | 浮点 | 降噪强度 |
+| `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
+| `gpu_t` | 整数 | 指定显卡线程数（最大不要超过CPU线程数） |
 
 ***
 
@@ -755,8 +815,10 @@ AA_NV(input=?, gpu=-1, gpu_t=4, vs_t=?)
 
 用eedi2算法抗锯齿。
 
-- `gpu` <-1|0|1|2> 指定显卡，0为排序一号，-1为自动
-- `gpu_t` 整数。指定显卡线程数（最大不要超过CPU线程数）
+||||
+|:---|:---|:---|
+| `gpu` | <-1/0/1/2> | 指定显卡，0为排序一号，-1为自动 |
+| `gpu_t` | 整数 | 指定显卡线程数（最大不要超过CPU线程数） |
 
 ***
 
@@ -770,23 +832,27 @@ COLOR_P3W_FIX(input=?, linear=False, vs_t=?)
 
 修复p3错误转换后的白点 https://github.com/mpv-player/mpv/issues/11460
 
-- `linear` <True|False> 是否线性化预处理源
+||||
+|:---|:---|:---|
+| `linear` | <True/False> | 是否线性化预处理源 |
 
 ***
 
-### CSC_RB (开发版)
+### CSC_RB
 
 ```python
 CSC_RB(input=?, cx=4, cy=4, sat_lv1=4.0, sat_lv2=0.8, blur=False, vs_t=?)
 ```
 
-红蓝色度偏移修正。
+ (开发版)红蓝色度偏移修正。
 
-- `cx` 整数值。色度平面的水平移动，正值向左
-- `cy` 整数值。色度平面的垂直移动，正值向左
-- `sat_lv1` 浮点值。mask阈值
-- `sat_lv2` 浮点值。合并饱和度，小于 1.0 则降低饱和度
-- `blur` <True|False> 是否模糊mask
+||||
+|:---|:---|:---|
+| `cx` | 整数 | 色度平面的水平移动，正值向左 |
+| `cy` | 整数 | 色度平面的垂直移动，正值向左 |
+| `sat_lv1` | 浮点 | mask阈值 |
+| `sat_lv2` | 浮点 | 合并饱和度，小于 1.0 则降低饱和度 |
+| `blur` | <True/False> | 是否模糊mask |
 
 ***
 
@@ -800,18 +866,20 @@ DEBAND_STD(input=?, bd_range=15, bdy_rth=48, bdc_rth=48, grainy=48, grainc=48, s
 
 用f3kdb算法去色带。
 
-- `bd_range` 整数。色带检测范围
-- `bdy_rth` 整数。色带检测阈值 —— Y平面
-- `bdc_rth` 整数。色带检测阈值 —— CbCr平面
-- `grainy` 整数。最后阶段添加的颗粒数 —— Y平面
-- `grainc` 整数。最后阶段添加的颗粒数 —— CbCr平面
-- `spl_m` <1|2|3|4> 采样模式，分别对应 Column Square Row Average(Column&Row)
-- `grain_dy` <True|False> 是否使用动态颗粒
-- `depth` <8|10> 最终输出的色深
+||||
+|:---|:---|:---|
+| `bd_range` | 整数 | 色带检测范围 |
+| `bdy_rth` | 整数 | 色带检测阈值 —— Y平面 |
+| `bdc_rth` | 整数 | 色带检测阈值 —— CbCr平面 |
+| `grainy` | 整数 | 最后阶段添加的颗粒数 —— Y平面 |
+| `grainc` | 整数 | 最后阶段添加的颗粒数 —— CbCr平面 |
+| `spl_m` | <1/2/3/4> | 采样模式，分别对应 Column Square Row Average(Column&Row) |
+| `grain_dy` | <True/False> | 是否使用动态颗粒 |
+| `depth` | <8/10> | 最终输出的色深 |
 
 ***
 
-### DEINT_LQ (开发版)
+### DEINT_LQ
 
 > 所需依赖：[Bwdif](https://vsdb.top/plugins/bwdif)
 
@@ -819,10 +887,12 @@ DEBAND_STD(input=?, bd_range=15, bdy_rth=48, bdc_rth=48, grainy=48, grainc=48, s
 DEINT_LQ(input=?, deint_m=1, tff=True, vs_t=?)
 ```
 
-简易反交错。输出帧率为双倍
+(开发版)简易反交错。输出帧率为双倍
 
-- `deint_m` <1|2> 去隔行的执行核心，分别对应： bob bwdif
-- `tff` <True|False> 是否顶场优先
+||||
+|:---|:---|:---|
+| `deint_m` | <1/2> | 去隔行的执行核心，分别对应： bob bwdif |
+| `tff` | <True/False> | 是否顶场优先 |
 
 ***
 
@@ -840,14 +910,16 @@ DEINT_STD(input=?, ref_m=1, tff=True, gpu=-1, deint_m=1, vs_t=?)
 
 反交错。输出帧率为双倍
 
-- `ref_m` <1|2|3> 参考模式，分别对应 nnedi3(cpu) nnedi3(opencl) eedi3(opencl)
-- (开发版) `tff` <True|False> 是否顶场优先
-- `gpu` <-1|0|1|2> 指定显卡，0为排序一号，-1为自动
-- `deint_m` <1|2|3> 去隔行的执行核心，分别对应 bwdif yadifmod tdm
+||||
+|:---|:---|:---|
+| `ref_m` | <1/2/3> | 参考模式，分别对应 nnedi3(cpu) nnedi3(opencl) eedi3(opencl) |
+| (开发版)`tff` | <True/False> | 是否顶场优先 |
+| `gpu` | <-1/0/1/2> | 指定显卡，0为排序一号，-1为自动 |
+| `deint_m` | <1/2/3> | 去隔行的执行核心，分别对应 bwdif yadifmod tdm |
 
 ***
 
-### DEINT_EX (开发版)
+### DEINT_EX
 
 > 所需依赖：  
 > （必要）  
@@ -862,16 +934,18 @@ DEINT_STD(input=?, ref_m=1, tff=True, gpu=-1, deint_m=1, vs_t=?)
 DEINT_EX(input=?, fps_in=23.976, obs=True, deint_lv=6, src_type=0, deint_den=1, tff=0, cpu=True, gpu=-1, vs_t=?)
 ```
 
-- `fps_in` 浮点值。指定输入源的帧率
-- `obs` <True|False> 是否使用旧版实现（只需要必要依赖即可运行）
-- `deint_lv` <1|2|3|4|5|6|7|8|9|10|11> 质量等级
-- `src_type` <0|1|2|3> 源类型（当0时倍帧），分别对应： interlaced(0) general-progressive(1) badly-deinterlaced(2/3)
-- `deint_den` <1|2> 输出帧率处理，当为 2 时减半。
-- `tff` <0|1|2> 场序，分别对应： 自动检测 顶场优先 底场优先
-- `cpu` <True|False> 是否仅使用CPU
-- `gpu` <-1|0|1|2> 使用的显卡序号，-1 为自动，0 为排序一号
+ (开发版)终极反交错。
 
-终极反交错。
+||||
+|:---|:---|:---|
+| `fps_in` | 浮点 | 指定输入源的帧率 |
+| `obs` | <True/False> | 是否使用旧版实现（只需要必要依赖即可运行） |
+| `deint_lv` | <1/2/3/4/5/6/7/8/9/10/11> | 质量等级 |
+| `src_type` | <0/1/2/3> | 源类型（当0时倍帧），分别对应： interlaced(0) general-progressive(1) badly-deinterlaced(2/3) |
+| `deint_den` | <1/2> | 输出帧率处理，当为 2 时减半 |
+| `tff` | <0/1/2> | 场序，分别对应： 自动检测 顶场优先 底场优先 |
+| `cpu` | <True/False> | 是否仅使用CPU |
+| `gpu` | <-1/0/1/2> | 使用的显卡序号，-1 为自动，0 为排序一号 |
 
 ***
 
@@ -885,8 +959,10 @@ IVTC_STD(input=?, fps_in=23.976, ivtc_m=1, vs_t=?)
 
 反转错误的帧率变换（仅限伪25/30帧转24帧）。
 
-- `fps_in` 浮点值。指定输入源的帧率
-- `ivtc_m` <1|2> ivtc模式，分别对应 vivtc tivtc
+||||
+|:---|:---|:---|
+| `fps_in` | 浮点 | 指定输入源的帧率 |
+| `ivtc_m` | <1/2> | ivtc模式，分别对应 vivtc tivtc |
 
 ***
 
@@ -914,7 +990,7 @@ STAB_HQ(input=?, vs_t=?)
 
 ***
 
-### UAI_DML (开发版)
+### UAI_DML
 
 > 所需依赖： [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
 
@@ -922,14 +998,17 @@ STAB_HQ(input=?, vs_t=?)
 UAI_NV_DML(input=?, clamp=False, model_pth="", gpu=0, gpu_t=2, vs_t=?)
 ```
 
-基于dx12显卡加速的使用自定义的ONNX模型（仅支持放大类）
+ (开发版)基于dx12显卡加速的使用自定义的ONNX模型（仅支持放大类）
 
-- `clamp` <True|False> 是否裁剪像素值
-- `model_pth` 模型路径（仅支持fp32接口的模型），当前仅支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`
-- `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
 
-如果你使用的是 mpv-lazy ，则内建模型的目录为 `...mpv-lazy/vapoursynth64/plugins/models/` 。
+||||
+|:---|:---|:---|
+| `clamp` | <True/False> | 是否裁剪像素值 |
+| `model_pth` || 模型路径（仅支持fp32接口的模型），当前仅支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"` |
+| `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
+| `gpu_t` | 整数 | 指定显卡线程数（最大不要超过4） |
+
+如果你使用的是 mpv-lazy ，则内建模型的目录为 `...mpv-lazy/vapoursynth64/plugins/models/` ，请将要使用的模型放置于此路径下。
 
 [此处](https://github.com/hooke007/dotfiles/releases/tag/onnx_models) 将提供额外的或备份历史模型。
 
@@ -949,20 +1028,22 @@ UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp1
 
 使用自定义的ONNX模型（仅支持放大类）
 
-- (开发版) `clamp` <True|False> 是否裁剪像素值
-- `model_pth` 模型路径，当前仅支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`
-- `opt_lv` <0|1|2|3|4|5> 构建优化等级。等级越低引擎的生成越快，但可能需要占用更多的性能开销。等级过高可能无法正常生成引擎
-- (开发版) `cuda_opt` 整数组（仅限0或1）是否启用cuda的相关优化，例如 `[1, 1, 1]` 即对应启用 cuda_graph cudnn cublas 。如果要加速引擎生成，则应全部禁用
-- `fp16` <True|False> 是否使用半精度浮点
-- (开发版) `tf32` <True|False> 是否启用混合精度(fp16+fp32)的支持。当 fp16 为 True 时，禁用该项可能提升性能，但并非所有模型都可在纯fp16的条件下正常工作
-- `gpu` <0|1|2> 指定显卡，0为排序一号
-- `gpu_t` 整数。指定显卡线程数（最大不要超过4）
-- `st_eng` <True|False> 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（ 64x64 → `res_max` 的值）
-- `res_opt` （如果使用静态引擎则不写，即填`None`）模型的首选优化分辨率，示例 `[1920, 1080]`
-- `res_max` （如果使用静态引擎则不写，即填`None`）模型的最大支持的分辨率，示例 `[3840, 2160]`
-- `ws_size` 大于0的整数。约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制
+||||
+|:---|:---|:---|
+| （开发版）`clamp` | <True/False> | 是否裁剪像素值 |
+| `model_pth` || 模型路径（仅支持fp32接口的模型），当前仅支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"` |
+| `opt_lv` | <0/1/2/3/4/5> | 构建优化等级。等级越低引擎的生成越快，但可能需要占用更多的性能开销。等级过高可能无法正常生成引擎 |
+| （开发版）`cuda_opt` | 整数组（仅限0或1） | 是否启用cuda的相关优化，例如 `[1, 1, 1]` 即对应启用 cuda_graph cudnn cublas 。如果要加速引擎生成，则应全部禁用 |
+| `fp16` | <True/False> | 是否使用半精度浮点 |
+| （开发版）`tf32` | <True/False> | 是否启用混合精度(fp16+fp32)的支持。当 `fp16` 为 True 时，禁用该项可能提升性能，但并非所有模型都可在纯fp16的条件下正常工作 |
+| `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
+| `gpu_t` | 整数 | 指定显卡线程数（最大不要超过4） |
+| `st_eng` | <True/False> | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（ 64x64 → `res_max` 的值） |
+| `res_opt` || （如果使用静态引擎则不写，即填`None`）模型的首选优化分辨率，示例 `[1280, 720]` |
+| `res_max` || （如果使用静态引擎则不写，即填`None`）模型的最大支持的分辨率，示例 `[1920, 1080]` |
+| `ws_size` | 大于0的整数 | 约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
-如果你使用的是 mpv-lazy ，则内建模型的目录为 `...mpv-lazy/vapoursynth64/plugins/models/` 。
+如果你使用的是 mpv-lazy ，则内建模型的目录为 `...mpv-lazy/vapoursynth64/plugins/models/` ，请将要使用的模型放置于此路径下。
 
 [此处](https://github.com/hooke007/dotfiles/releases/tag/onnx_models) 将提供额外的或备份历史模型。
 
