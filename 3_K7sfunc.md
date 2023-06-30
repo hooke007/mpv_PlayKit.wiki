@@ -95,7 +95,7 @@ step03 = k7f.MVT_LQ(input=step02, fps_in=container_fps, fps_out=display_fps)
 
 # 模块说明
 
-**对应版本 0.1.5**  
+**对应版本 0.1.21**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -162,7 +162,7 @@ plugins
 FMT_CHANGE(input=?, fmtc=False, algo=1, param_a=0.0, param_b=0.0, w_out=0, h_out=0, fmt_pix=-1, dither=0, vs_t=?)
 ```
 
-(开发版)（备用）格式转换
+（备用）格式转换
 
 ||||
 |:---|:---|:---|
@@ -180,10 +180,6 @@ FMT_CHANGE(input=?, fmtc=False, algo=1, param_a=0.0, param_b=0.0, w_out=0, h_out
 ### FMT_CTRL
 
 ```python
-FMT_CTRL(input=?, h_max=0, h_ret=False, fmt_pix=0, vs_t=?)
-```
-```python
-# 开发版
 FMT_CTRL(input=?, h_max=0, h_ret=False, spl_b=1/3, spl_c=1/3, fmt_pix=0, vs_t=?)
 ```
 
@@ -193,8 +189,8 @@ FMT_CTRL(input=?, h_max=0, h_ret=False, spl_b=1/3, spl_c=1/3, fmt_pix=0, vs_t=?)
 |:---|:---|:---|
 | `h_max` | 整数 | 表示检测的最大高度限制 |
 | `h_ret` | <True/False> | 当为 `True` 时，中断后续执行。否则转换输入源到 `h_max` 指定的高度 |
-| (开发版) `spl_b` | 浮点 | 转换时所用的算法为bcspline，此项和下一项分别对应B、C的值 |
-| (开发版) `spl_c` | 浮点 ||
+| `spl_b` | 浮点 | 转换时所用的算法为bcspline，此项和下一项分别对应B、C的值 |
+| `spl_c` | 浮点 ||
 | `fmt_pix` | <0/1/2/3> | 像素格式，0表示自动，其它几个值分别对应 yuv420p8 yuv420p10 yuv444p16 |
 
 P.S. 简易的使用 `FMT_CTRL(input=?)` 来限制或转换输入源在YUV10位内
@@ -288,7 +284,7 @@ CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0
 ESRGAN_DML(input=?, lt_hd=False, model=5005, scale=2, gpu=0, gpu_t=2, vs_t=?)
 ```
 
-(开发版)用 Real-ESRGAN 固定放大整数倍（只适合Anime风格）。
+用 Real-ESRGAN 固定放大整数倍（只适合Anime风格）。
 
 ||||
 |:---|:---|:---|
@@ -305,10 +301,6 @@ ESRGAN_DML(input=?, lt_hd=False, model=5005, scale=2, gpu=0, gpu_t=2, vs_t=?)
 > 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-ESRGAN_NV(input=?, lt_hd=False, model=5000, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
-```
-```python
-# 开发版
 ESRGAN_NV(input=?, lt_hd=False, model=5005, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
@@ -318,7 +310,7 @@ ESRGAN_NV(input=?, lt_hd=False, model=5005, scale=2, gpu=0, gpu_t=2, st_eng=Fals
 |:---|:---|:---|
 | `lt_hd` | <True/False> | 是否对超过HD分辨率（720P）的源进行处理 |
 | `model` | <0/2/5000/5001/5002/5003/5004> | 使用的模型，0为realesr-animevideoxs，2为realesr-animevideov3，5000-5004分别为janai的最快和最好质量型号 |
-| （开发版）`model` | <0/2/5005/5006/5007> | 使用的模型，0为realesr-animevideoxs，2为realesr-animevideov3，5005-5007分别为janaiv2的最快和最好质量型号 |
+| `model` | <0/2/5005/5006/5007> | 使用的模型，0为realesr-animevideoxs，2为realesr-animevideov3，5005-5007分别为janaiv2的最快和最好质量型号 |
 | `scale` | <1/2/3/4> | 放大倍率，1为不放大。animevideoxs模型原生放大2倍，animevideov3模型原生放大4倍，janaiv2模型原生放大2倍 |
 | `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
 | `gpu_t` | 整数 | 指定显卡线程数（最大不要超过4） |
@@ -358,7 +350,7 @@ NNEDI3_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
 WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, scale=2, gpu=0, gpu_t=2, vs_t=?)
 ```
 
-(开发版)用 waifu2x 固定放大整数倍（只适合Anime风格）。
+用 waifu2x 固定放大整数倍（只适合Anime风格）。
 
 ||||
 |:---|:---|:---|
@@ -376,10 +368,6 @@ WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, scale=2, gpu=0, gpu_t=2, vs_t=
 > 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-WAIFU_NV(input=?, lt_hd=False, nr_lv=1, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
-```
-```python
-# 开发版
 WAIFU_NV(input=?, lt_hd=False, model=3, nr_lv=1, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
@@ -388,7 +376,7 @@ WAIFU_NV(input=?, lt_hd=False, model=3, nr_lv=1, scale=2, gpu=0, gpu_t=2, st_eng
 ||||
 |:---|:---|:---|
 | `lt_hd` | <True/False> | 是否对超过HD分辨率（720P）的源进行处理 |
-| （开发版）`model` | <3/5/6> | 使用的模型，3为upconv_7_anime_style_art_rgb，5为upresnet10，6为cunet |
+| `model` | <3/5/6> | 使用的模型，3为upconv_7_anime_style_art_rgb，5为upresnet10，6为cunet |
 | `nr_lv` | <-1/0/1/2/3> | 降噪强度，-1为不降噪 |
 | `scale` | <1/2/3/4> | 放大倍率，1为不放大。原生放大倍率为2倍 |
 | `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
@@ -482,10 +470,6 @@ MVT_MQ(input=?, fps_in=23.976, fps_out=59.940, qty_lv=1, block=True, blksize=8, 
 > 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [RIFE](https://vsdb.top/plugins/rife) + [VMAF](https://vsdb.top/plugins/vmaf)
 
 ```python
-RIFE_STD(input=?, sc_mode=1, stat_th=60.0, fps_num=2, fps_den=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
-```
-```python
-# 开发版
 RIFE_STD(input=?, sc_mode=1, skip=True, stat_th=60.0, fps_num=2, fps_den=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
@@ -494,7 +478,7 @@ RIFE_STD(input=?, sc_mode=1, skip=True, stat_th=60.0, fps_num=2, fps_den=1, gpu=
 ||||
 |:---|:---|:---|
 | `sc_mode` | <0/1/2> | 场景切换检测的模式，0为禁用 |
-| (开发版) `skip` | <True/False> | 是否跳过静止帧，不对该类帧进行补偿计算 |
+| `skip` | <True/False> | 是否跳过静止帧，不对该类帧进行补偿计算 |
 | `stat_th` | 浮点 | 静止帧的检测阈值，不对该类帧进行补偿计算 |
 | `fps_num` | 整数 | fps_num/fps_den 的值即帧率倍数（计算结果可为浮点） |
 | `fps_den` | 整数 ||
@@ -648,7 +632,7 @@ SVP_PRO(input=?, fps_in=23.976, fps_num=2, fps_den=1, abs=False, cpu=0, nvof=Fal
 BILA_NV(input=?, nr_spat=[3.0, 0.0, 0.0], nr_csp=[0.02, 0.0, 0.0], gpu=0, gpu_t=4, vs_t=?)
 ```
 
- (开发版)用双边滤波算法降噪。
+用双边滤波算法降噪。
 
 ||||
 |:---|:---|:---|
@@ -702,7 +686,7 @@ CCD_STD(input=?, nr_lv=20.0, vs_t=?)
 DFTT_STD(input=?, plane=[0], nr_lv=8.0, size_sb=16, size_so=12, size_tb=3, vs_t=?)
 ```
 
- (开发版)DFTTest算法降噪
+DFTTest算法降噪
 
 ||||
 |:---|:---|:---|
@@ -722,7 +706,7 @@ DFTT_STD(input=?, plane=[0], nr_lv=8.0, size_sb=16, size_so=12, size_tb=3, vs_t=
 DFTT_NV(input=?, plane=[0], nr_lv=8.0, size_sb=16, size_so=12, size_tb=3, gpu=0, gpu_t=4, vs_t=?)
 ```
 
- (开发版)DFTTest算法降噪
+DFTTest算法降噪
 
 ||||
 |:---|:---|:---|
@@ -845,7 +829,7 @@ COLOR_P3W_FIX(input=?, linear=False, vs_t=?)
 CSC_RB(input=?, cx=4, cy=4, sat_lv1=4.0, sat_lv2=0.8, blur=False, vs_t=?)
 ```
 
- (开发版)红蓝色度偏移修正。
+红蓝色度偏移修正。
 
 ||||
 |:---|:---|:---|
@@ -888,7 +872,7 @@ DEBAND_STD(input=?, bd_range=15, bdy_rth=48, bdc_rth=48, grainy=48, grainc=48, s
 DEINT_LQ(input=?, deint_m=1, tff=True, vs_t=?)
 ```
 
-(开发版)简易反交错。输出帧率为双倍
+简易反交错。输出帧率为双倍
 
 ||||
 |:---|:---|:---|
@@ -902,10 +886,6 @@ DEINT_LQ(input=?, deint_m=1, tff=True, vs_t=?)
 > 所需依赖：[Bwdif](https://vsdb.top/plugins/bwdif) + [EEDI3](https://vsdb.top/plugins/eedi3m) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [TDeintMod](https://vsdb.top/plugins/tdm) + [Yadifmod](https://vsdb.top/plugins/yadifmod) + [znedi3](https://vsdb.top/plugins/znedi3)
 
 ```python
-DEINT_STD(input=?, ref_m=1, gpu=-1, deint_m=1, vs_t=?)
-```
-```python
-# 开发版
 DEINT_STD(input=?, ref_m=1, tff=True, gpu=-1, deint_m=1, vs_t=?)
 ```
 
@@ -914,7 +894,7 @@ DEINT_STD(input=?, ref_m=1, tff=True, gpu=-1, deint_m=1, vs_t=?)
 ||||
 |:---|:---|:---|
 | `ref_m` | <1/2/3> | 参考模式，分别对应 nnedi3(cpu) nnedi3(opencl) eedi3(opencl) |
-| (开发版)`tff` | <True/False> | 是否顶场优先 |
+| `tff` | <True/False> | 是否顶场优先 |
 | `gpu` | <-1/0/1/2> | 指定显卡，0为排序一号，-1为自动 |
 | `deint_m` | <1/2/3> | 去隔行的执行核心，分别对应 bwdif yadifmod tdm |
 
@@ -935,7 +915,7 @@ DEINT_STD(input=?, ref_m=1, tff=True, gpu=-1, deint_m=1, vs_t=?)
 DEINT_EX(input=?, fps_in=23.976, obs=True, deint_lv=6, src_type=0, deint_den=1, tff=0, cpu=True, gpu=-1, vs_t=?)
 ```
 
- (开发版)终极反交错。
+终极反交错。
 
 ||||
 |:---|:---|:---|
@@ -999,7 +979,7 @@ STAB_HQ(input=?, vs_t=?)
 UAI_NV_DML(input=?, clamp=False, model_pth="", gpu=0, gpu_t=2, vs_t=?)
 ```
 
- (开发版)基于dx12显卡加速的使用自定义的ONNX模型（仅支持放大类）
+基于dx12显卡加速的使用自定义的ONNX模型（仅支持放大类）
 
 
 ||||
@@ -1020,10 +1000,6 @@ UAI_NV_DML(input=?, clamp=False, model_pth="", gpu=0, gpu_t=2, vs_t=?)
 > 所需依赖： [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
-UAI_NV_TRT(input=?, model_pth="", opt_lv=3, fp16=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
-```
-```python
-# 开发版
 UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp16=False, tf32=True, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
 ```
 
@@ -1031,12 +1007,12 @@ UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp1
 
 ||||
 |:---|:---|:---|
-| （开发版）`clamp` | <True/False> | 是否裁剪像素值 |
+| `clamp` | <True/False> | 是否裁剪像素值 |
 | `model_pth` || 模型路径（仅支持fp32接口的模型），当前仅支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"` |
 | `opt_lv` | <0/1/2/3/4/5> | 构建优化等级。等级越低引擎的生成越快，但可能需要占用更多的性能开销。等级过高可能无法正常生成引擎 |
-| （开发版）`cuda_opt` | 整数组（仅限0或1） | 是否启用cuda的相关优化，例如 `[1, 1, 1]` 即对应启用 cuda_graph cudnn cublas 。如果要加速引擎生成，则应全部禁用 |
+| `cuda_opt` | 整数组（仅限0或1） | 是否启用cuda的相关优化，例如 `[1, 1, 1]` 即对应启用 cuda_graph cudnn cublas 。如果要加速引擎生成，则应全部禁用 |
 | `fp16` | <True/False> | 是否使用半精度浮点 |
-| （开发版）`tf32` | <True/False> | 是否启用混合精度(fp16+fp32)的支持。当 `fp16` 为 True 时，禁用该项可能提升性能，但并非所有模型都可在纯fp16的条件下正常工作 |
+| `tf32` | <True/False> | 是否启用混合精度(fp16+fp32)的支持。当 `fp16` 为 True 时，禁用该项可能提升性能，但并非所有模型都可在纯fp16的条件下正常工作 |
 | `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
 | `gpu_t` | 整数 | 指定显卡线程数（最大不要超过4） |
 | `st_eng` | <True/False> | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（ 64x64 → `res_max` 的值） |
