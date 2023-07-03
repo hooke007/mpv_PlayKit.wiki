@@ -56,7 +56,9 @@ fontconfig在win的体验比较糟糕不如原生的DirectWrite，不推荐使�
 
 开源字体指路：[Google_Fonts](https://fonts.google.com/) & [Github](https://github.com/topics/font)
 
-如果你有海量字体，为了避免浪费内存，推荐使用 **[SubtitleFontHelper](https://github.com/Apache553/SubtitleFontHelper)** 或 **[FontLoaderSub](https://github.com/yzwduck/FontLoaderSub)** 或字体管理类软件实现（半）自动按需加载字体。
+如果你有海量字体，为了避免浪费内存，推荐使用 ——
+- 法一： **[SubtitleFontHelper](https://github.com/Apache553/SubtitleFontHelper)** 或 **[FontLoaderSub](https://github.com/yzwduck/FontLoaderSub)** 或字体管理类软件实现（半）自动按需加载字体。
+- 法二（简易）： auto_sub_fonts_dir （简易） 或 auto_load_fonts 脚本临时加载字体目录（参见下方）
 
 ***
 
