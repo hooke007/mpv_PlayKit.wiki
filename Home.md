@@ -20,7 +20,7 @@
 不定。  
 主仓库不包含二进制文件、插件等，且项目性质已转换， `git clone` 这个项目作为你的本地mpv将产生配置冲突！  
 
-_可以使用 [DownGit](https://downgit.github.io/#/home) 下载某个单文件/文件夹。_
+_（未注册用户）可以使用 [DownGit](https://downgit.github.io/#/home) 下载某个单文件/文件夹。_
 
 如果仿照我的习惯整合一个你自己的懒人包，请参照下方的目录树。
 
