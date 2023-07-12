@@ -989,9 +989,10 @@ UAI_NV_DML(input=?, clamp=False, model_pth="", gpu=0, gpu_t=2, vs_t=?)
 | `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
 | `gpu_t` | 整数 | 指定显卡线程数（最大不要超过4） |
 
+`model_pth` 所用的模型仅支持部分onnx格式，可在下方链接中找到个人收集的兼容的第三方模型。  
 如果你使用的是 mpv-lazy ，则内建模型的目录为 `...mpv-lazy/vapoursynth64/plugins/models/` ，请将要使用的模型放置于此路径下。
 
-[此处](https://github.com/hooke007/dotfiles/releases/tag/onnx_models) 将提供额外的或备份历史模型。
+👉[**外部及历史模型备份**](https://github.com/hooke007/dotfiles/releases/tag/onnx_models) 
 
 ***
 
@@ -1020,8 +1021,16 @@ UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp1
 | `res_max` | 必填项 | （如果使用静态引擎则不写，即填`None`）模型的最大支持的分辨率，示例 `[1920, 1080]` |
 | `ws_size` | 大于0的整数 | 约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
+`model_pth` 所用的模型仅支持部分onnx格式，可在下方链接中找到个人收集的兼容的第三方模型。  
 如果你使用的是 mpv-lazy ，则内建模型的目录为 `...mpv-lazy/vapoursynth64/plugins/models/` ，请将要使用的模型放置于此路径下。
 
-[此处](https://github.com/hooke007/dotfiles/releases/tag/onnx_models) 将提供额外的或备份历史模型。
+在使用动态引擎时， `res_opt` 尽量选择你最常用的分辨率，此分辨率并非源的分辨率，而是上一个滤镜输出的分辨率。  
+例如你用 FMT_CTRL 模块预处理720p的片源到640p，那么此时的值应填 `[1138, 640]` （假定宽高比为16:9）。
+
+ `res_opt` 限制的是待处理片段的最大分辨率，此分辨率同样并非源的分辨率，而是上一个滤镜输出的分辨率。  
+分辨率给的越大，越需要更大的显存和更长的引擎构建时间，示例的1080p已经足够了。  
+因此，不要填 `[3840, 2160]` 这种不切实际的值（这表示支持4k超到8k，等有RTX6090的话你再试试）。
+
+👉[**外部及历史模型备份**](https://github.com/hooke007/dotfiles/releases/tag/onnx_models) 
 
 ***
