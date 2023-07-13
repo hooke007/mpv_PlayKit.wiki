@@ -320,3 +320,30 @@ ab-loop-a,ab-loop-b,video-aspect-override
 在这个极端特例下KrigBilateral几乎完美的还原了损失的色彩，但在实际影片中的绝大多数场景下，除了nearest外几乎很难感知差异。  
 （所以在资源有限的情况下不要浪费性能在cscale上）  
 <img width=800 src="https://github.com/hooke007/MPV_lazy/blob/obs/Temp/IMG/chroma-diff.png">
+
+## 渲染流程
+
+- 整体
+```mermaid
+graph LR
+	0[video<br>视频源] --> 1[lavfi-complex<br>复合滤镜] --> 2[vf<br>视频滤镜链] --> 3[shader<br>着色器系统]
+```
+对于上面三个大类来说，调用顺序是固定的，不因你的参数应用顺序发生改变。  
+例如你在运行时先启用着色器，后开启滤镜，mpv始终先应用滤镜而后应用着色器。  
+因此在庞观上可用的优化手段仅有减少启用的功能分类，减少每个分类下使用的子项目数量。
+
+- 细分
+
+对vf来讲，其子项目的调用顺序由用户指定。  
+例如 `--vf=vflip,scale=-2:720,vapoursynth="test.vpy"` 即先垂直翻转，再缩放，最后应用vs滤镜。
+
+调用顺序的改变也影响效果的改变，在不影响结果的前提下，可以合并同类滤镜减少性能损耗。  
+例如 `--vf=vapoursynth="test1.vpy",vapoursynth="test2.vpy"` 即如果你需要调用两次vs滤镜的不同脚本，建议手动合并两脚本实现只调用一次该滤镜 `--vf=vapoursynth="test3.vpy"` 。  
+这也是 k7sfunc 产生的初衷，详情参见对于文档 [《vpy的设计与优化思路》](https://github.com/hooke007/MPV_lazy/discussions/313)
+
+对shader来讲，这是个十分复杂的子流程（参见 [《着色器处理阶段》](https://hooke007.github.io/official_misc/VO_shader_stages.html)）  
+内置着色器（例如最常见的 `--scale` ）它的应用顺序是始终固定的。  
+但用户着色器（参见 [《第三方用户着色器》](https://hooke007.github.io/unofficial/mpv_shaders.html)）的情况要复杂的多，单个着色器甚至可能会绑定到多个不同阶段。  
+
+以相对简单的着色器为例一，adaptive_sharpen（位于OUTPUT HOOK） adaptive_sharpen_luma（位于源HOOK LUMA）不因你的调用顺序改变应用顺序，即使 `--glsl-shaders=adaptive_sharpen.glsl;adaptive_sharpen_luma.glsl` 也始终先运行 adaptive_sharpen_luma 而后  adaptive_sharpen  
+例二，对于作用于同一阶段的用户着色器，以你的调用顺序为准。例如 `--glsl-shaders=Anime4K_Restore_CNN_L.glsl;Anime4K_Denoise_Bilateral_Mean.glsl` 即先应用 Anime4K_Restore_CNN_L 而后 Anime4K_Denoise_Bilateral_Mean
