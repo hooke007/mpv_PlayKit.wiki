@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20230711
+ver.20230715
 
 ## 懒人包是什么
 
@@ -31,17 +31,19 @@ mpv-lazy 当前使用uosc作为第三方的界面，详见 [#186](https://github
 `--vo=gpu`是当下几乎完美的选择，`gpu-next`的定位是继任者但尚未完善。  
 gpu-next 新增了很多功能（例如杜比视界的基本播放），一些gpu原有的功能表现也不完全一致，参见 [#39](https://github.com/hooke007/MPV_lazy/discussions/39)
 
+_以下内容除非特别注明，都默认是在描述--vo=gpu下的特性。_
 
 ## 软硬解的选择
 
 - `--hwdec=no` 如果你有一个高端的CPU，可以无脑软解
--  `hwdec=yes` / `hwdec=auto` 纯硬解（原生硬解 native hwdec）优先 对大多数人来说都是高效省电的选项，但不支持大量的滤镜和部分mpv选项（例如 `--video-rotate` 仅支持90度的整数倍）
+- `hwdec=yes` / `hwdec=auto` 纯硬解（原生硬解 native hwdec）优先 对大多数人来说都是高效省电的选项，但不支持大量的滤镜和部分mpv选项（例如 `--video-rotate` 仅支持90度的整数倍）
 - `hwdec=auto-copy` 弥补了纯硬解的不足，是相对的均衡选项。
 
 _通常不必指定到具体的解码api，不是所有的硬解码api都能正确渲染（例如 `hwdec=dxva2` 存在错误的RGB颜色转换）。_  
-RTX显卡用户推荐使用 `hwdec=nvdec` 或 `hwdec=nvdec-copy` ；  
-另一个超前选择是 `hwdec=vulkan` / `hwdec=vulkan-copy` ，它对标准化的编码格式h26x有极致的优化，另见官方说明 [mpv#11739](https://github.com/mpv-player/mpv/issues/11739)  
-_不同的图形api下支持的解码模式是不同的，进一步参考下文的 **“图形API的选择”** 。_
+RTX显卡用户可以使用 `hwdec=nvdec` 或 `hwdec=nvdec-copy` 硬解部分YUV444像素格式；  
+另一个超前选择（可能存在问题）是 `hwdec=vulkan` / `hwdec=vulkan-copy` ，它对标准化的编码h26x有极致的优化，另见官方说明 [mpv#11739](https://github.com/mpv-player/mpv/issues/11739)  
+
+👉不同的图形api下支持的解码模式是不同的，进一步参考下文的 **“图形API的选择”** 。
 
 `*-copy` 的解码方式意味着需要可能较强的内存显存性能，尤其是当你尝试4k120fps这种非典型片源时。  
 _建议使用profile来灵活设置自动切换的解码模式，示例（如果使用mpv-lazy，则最好在 profiles.conf 中补充）_
