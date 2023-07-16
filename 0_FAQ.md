@@ -59,17 +59,17 @@ _以下内容除非特别注明，都默认是在描述--vo=gpu下的特性。_
 
 可以使用profile来灵活设置自动切换，来满足不同格式匹配不同解码模式的需求，示例（如果使用mpv-lazy，则最好在 profiles.conf 中补充）_
 ```ini
-[hevc_bd_hw]
-profile-desc=蓝光标准的h265尝试vk解码
-profile-cond=p.video_format=="hevc" and (p["video-params/pixelformat"]=="yuv420p10" or p["video-params/hw-pixelformat"]=="p010")
-profile-restore=copy
-hwdec=vulkan-copy
+[hevc_bd_hwp]
+ profile-desc = 蓝光标准的h265尝试vkcp解码
+ profile-cond = p.video_codec=="hevc (HEVC (High Efficiency Video Coding))" and (p["video-params/pixelformat"]=="yuv420p10" or p["video-params/pixelformat"]=="p010" or p["video-params/hw-pixelformat"]=="p010")
+ profile-restore = copy
+ hwdec = vulkan-copy
 
-[avc_bd_hw]
-profile-desc=蓝光标准的h264尝试dx解码
-profile-cond=p.video_format=="h264" and (p["video-params/pixelformat"]=="yuv420p" or p["video-params/hw-pixelformat"]=="nv12")
-profile-restore=copy
-hwdec=d3d11va-copy
+[avc_bd_hwp]
+ profile-desc = 蓝光标准的h264尝试dxcp解码
+ profile-cond = p.video_codec=="h264 (H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10)" and (p["video-params/pixelformat"]=="yuv420p" or p["video-params/pixelformat"]=="nv12" or p["video-params/hw-pixelformat"]=="nv12")
+ profile-restore = copy
+ hwdec = d3d11va-copy
 ```
 
 ## 图形API的选择
