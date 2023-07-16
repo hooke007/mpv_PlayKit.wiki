@@ -11,6 +11,14 @@ ver.20230715
 
 原生不支持。和其它CLI程序一样，几乎没有支持限制单窗口运行的。
 
+## 特定单个文件的设置
+
+需要在主设置文件中启用 `--use-filedir-conf=yes` （懒人包已默认启用）。  
+这可以处理一些特例文件需要的特殊参数的情况（常规情况下你并不需要），只在播放指定文件时应用，播放其它文件时恢复。
+
+启用前置参数后，建立和目标文件名一致的conf，将其放置在 **源文件旁** 或 mpv.conf 所在目录下。了 
+例如你需要仅对 test.mp4 使用参数 `hue=-1` ，那就创建一个叫 test.mp4.conf 的文件放在上述的路径。
+
 ## 界面操作说明
 
 原版mpv使用内置脚本osc提供的名为bottombar的默认布局。  
@@ -286,12 +294,13 @@ af-remove=@vocal
 
 如果文件本身无错误。可能是压制者使用了旧版的x264编码器。  
 <img width=300 src="https://hooke007.github.io/mpv-lazy/IMG/[04]%20x264old-01.webp">  
-使用`--vd-lavc-assume-old-x264=yes`可以解决这个问题，但是不建议常驻这个设置。  
-推荐使用仓库中的 input_plus.lua 脚本，绑定快捷键来运行时切换解决。
+使用 `--vd-lavc-assume-old-x264=yes` 可以解决这个问题，但是不建议常驻这个设置。
+
+法一：推荐使用仓库中的 input_plus.lua 脚本，绑定快捷键来运行时切换解决。
 ```
 <key> cycle vd-lavc-assume-old-x264 ; script-binding input_plus/trackV_refresh
 ```
-
+法二：参考前文的 “特定单个文件的设置” 小节
 
 ## 保存运行时修改过的选项
 
