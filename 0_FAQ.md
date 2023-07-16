@@ -43,24 +43,33 @@ _以下内容除非特别注明，都默认是在描述--vo=gpu下的特性。_
 
 ## 软硬解的选择
 
-- `--hwdec=no` 如果你有一个高端的CPU，可以无脑软解
-- `hwdec=yes` / `hwdec=auto` 纯硬解（原生硬解 native hwdec）优先 对大多数人来说都是高效省电的选项，但不支持大量的滤镜和部分mpv选项（例如 `--video-rotate` 仅支持90度的整数倍）
-- `hwdec=auto-copy` 弥补了纯硬解的不足，是相对的均衡选项。
+1. `--hwdec=no` 如果你有一个高端的CPU，可以无脑软解；  
+如果你的处理器一般但片源基本正常（例如没有经常播放极端的4k60这类“高清病毒”的需求），软解也是正常的选择。
+2. `--hwdec=yes` / `--hwdec=auto` 优先尝试纯硬解（原生硬解 native hwdec）。  
+纯硬解对大多数人来说都是高效省电的选项，但不支持大量的滤镜和部分mpv选项（例如 `--video-rotate` 在该条件下仅支持90度的整数倍）  
+`hwdec=yes` / `hwdec=auto` 会按照内部列表依次尝试，这也有概率回退到 `xxx-copy` 的解码模式。
+3. `--hwdec=auto-copy` 弥补了纯硬解的不足，是相对的功耗均衡选项。  
+`*-copy` 的解码方式意味着需要可能较强的内存显存性能，尤其是当你尝试4k120fps这种非典型片源时。
 
-_通常不必指定到具体的解码api，不是所有的硬解码api都能正确渲染（例如 `hwdec=dxva2` 存在错误的RGB颜色转换）。_  
-RTX显卡用户可以使用 `hwdec=nvdec` 或 `hwdec=nvdec-copy` 硬解部分YUV444像素格式；  
-另一个超前选择（可能存在问题）是 `hwdec=vulkan` / `hwdec=vulkan-copy` ，它对标准化的编码h26x有极致的优化，另见官方说明 [mpv#11739](https://github.com/mpv-player/mpv/issues/11739)  
+✅通常不必指定到具体的解码api。不是所有的硬解码api都能正确渲染（例如 `hwdec=dxva2` 存在错误的RGB颜色转换）。  
+>RTX显卡用户可以使用 `hwdec=nvdec` 或 `hwdec=nvdec-copy` 来实现硬解部分YUV444像素格式；  
+>另一个超前选择（可能存在问题）是 `hwdec=vulkan` / `hwdec=vulkan-copy` ，它对标准化的编码h26x有极致的优化，另见官方说明 [mpv#11739](https://github.com/mpv-player/mpv/issues/11739)  
 
 👉不同的图形api下支持的解码模式是不同的，进一步参考下文的 **“图形API的选择”** 。
 
-`*-copy` 的解码方式意味着需要可能较强的内存显存性能，尤其是当你尝试4k120fps这种非典型片源时。  
-_建议使用profile来灵活设置自动切换的解码模式，示例（如果使用mpv-lazy，则最好在 profiles.conf 中补充）_
+可以使用profile来灵活设置自动切换，来满足不同格式匹配不同解码模式的需求，示例（如果使用mpv-lazy，则最好在 profiles.conf 中补充）_
 ```ini
-[4k_hw]
-profile-desc=高分辨率源自动尝试纯硬解
-profile-cond=width>=3000
+[hevc_bd_hw]
+profile-desc=蓝光标准的h265尝试vk解码
+profile-cond=p.video_format=="hevc" and (p["video-params/pixelformat"]=="yuv420p10" or p["video-params/hw-pixelformat"]=="p010")
 profile-restore=copy
-hwdec=yes
+hwdec=vulkan-copy
+
+[avc_bd_hw]
+profile-desc=蓝光标准的h264尝试dx解码
+profile-cond=p.video_format=="h264" and (p["video-params/pixelformat"]=="yuv420p" or p["video-params/hw-pixelformat"]=="nv12")
+profile-restore=copy
+hwdec=d3d11va-copy
 ```
 
 ## 图形API的选择
