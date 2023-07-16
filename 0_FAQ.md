@@ -57,7 +57,7 @@ _以下内容除非特别注明，都默认是在描述--vo=gpu下的特性。_
 
 👉不同的图形api下支持的解码模式是不同的，进一步参考下文的 **“图形API的选择”** 。
 
-可以使用profile来灵活设置自动切换，来满足不同格式匹配不同解码模式的需求，示例（如果使用mpv-lazy，则最好在 profiles.conf 中补充）_
+可以使用profile来灵活设置自动切换，来满足不同格式匹配不同解码模式的需求，示例（如果使用mpv-lazy，则最好在 profiles.conf 中补充）
 ```ini
 [hevc_bd_hwp]
  profile-desc = 蓝光标准的h265尝试vkcp解码
