@@ -49,7 +49,7 @@ _以下内容除非特别注明，都默认是在描述--vo=gpu下的特性。_
 纯硬解对大多数人来说都是高效省电的选项，但不支持大量的滤镜和部分mpv选项（例如 `--video-rotate` 在该条件下仅支持90度的整数倍）  
 `hwdec=yes` / `hwdec=auto` 会按照内部列表依次尝试，这也有概率回退到 `xxx-copy` 的解码模式。
 3. `--hwdec=auto-copy` 弥补了纯硬解的不足，是相对的功耗均衡选项。  
-`*-copy` 的解码方式意味着需要可能较强的内存显存性能，尤其是当你尝试4k120fps这种非典型片源时。
+`*-copy` 的解码方式意味着需要较强的内存显存带宽性能，尤其是当你尝试4k60fps这种非典型片源时。
 
 ✅通常不必指定到具体的解码api。不是所有的硬解码api都能正确渲染（例如 `hwdec=dxva2` 存在错误的RGB颜色转换）。  
 >RTX显卡用户可以使用 `hwdec=nvdec` 或 `hwdec=nvdec-copy` 来实现硬解部分YUV444像素格式；  
@@ -59,17 +59,11 @@ _以下内容除非特别注明，都默认是在描述--vo=gpu下的特性。_
 
 可以使用profile来灵活设置自动切换，来满足不同格式匹配不同解码模式的需求，示例（如果使用mpv-lazy，则最好在 profiles.conf 中补充）
 ```ini
-[hevc_bd_hwp]
- profile-desc = 蓝光标准的h265尝试vkcp解码
- profile-cond = p.video_codec=="hevc (HEVC (High Efficiency Video Coding))" and (p["video-params/pixelformat"]=="yuv420p10" or p["video-params/pixelformat"]=="p010" or p["video-params/hw-pixelformat"]=="p010")
+[native_hwdec_auto]
+ profile-desc = 超过2k宽度的片源自动dx纯硬解
+ profile-cond = width>=2000
  profile-restore = copy
- hwdec = vulkan-copy
-
-[avc_bd_hwp]
- profile-desc = 蓝光标准的h264尝试dxcp解码
- profile-cond = p.video_codec=="h264 (H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10)" and (p["video-params/pixelformat"]=="yuv420p" or p["video-params/pixelformat"]=="nv12" or p["video-params/hw-pixelformat"]=="nv12")
- profile-restore = copy
- hwdec = d3d11va-copy
+ hwdec = d3d11va
 ```
 
 ## 图形API的选择
