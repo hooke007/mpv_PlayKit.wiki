@@ -172,7 +172,7 @@ _但是 gpu-next 存在大量功能差异，参见 [#39](https://github.com/hook
 vo=gpu-next
 target-colorspace-hint=yes
 ```
-并追加如下配置预设（如果使用mpv-lazy，则最好在 profiles.conf 中补充）
+（可选）并追加如下配置预设（如果使用mpv-lazy，则最好在 profiles.conf 中补充）
 ```ini
 [HDR-direct]
 profile-cond=p["video-params/sig-peak"]>1 and p["video-params/gamma"]=="pq"
@@ -200,14 +200,33 @@ gpu-context=d3d11
 >即如果一切正常就别加这参数添加不稳定因素，如果原本不正常就尝试该参数期待奇迹。
 
 #### - HDR直通
+
 直通（透传）是指交给显示设备处理映射；  
-移除掉 `[HDR-direct]` 这个profile中的 --target-peak 参数即可
+（如果你使用了上述的 **可选** 步骤）移除掉 `[HDR-direct]` 这个profile中的 `--target-peak` 参数即可
 
 ## 观看HDR时不做SDR转换（旧版）
 
 **此方法仅凭回忆记录，未验证。**  
 在 `--vo=gpu` 和 `--gpu-context=d3d11` 的条件下，先启用系统HDR（默认快捷键 <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>），然后打开mpv，加载hdr视频。  
 明显缺点：暂停时画面过曝，可能受显卡驱动影响而无法工作。无法在sdr和hdr片源间自如切换。
+
+## SDR实时转HDR直出
+
+这只能在 `gpu-next` 下使用，在 mpv.conf 中使用以下的参数：  
+（仅演示vulkan版，如果使用d3d11，仍需手动开关，此操作参考前文的“d3d11的HDR直出”）
+```ini
+vo=gpu-next
+gpu-context=winvk
+target-colorspace-hint=yes
+inverse-tone-mapping=yes
+
+##以下四项，如果有sdr hdr不同片源的混合直出需求，建议放进profile中处理
+target-trc=pq
+target-prim=bt.2020
+##以下两项酌情使用（影响效果）
+#target-peak=1000
+#tone-mapping=hable
+```
 
 ## 字幕无法加载
 
