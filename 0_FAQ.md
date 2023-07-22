@@ -19,7 +19,7 @@ ver.20230715
 启用前置参数后，建立和目标文件名一致的conf，将其放置在 **源文件旁** 或 mpv.conf 所在目录下。  
 例如你需要仅对 test.mp4 使用参数 `hue=-1` ，那就创建一个叫 test.mp4.conf 的文件（并填入目标参数后保存），放在上述的路径（二选一）。
 
-### 特定目录的设置
+### - 特定目录的设置
 
 类似于“特定单个文件的设置”。  
 区别是，建立一个额外的 `mpv.conf` 将目标路径下。  
@@ -162,6 +162,7 @@ _也可以从控制台<kbd>`</kbd>查看是否存在报错_
 ## 杜比视界偏色
 
 `--vo=gpu` 不支持dovi的正常渲染，改用 `--vo=gpu-next` 。  
+👉此处仅表示转换为一般SDR播放。如需模拟HDR直出，参见下文的 “杜比视界模拟HDR直出”。  
 _但是 gpu-next 存在大量功能差异，参见 [#39](https://github.com/hooke007/MPV_lazy/discussions/39)_
 
 
@@ -210,10 +211,27 @@ gpu-context=d3d11
 在 `--vo=gpu` 和 `--gpu-context=d3d11` 的条件下，先启用系统HDR（默认快捷键 <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>），然后打开mpv，加载hdr视频。  
 明显缺点：暂停时画面过曝，可能受显卡驱动影响而无法工作。无法在sdr和hdr片源间自如切换。
 
+## 杜比视界模拟HDR直出
+
+请先完整阅读 “观看HDR时不做SDR转换” 部分。  
+这只能在 `gpu-next` 下使用，在 mpv.conf 中使用以下的参数：  
+仅演示vulkan版，如果使用d3d11，仍需手动开关，此操作参考前文的 “d3d11的HDR直出”
+```ini
+vo=gpu-next
+gpu-context=winvk
+target-colorspace-hint=yes
+
+##以下参数建议放进profile中处理
+target-trc=pq
+target-prim=bt.2020
+target-peak=1000
+```
+
 ## SDR实时转HDR直出
 
+请先完整阅读 “观看HDR时不做SDR转换” 部分。  
 这只能在 `gpu-next` 下使用，在 mpv.conf 中使用以下的参数：  
-（仅演示vulkan版，如果使用d3d11，仍需手动开关，此操作参考前文的“d3d11的HDR直出”）
+（仅演示vulkan版，如果使用d3d11，仍需手动开关，此操作参考前文的 “d3d11的HDR直出”）
 ```ini
 vo=gpu-next
 gpu-context=winvk
