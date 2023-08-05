@@ -311,7 +311,7 @@ mpv主程序所在路径打开终端，输入运行；
 audio-device="wasapi/{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}"
 
 # 法二：使用名称（更推荐这种方式，因为ID可能由于驱动更新或其它因素发生变化）
-audio-device="wasapi/(SPDIF 接口 (SC203 Speaker))"
+audio-device="wasapi/SPDIF 接口 (SC203 Speaker)"
 ```
 或 input.conf 中在指定的多个设备间切换
 ```
