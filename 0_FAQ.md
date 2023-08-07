@@ -225,7 +225,7 @@ target-colorspace-hint=yes
 ##以下参数建议放进profile中处理
 target-trc=pq
 target-prim=bt.2020
-target-peak=1000
+target-peak=1000   # 由于内部限制如不设置会自动为 203 （这极大限制了输出亮度），演示片类可能需要上调至 10000 来模拟透传
 ```
 
 ## SDR实时转HDR直出
