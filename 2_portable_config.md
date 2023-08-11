@@ -137,26 +137,38 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 
 打开脚本文件查看并编辑 “**用户选项**” 的参数以适配机器。
 
-**🔺[K7sfunc](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc) 是下列脚本的共用依赖！！！**
+**🔺[K7sfunc](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc) 是下列脚本的基础依赖！！！**  
+**🔺查询k7f对应的相关模块文档以获取所需的 外部依赖**
 
-| vpy脚本 | 应用场景 | 所需依赖 |
+| vpy示例脚本 | 应用场景 | 涉及的k7f模块 |
 | --- | --- | --- |
-| ETC_IVTC_STD | 修正错误的25/30帧为24FPS | [TIVTC](https://vsdb.top/plugins/tivtc) [VIVTC](https://vsdb.top/plugins/vivtc) |
-| ETC_DEINT_EX | 最好的反交错/去隔行算法（效果好但开销大甚至超级大） | py-scripts: [qtgmc](https://github.com/hooke007/MPV_lazy/blob/main/qtgmc.py)<br>plugins: [znedi3](https://vsdb.top/plugins/znedi3) [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) [EEDI3](https://vsdb.top/plugins/eedi3m) [FFT3DFilter](https://vsdb.top/plugins/fft3dfilter) [TemporalSoften2](https://vsdb.top/plugins/focus2) [libfftw3f-3.dll](http://fftw.org/install/windows.html) [MVTools](https://vsdb.top/plugins/mv) [Miscellaneous_Filters](https://vsdb.top/plugins/misc) |
-| MEMC_MVT_LQ<br>MEMC_MVT_STD | 运动补偿//补帧 | [MVTools](https://vsdb.top/plugins/mv) |
-| MEMC_RIFE_STD_LQ<br>MEMC_RIFE_STD | 运动补偿//补帧（效果好但开销很大） | [Miscellaneous_Filters](https://vsdb.top/plugins/misc) [MVTools](https://vsdb.top/plugins/mv)<br>[RIFE](https://vsdb.top/plugins/rife)<br>[VMAF](https://vsdb.top/plugins/vmaf) |
-| MEMC_RIFE_NV | 运动补偿//补帧（效果好但开销较大） | （必要：）<br>[Miscellaneous_Filters](https://vsdb.top/plugins/misc) [MVTools](https://vsdb.top/plugins/mv)<br>[vsmlrt](https://github.com/AmusementClub/vs-mlrt)<br>（可选：）<br>[akarin](https://vsdb.top/plugins/akarin) |
-| MEMC_SVP_LQ<br>MEMC_SVP_HQ | 运动补偿//补帧 | [SVPflow](https://vsdb.top/plugins/svp1) [SVPflow](https://vsdb.top/plugins/svp2) |
-| NR_BM3D_NV | 位于最好的降噪算法梯队，复杂且高开销 | [BM3DCUDA_RTC](https://vsdb.top/plugins/bm3dcuda_rtc) |
-| NR_CCD_STD | 降低彩噪 | [akarin](https://vsdb.top/plugins/akarin) |
-| NR_NLM_STD | 保护边缘的非局部平均降噪 | [RemoveGrain](https://vsdb.top/plugins/rgvs)<br>[KNLMeansCL](https://vsdb.top/plugins/knlm) [vs-nlm-ispc](https://github.com/AmusementClub/vs-nlm-ispc) |
-| NR_NLM_NV | 保护边缘的非局部平均降噪 | [RemoveGrain](https://vsdb.top/plugins/rgvs)<br>[vs-nlm-cuda](https://github.com/AmusementClub/vs-nlm-cuda) |
-| SR_ESRGAN_NV | 放大//降噪（开销极大） | [fmtconv](https://vsdb.top/plugins/fmtc)<br>[vsmlrt](https://github.com/AmusementClub/vs-mlrt) |
-| SR_WAIFU_NV | 放大//降噪（开销非常大） | [fmtconv](https://vsdb.top/plugins/fmtc)<br>[vsmlrt](https://github.com/AmusementClub/vs-mlrt) |
+| ETC_DEINT_EX | 最好的反交错/去隔行算法（效果好但开销大甚至超级大） | DEINT_EX |
+| ETC_IVTC_STD | 修正错误的25/30帧为24FPS | IVTC_STD |
+| ETC_UAI_DML | 使用自定义的AI放大模型 | UAI_DML & FMT_CTRL |
+| ETC_UAI_NV_TRT | 使用自定义的AI放大模型 | UAI_NV_TRT & FMT_CTRL |
+| MEMC_MVT_LQ | 运动补偿//补帧 | MVT_LQ & FPS_CTRL & FMT_CTRL |
+| MEMC_MVT_STD | 运动补偿//补帧 | MVT_STD & FPS_CTRL & FMT_CTRL |
+| MEMC_RIFE_NV | 运动补偿//补帧（效果好但开销较大） | RIFE_NV & FPS_CTRL & FMT_CTRL |
+| MEMC_RIFE_STD | 运动补偿//补帧（效果好但开销较大） | RIFE_STD & FPS_CTRL & FMT_CTRL |
+| MEMC_SVP_LQ | 运动补偿//补帧 | SVP_LQ & FPS_CTRL & FMT_CTRL |
+| MEMC_SVP_PRO | 运动补偿//补帧 | SVP_PRO & FPS_CTRL & FMT_CTRL |
+| NR_BM3D_NV | 位于最好的降噪算法梯队，复杂且高开销 | BM3D_NV |
+| NR_CCD_STD | 降低彩噪 | CCD_STD |
+| NR_NLM_NV | 降噪 | NLM_NV |
+| NR_NLM_STD | 降噪 | NLM_STD |
+| SR_ESRGAN_DML | 放大//降噪（开销极大） | ESRGAN_DML & FMT_CTRL |
+| SR_ESRGAN_NV | 放大//降噪（开销极大） | ESRGAN_NV & FMT_CTRL |
+| SR_WAIFU_DML | 放大//降噪（开销非常大） | WAIFU_DML & FMT_CTRL |
+| SR_WAIFU_NV | 放大//降噪（开销非常大） | WAIFU_NV & FMT_CTRL |
+
+关联文档：
+- [《使用自定义的超分辨率AI模型》](https://github.com/hooke007/MPV_lazy/discussions/329)
+- [《使用svp补帧相关》](https://github.com/hooke007/MPV_lazy/discussions/114)
+- [《RIFE 实时补帧》](https://github.com/hooke007/MPV_lazy/discussions/123)
 
 追加关联文档：
 - [《在mpv中使用VapourSynth滤镜》](https://github.com/hooke007/MPV_lazy/discussions/66)
-- [《使用svp补帧相关》](https://github.com/hooke007/MPV_lazy/discussions/114)
+- [《vpy的设计与优化思路》](https://github.com/hooke007/MPV_lazy/discussions/313)
 
 ***
 
