@@ -140,26 +140,26 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 **🔺[K7sfunc](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc) 是下列脚本的基础依赖！！！**  
 **🔺查询k7f对应的相关模块文档以获取所需的 外部依赖**
 
-| vpy示例脚本 | 应用场景 | 涉及的k7f模块 |
+| vpy示例脚本 | 应用场景 | 涉及的需外部依赖的k7f模块 |
 | --- | --- | --- |
 | ETC_DEINT_EX | 最好的反交错/去隔行算法（效果好但开销大甚至超级大） | DEINT_EX |
 | ETC_IVTC_STD | 修正错误的25/30帧为24FPS | IVTC_STD |
-| ETC_UAI_DML | 使用自定义的AI放大模型 | UAI_DML & FMT_CTRL |
-| ETC_UAI_NV_TRT | 使用自定义的AI放大模型 | UAI_NV_TRT & FMT_CTRL |
-| MEMC_MVT_LQ | 运动补偿//补帧 | MVT_LQ & FPS_CTRL & FMT_CTRL |
-| MEMC_MVT_STD | 运动补偿//补帧 | MVT_STD & FPS_CTRL & FMT_CTRL |
-| MEMC_RIFE_NV | 运动补偿//补帧（效果好但开销较大） | RIFE_NV & FPS_CTRL & FMT_CTRL |
-| MEMC_RIFE_STD | 运动补偿//补帧（效果好但开销较大） | RIFE_STD & FPS_CTRL & FMT_CTRL |
-| MEMC_SVP_LQ | 运动补偿//补帧 | SVP_LQ & FPS_CTRL & FMT_CTRL |
-| MEMC_SVP_PRO | 运动补偿//补帧 | SVP_PRO & FPS_CTRL & FMT_CTRL |
+| ETC_UAI_DML | 使用自定义的AI放大模型 | UAI_DML |
+| ETC_UAI_NV_TRT | 使用自定义的AI放大模型 | UAI_NV_TRT |
+| MEMC_MVT_LQ | 运动补偿//补帧 | MVT_LQ |
+| MEMC_MVT_STD | 运动补偿//补帧 | MVT_STD |
+| MEMC_RIFE_NV | 运动补偿//补帧（效果好但开销较大） | RIFE_NV |
+| MEMC_RIFE_STD | 运动补偿//补帧（效果好但开销较大） | RIFE_STD |
+| MEMC_SVP_LQ | 运动补偿//补帧 | SVP_LQ |
+| MEMC_SVP_PRO | 运动补偿//补帧 | SVP_PRO |
 | NR_BM3D_NV | 位于最好的降噪算法梯队，复杂且高开销 | BM3D_NV |
 | NR_CCD_STD | 降低彩噪 | CCD_STD |
 | NR_NLM_NV | 降噪 | NLM_NV |
 | NR_NLM_STD | 降噪 | NLM_STD |
-| SR_ESRGAN_DML | 放大//降噪（开销极大） | ESRGAN_DML & FMT_CTRL |
-| SR_ESRGAN_NV | 放大//降噪（开销极大） | ESRGAN_NV & FMT_CTRL |
-| SR_WAIFU_DML | 放大//降噪（开销非常大） | WAIFU_DML & FMT_CTRL |
-| SR_WAIFU_NV | 放大//降噪（开销非常大） | WAIFU_NV & FMT_CTRL |
+| SR_ESRGAN_DML | 放大//降噪（开销极大） | ESRGAN_DML |
+| SR_ESRGAN_NV | 放大//降噪（开销极大） | ESRGAN_NV |
+| SR_WAIFU_DML | 放大//降噪（开销非常大） | WAIFU_DML |
+| SR_WAIFU_NV | 放大//降噪（开销非常大） | WAIFU_NV |
 
 关联文档：
 - [《使用自定义的超分辨率AI模型》](https://github.com/hooke007/MPV_lazy/discussions/329)
