@@ -319,6 +319,11 @@ audio-device="wasapi/SPDIF 接口 (SC203 Speaker)"
 ```
 
 
+## 声道平衡
+
+当前仅处理立体声道有较为可行的方案，参见脚本 https://gist.github.com/hooke007/8bfe362a45ba20467de057b71fcc084c
+
+
 ## 多声道音频的下混
 
 具体表现为播放5.1声轨的片源声音很小。可以手动指定混成至立体声，mpv.conf中使用如下参数（mpv-lazy已默认启用）——
