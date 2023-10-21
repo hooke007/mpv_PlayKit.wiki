@@ -136,7 +136,7 @@ plugins
 [Neo_FFT3D](https://vsdb.top/plugins/neo_fft3d)  
 [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl)  
 [RemoveGrain](https://vsdb.top/plugins/rgvs)  
-[RIFE](https://vsdb.top/plugins/rife)  
+[RIFE(fork)](https://github.com/styler00dollar/VapourSynth-RIFE-ncnn-Vulkan)  
 [TDeintMod](https://vsdb.top/plugins/tdm)  
 [TemporalSoften2](https://vsdb.top/plugins/focus2)  
 [TIVTC](https://vsdb.top/plugins/tivtc)  
@@ -467,7 +467,7 @@ MVT_MQ(input=?, fps_in=23.976, fps_out=59.940, qty_lv=1, block=True, blksize=8, 
 
 ### RIFE_STD
 
-> 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [RIFE](https://vsdb.top/plugins/rife) + [VMAF](https://vsdb.top/plugins/vmaf)
+> 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [RIFE(fork)](https://github.com/styler00dollar/VapourSynth-RIFE-ncnn-Vulkan) + [VMAF](https://vsdb.top/plugins/vmaf)
 
 ```python
 RIFE_STD(input=?, sc_mode=1, skip=True, stat_th=60.0, fps_num=2, fps_den=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
