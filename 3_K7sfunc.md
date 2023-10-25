@@ -477,6 +477,7 @@ RIFE_STD(input=?, sc_mode=1, skip=True, stat_th=60.0, fps_num=2, fps_den=1, gpu=
 
 ||||
 |:---|:---|:---|
+| `model` (开发版) | <9/21/24> | 使用的模型，分别对应4.0 4.6 4.8 |
 | `sc_mode` | <0/1/2> | 场景切换检测的模式，0为禁用 |
 | `skip` | <True/False> | 是否跳过静止帧，不对该类帧进行补偿计算 |
 | `stat_th` | 浮点 | 静止帧的检测阈值，不对该类帧进行补偿计算 |
@@ -505,6 +506,7 @@ RIFE_NV(input=?, lt_d2k=False, sc_mode=1, fps_num=2, t_tta=False, ext_proc=True,
 ||||
 |:---|:---|:---|
 | `lt_d2k` | <True/False> | 是否对超过DCI2K分辨率的源进行补帧 |
+| `model` (开发版) | <40/46/48> | 使用的模型，分别对应 4.0 4.6 4.8 |
 | `sc_mode` | <0/1/2> | 场景切换检测的模式，0为禁用 |
 | `fps_num` | <2/3/4> | 补帧倍率 |
 | `t_tta` | <True/False> | 是否使用ensemble版模型 |
