@@ -276,6 +276,12 @@ CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0
 
 ***
 
+### EDI_US_STD
+
+（开发版）即 NNEDI3_STD
+
+***
+
 ### ESRGAN_DML
 
 > 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
@@ -929,6 +935,18 @@ DEINT_EX(input=?, fps_in=23.976, obs=True, deint_lv=6, src_type=0, deint_den=1, 
 | `tff` | <0/1/2> | 场序，分别对应： 自动检测 顶场优先 底场优先 |
 | `cpu` | <True/False> | 是否仅使用CPU |
 | `gpu` | <-1/0/1/2> | 使用的显卡序号，-1 为自动，0 为排序一号 |
+
+***
+
+### EDI_AA_STD
+
+（开发版）
+
+***
+
+### EDI_AA_NV
+
+（开发版）即 AA_NV
 
 ***
 
