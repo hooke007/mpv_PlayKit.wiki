@@ -140,8 +140,8 @@ plugins
 [TDeintMod](https://vsdb.top/plugins/tdm)  
 [TemporalSoften2](https://vsdb.top/plugins/focus2)  
 [TIVTC](https://vsdb.top/plugins/tivtc)  
-[SVPflow1](https://vsdb.top/plugins/svp1)  
-[SVPflow2](https://vsdb.top/plugins/svp2)  
+[SVPflow1](https://github.com/hooke007/MPV_lazy/discussions/114)  
+[SVPflow2](https://github.com/hooke007/MPV_lazy/discussions/114)  
 [VIVTC](https://vsdb.top/plugins/vivtc)  
 [VMAF](https://vsdb.top/plugins/vmaf)  
 [vs-nlm-ispc](https://github.com/AmusementClub/vs-nlm-ispc)  
@@ -545,7 +545,7 @@ RIFE_NV_ORT(input=?, sc_mode=1, fps_num=2, cudnn=False, ext_proc=False, gpu=0, g
 
 ### SVP_LQ
 
-> 所需依赖：[SVPflow1](https://vsdb.top/plugins/svp1) + [SVPflow2](https://vsdb.top/plugins/svp2)
+> 所需依赖：[SVPflow1](https://github.com/hooke007/MPV_lazy/discussions/114) + [SVPflow2](https://github.com/hooke007/MPV_lazy/discussions/114)
 
 ```python
 SVP_LQ(input=?, fps_in=23.976, fps_num=2, cpu=0, gpu=0, vs_t=?)
@@ -564,7 +564,7 @@ SVP_LQ(input=?, fps_in=23.976, fps_num=2, cpu=0, gpu=0, vs_t=?)
 
 ### SVP_STD
 
-> 所需依赖：[SVPflow1](https://vsdb.top/plugins/svp1) + [SVPflow2](https://vsdb.top/plugins/svp2)
+> 所需依赖：[SVPflow1](https://github.com/hooke007/MPV_lazy/discussions/114) + [SVPflow2](https://github.com/hooke007/MPV_lazy/discussions/114)
 
 ```python
 SVP_STD(input=?, fps_in=23.976, fps_out=1, cpu=0, gpu=0, vs_t=?)
@@ -583,7 +583,7 @@ SVP_STD(input=?, fps_in=23.976, fps_out=1, cpu=0, gpu=0, vs_t=?)
 
 ### SVP_HQ
 
-> 所需依赖：[SVPflow1](https://vsdb.top/plugins/svp1) + [SVPflow2](https://vsdb.top/plugins/svp2)
+> 所需依赖：[SVPflow1](https://github.com/hooke007/MPV_lazy/discussions/114) + [SVPflow2](https://github.com/hooke007/MPV_lazy/discussions/114)
 
 ```python
 SVP_HQ(input=?, fps_in=23.976, fps_dp=1, cpu=0, gpu=0, vs_t=?)
@@ -602,7 +602,7 @@ SVP_HQ(input=?, fps_in=23.976, fps_dp=1, cpu=0, gpu=0, vs_t=?)
 
 ### SVP_PRO
 
-> 所需依赖：[SVPflow1](https://vsdb.top/plugins/svp1) + [SVPflow2](https://vsdb.top/plugins/svp2)
+> 所需依赖：[SVPflow1](https://github.com/hooke007/MPV_lazy/discussions/114) + [SVPflow2](https://github.com/hooke007/MPV_lazy/discussions/114)
 
 ```python
 SVP_PRO(input=?, fps_in=23.976, fps_num=2, fps_den=1, abs=False, cpu=0, nvof=False, gpu=0, vs_t=?)
