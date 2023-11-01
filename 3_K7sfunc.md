@@ -124,7 +124,7 @@ plugins
 [BM3DCUDA_RTC](https://vsdb.top/plugins/bm3dcuda_rtc)  
 [Bwdif](https://vsdb.top/plugins/bwdif)  
 [dfttest2](https://github.com/AmusementClub/vs-dfttest2)  
-[EEDI2CUDA](https://github.com/ruihe774/VapourSynth-EEDI2CUDA)  
+[EEDI2CUDA](https://github.com/hooke007/VapourSynth-EEDI2CUDA)  
 [EEDI3](https://vsdb.top/plugins/eedi3m)  
 [FFT3DFilter](https://vsdb.top/plugins/fft3dfilter)  
 [fmtconv](https://vsdb.top/plugins/fmtc)  
@@ -278,7 +278,22 @@ CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0
 
 ### EDI_US_STD
 
-（开发版）即 NNEDI3_STD
+> 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [mvsfunc](https://vsdb.top/plugins/mvsfunc) + [nnedi3_resample](https://vsdb.top/plugins/nnedi3_resample) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [znedi3](https://vsdb.top/plugins/znedi3)
+
+```python
+EDI_US_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
+```
+
+用nnedi3算法固定放大两倍。  
+追求速度应使用着色器版本，例如 nnedi3_nns128_win8x4.glsl
+
+||||
+|:---|:---|:---|
+| `ext_proc` | <True/False> | 是否使用外部的格式转换处理（提速） |
+| `nsize` | <0/4> | 分别对应 8x6 8x4 |
+| `nns` | <2/3/4> | 分别对应 64 128 256 |
+| `cpu` | <True/False> | 分别对应使用cpu还是gpu |
+| `gpu` | <-1/0/1/2> | 指定显卡，0为排序一号，-1为自动 |
 
 ***
 
@@ -324,27 +339,6 @@ ESRGAN_NV(input=?, lt_hd=False, model=5005, scale=2, gpu=0, gpu_t=2, st_eng=Fals
 | `ws_size` | 大于0的整数 | 约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
 在禁用 `lt_hd` 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。
-
-***
-
-### NNEDI3_STD
-
-> 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [mvsfunc](https://vsdb.top/plugins/mvsfunc) + [nnedi3_resample](https://vsdb.top/plugins/nnedi3_resample) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [znedi3](https://vsdb.top/plugins/znedi3)
-
-```python
-NNEDI3_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
-```
-
-用nnedi3算法固定放大两倍。  
-追求速度应使用着色器版本，例如 nnedi3_nns128_win8x4.glsl
-
-||||
-|:---|:---|:---|
-| `ext_proc` | <True/False> | 是否使用外部的格式转换处理（提速） |
-| `nsize` | <0/4> | 分别对应 8x6 8x4 |
-| `nns` | <2/3/4> | 分别对应 64 128 256 |
-| `cpu` | <True/False> | 分别对应使用cpu还是gpu |
-| `gpu` | <-1/0/1/2> | 指定显卡，0为排序一号，-1为自动 |
 
 ***
 
@@ -476,14 +470,14 @@ MVT_MQ(input=?, fps_in=23.976, fps_out=59.940, qty_lv=1, block=True, blksize=8, 
 > 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [RIFE(fork)](https://github.com/styler00dollar/VapourSynth-RIFE-ncnn-Vulkan) + [VMAF](https://vsdb.top/plugins/vmaf)
 
 ```python
-RIFE_STD(input=?, sc_mode=1, skip=True, stat_th=60.0, fps_num=2, fps_den=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+RIFE_STD(input=?, model=9, sc_mode=1, skip=True, stat_th=60.0, fps_num=2, fps_den=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
 用 rife v4.6 补帧至任意倍率。
 
 ||||
 |:---|:---|:---|
-| `model` (开发版) | <9/21/24> | 使用的模型，分别对应4.0 4.6 4.8 |
+| `model` | <9/21/24> | 使用的模型，分别对应4.0 4.6 4.8 |
 | `sc_mode` | <0/1/2> | 场景切换检测的模式，0为禁用 |
 | `skip` | <True/False> | 是否跳过静止帧，不对该类帧进行补偿计算 |
 | `stat_th` | 浮点 | 静止帧的检测阈值，不对该类帧进行补偿计算 |
@@ -504,7 +498,7 @@ RIFE_STD(input=?, sc_mode=1, skip=True, stat_th=60.0, fps_num=2, fps_den=1, gpu=
 > plugins: [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
-RIFE_NV(input=?, lt_d2k=False, sc_mode=1, fps_num=2, t_tta=False, ext_proc=True, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+RIFE_NV(input=?, lt_d2k=False, model=40, sc_mode=1, fps_num=2, t_tta=False, ext_proc=True, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
 用 rife v4.6 补帧至固定整数倍。
@@ -512,7 +506,7 @@ RIFE_NV(input=?, lt_d2k=False, sc_mode=1, fps_num=2, t_tta=False, ext_proc=True,
 ||||
 |:---|:---|:---|
 | `lt_d2k` | <True/False> | 是否对超过DCI2K分辨率的源进行补帧 |
-| `model` (开发版) | <40/46/48> | 使用的模型，分别对应 4.0 4.6 4.8 |
+| `model` | <40/46/48> | 使用的模型，分别对应 4.0 4.6 4.8 |
 | `sc_mode` | <0/1/2> | 场景切换检测的模式，0为禁用 |
 | `fps_num` | <2/3/4> | 补帧倍率 |
 | `t_tta` | <True/False> | 是否使用ensemble版模型 |
@@ -798,23 +792,6 @@ NLM_NV(input=?, blur_m=2, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0, gp
 
 ***
 
-### AA_NV
-
-> 所需依赖：[EEDI2CUDA](https://github.com/ruihe774/VapourSynth-EEDI2CUDA)
-
-```python
-AA_NV(input=?, gpu=-1, gpu_t=4, vs_t=?)
-```
-
-用eedi2算法抗锯齿。
-
-||||
-|:---|:---|:---|
-| `gpu` | <-1/0/1/2> | 指定显卡，0为排序一号，-1为自动 |
-| `gpu_t` | 整数 | 指定显卡线程数（最大不要超过CPU线程数） |
-
-***
-
 ### COLOR_P3W_FIX
 
 > 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc)
@@ -940,13 +917,35 @@ DEINT_EX(input=?, fps_in=23.976, obs=True, deint_lv=6, src_type=0, deint_den=1, 
 
 ### EDI_AA_STD
 
-（开发版）
+> 所需依赖：[NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [znedi3](https://vsdb.top/plugins/znedi3)
+
+```python
+EDI_AA_STD(input=?, cpu=True, gpu=-1, vs_t=?)
+```
+
+用nnedi3算法抗锯齿。
+
+||||
+|:---|:---|:---|
+| `cpu` | <True/False> | 分别对应使用cpu还是gpu |
+| `gpu` | <-1/0/1/2> | 指定显卡，0为排序一号，-1为自动 |
 
 ***
 
 ### EDI_AA_NV
 
-（开发版）即 AA_NV
+> 所需依赖：[EEDI2CUDA](https://github.com/hooke007/VapourSynth-EEDI2CUDA)
+
+```python
+EDI_AA_NV(input=?, gpu=-1, gpu_t=4, vs_t=?)
+```
+
+用eedi2算法抗锯齿。
+
+||||
+|:---|:---|:---|
+| `gpu` | <-1/0/1/2> | 指定显卡，0为排序一号，-1为自动 |
+| `gpu_t` | 整数 | 指定显卡线程数（最大不要超过CPU线程数） |
 
 ***
 
