@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20230715
+ver.20231104
 
 ## 懒人包是什么
 
@@ -82,6 +82,13 @@ _以下内容除非特别注明，都默认是在描述--vo=gpu下的特性。_
 默认的`gpu-context=d3d11`通常是最高效的选项（但尚未支持 `--hwdec=nvdec` `--hwdec=vulkan` ，只能以 `nvdec-copy` `vulkan-copy` 的方式使用）  
 老旧设备可以尝试`gpu-context=win`  
 AMD显卡用户推荐尝试`gpu-context=winvk` 注意Vulkan下存在一些明显差异（当前需要手动指定抖动位深`--dither-depth`；`--ontop`会导致全屏时强制进入独占模式）
+
+
+## 乱码的日志文件
+
+如果遇到播放一个文件便在对应路径生成一个类似 `mpv.20231104-115713-153.log` 的日志文件。这并非 mpv 自身的日志。根据之前的反馈，大概率来自其它软件的智障隐式层（比如 Wegame 可检查 
+ `vulkaninfo` ）。  
+解决方案： 系统环境变量添加 `VK_LOADER_LAYERS_DISABLE=VK_LAYER_TENCENT_wegame_cross_overlay`
 
 
 ## 音画不同步
