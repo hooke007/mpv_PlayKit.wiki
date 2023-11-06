@@ -95,7 +95,7 @@ step03 = k7f.MVT_LQ(input=step02, fps_in=container_fps, fps_out=display_fps)
 
 # 模块说明
 
-**对应版本 0.1.21**  
+**对应版本 0.1.23**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
