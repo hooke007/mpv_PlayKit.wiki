@@ -282,7 +282,7 @@ target-prim=bt.2020
 sub-ass-vsfilter-blur-compat=no
 ```
 注意：这会使部分字幕的边框阴影加粗，如果很在意这个缺陷，建议转 input.conf 制作运行时切换的方案。  
-此示例及产生的副作用参见 https://github.com/hooke007/MPV_lazy/discussions/310#discussion-5192039
+此示例及产生的副作用参见 [#310](https://github.com/hooke007/MPV_lazy/discussions/310#discussion-5192039)
 
 #### - 仅宽度被拉伸
 
