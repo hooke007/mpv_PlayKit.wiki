@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20231104
+ver.20231108
 
 ## 懒人包是什么
 
@@ -267,17 +267,33 @@ target-prim=bt.2020
 一种可能情况是字幕是针对16比9的原始帧设计制作的，而压制作品处理过程中裁切了帧内黑边导致的错位。  
 常用的解决方法是滤镜填充恢复原始帧比例，这里建议用 input.conf 快捷键方案临时启用
 ```
-vf toggle pad=aspect=16/9:x=-1:y=-1
+<key> vf toggle pad=aspect=16/9:x=-1:y=-1
 ```
 
 ## 高级字幕的异常拉伸
 
 通常仅发生在ASS/SSA字幕上。  
+
+#### - 斜向夸张变形
+
+原因可能是字幕制作不规范。  
 在 mpv.conf 中使用以下的参数
 ```ini
 sub-ass-vsfilter-blur-compat=no
 ```
-注意：这会使部分字幕的边框阴影加粗。
+注意：这会使部分字幕的边框阴影加粗，如果很在意这个缺陷，建议转 input.conf 制作运行时切换的方案。  
+此示例及产生的副作用参见 https://github.com/hooke007/MPV_lazy/discussions/310#discussion-5192039
+
+#### - 仅宽度被拉伸
+
+另一种情况发生在源视频为非常规比例，而字幕制作时并不匹配。  
+<img width=400 src="https://github.com/hooke007/MPV_lazy/assets/41094733/b2be2e71-c3d8-47c2-826f-20b43d44d8c5"> ... <img width=400 src="https://github.com/hooke007/MPV_lazy/assets/41094733/ca337b99-5954-49b1-a5cc-de1ae3f60c93">
+
+建议用 input.conf 快捷键方案临时禁用
+```ini
+<key> cycle sub-ass-vsfilter-aspect-compat
+```
+
 
 ## 复杂特效字幕部分掉帧
 
