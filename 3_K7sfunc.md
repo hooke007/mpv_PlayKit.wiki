@@ -471,20 +471,27 @@ MVT_MQ(input=?, fps_in=23.976, fps_out=59.940, qty_lv=1, block=True, blksize=8, 
 
 ```python
 RIFE_STD(input=?, model=9, sc_mode=1, skip=True, stat_th=60.0, fps_num=2, fps_den=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+
+#开发版
+RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=True, stat_th=60.0, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
-用 rife v4.6 补帧至任意倍率。
+用 rife v4+ 补帧至任意倍率。
 
 ||||
 |:---|:---|:---|
 | `model` | <9/21/24> | 使用的模型，分别对应4.0 4.6 4.8 |
+| 开发版 `model` | <21/33/35> | 使用的模型，分别对应4.6 4.12 4.12lite |
+| 开发版 `t_tta` | <True/False> | 是否使用ensemble版模型 |
+| `fps_num` | 整数 | fps_num/fps_den 的值即帧率倍数（计算结果可为浮点） |
+| `fps_den` | 整数 ||
 | `sc_mode` | <0/1/2> | 场景切换检测的模式，0为禁用 |
 | `skip` | <True/False> | 是否跳过静止帧，不对该类帧进行补偿计算 |
 | `stat_th` | 浮点 | 静止帧的检测阈值，不对该类帧进行补偿计算 |
-| `fps_num` | 整数 | fps_num/fps_den 的值即帧率倍数（计算结果可为浮点） |
-| `fps_den` | 整数 ||
 | `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
 | `gpu_t` | 整数 | 指定显卡线程数（最大不要超过4） |
+
+开发版：性能需求 —— 模型4.12 >> 4.12lite > 4.6 ，ensemble版模型 > 常规版
 
 ***
 
@@ -499,47 +506,28 @@ RIFE_STD(input=?, model=9, sc_mode=1, skip=True, stat_th=60.0, fps_num=2, fps_de
 
 ```python
 RIFE_NV(input=?, lt_d2k=False, model=40, sc_mode=1, fps_num=2, t_tta=False, ext_proc=True, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+
+#开发版
+RIFE_NV(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_num=2, sc_mode=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
-用 rife v4.6 补帧至固定整数倍。
+用 rife v4+ 补帧至固定整数倍。
 
 ||||
 |:---|:---|:---|
 | `lt_d2k` | <True/False> | 是否对超过DCI2K分辨率的源进行补帧 |
 | `model` | <40/46/48> | 使用的模型，分别对应 4.0 4.6 4.8 |
-| `sc_mode` | <0/1/2> | 场景切换检测的模式，0为禁用 |
-| `fps_num` | <2/3/4> | 补帧倍率 |
-| `t_tta` | <True/False> | 是否使用ensemble版模型 |
+| 开发版 `model` | <46/412/4121> | 使用的模型，分别对应 4.6 4.12 4.12lite |
 | `ext_proc` | <True/False> | 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎） |
+| `t_tta` | <True/False> | 是否使用ensemble版模型 |
+| `fps_num` | <2/3/4> | 补帧倍率 |
+| `sc_mode` | <0/1/2> | 场景切换检测的模式，0为禁用 |
 | `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
 | `gpu_t` | 整数 | 指定显卡线程数（最大不要超过4） |
 | `st_eng` | <True/False> | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（QVGA→DCI4K） |
 | `ws_size` | 大于0的整数 | 约束显存（MiB），静态引擎的最小值为128（自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
-***
-
-### RIFE_NV_ORT
-
-> 所需依赖：  
-> （必要）  
-> plugins: [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)  
-> （可选）  
-> plugins: [akarin](https://vsdb.top/plugins/akarin)
-
-```python
-RIFE_NV_ORT(input=?, sc_mode=1, fps_num=2, cudnn=False, ext_proc=False, gpu=0, gpu_t=2, vs_t=?)
-```
-
-用 rife v4.6 补帧至固定整数倍。（尽量改用 RIFE_STD ，因为此模块的效率比它还低）
-
-||||
-|:---|:---|:---|
-| `sc_mode` | <0/1/2> | 场景切换检测的模式，0为禁用 |
-| `fps_num` | <2/3/4> | 补帧倍率 |
-| `cudnn` | <True/False> | 是否使用cudnn（提速但会导致跳转变慢与瞬时的高显存消耗） |
-| `ext_proc` | <True/False> | 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎） |
-| `gpu` | <0/1/2> | 指定显卡，0为排序一号 |
-| `gpu_t` | 整数 | 指定显卡线程数（最大不要超过4） |
+开发版：性能需求 —— 模型4.12 >> 4.12lite > 4.6 ，ensemble版模型 > 常规版 ；禁用 ext_proc 可能速度更快
 
 ***
 
