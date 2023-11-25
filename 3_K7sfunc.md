@@ -29,65 +29,69 @@ _（使用 mpv-lazy 则可直接下载release页面的 vsLite 或 vsMega 包）_
 
 ### 创建自定义vpy脚本
 
+简单认识vpy脚本的结构，它大致分为三个部分：（首）导入模块 → （主体）对待处理的对象执行各种操作 → （尾）输出结果  
+
 示例如下 ——
 ```python
-import vapoursynth as vs
-from vapoursynth import core
-from k7sfunc import *
-step01 = video_in
-step02 = FMT_CTRL(input=step01, fmt_pix=1)
-step03 = MVT_LQ(input=step02, fps_in=container_fps, fps_out=display_fps)
-step03.set_output()
+## 开头部分
+import vapoursynth as vs                                                   # 行1
+from vapoursynth import core                                               # 行2
+from k7sfunc import *                                                      # 行3
+## 主体部分
+step01 = video_in                                                          # 行4
+step02 = FMT_CTRL(input=step01, fmt_pix=1)                                 # 行5
+step03 = MVT_LQ(input=step02, fps_in=container_fps, fps_out=display_fps)   # 行6
+## 结尾部分
+step03.set_output()                                                        # 行7
 ```
 
-前两行为固定内容（如果你只使用K7sfunc模块内的功能，可以不写）。  
-第三行为导入K7sfunc的所有模块，如果你只想导入指定的模块，则此处改写为（示例）：
-```python
-from k7sfunc import FMT_CTRL, MVT_LQ
-```
-👉 从减少命名冲突的角度出发，使用另一种“安全方法”导入更好（示例），不过会影响后续的写法（参见Tips）：
-```python
-import k7sfunc as k7f
-```
+- 第1、2行： 几乎所有vpy脚本的开头固定内容（如果你只使用K7sfunc模块内的功能，这甚至可以不写）。  
+- 第3行： 导入K7sfunc的所有模块，如果你只想导入指定的模块，则此处改写为（示例）：
+  ```python
+  from k7sfunc import FMT_CTRL, MVT_LQ
+  ```
+- 第4行： 将 `video_in` （这是由mpv提供的）即视频，赋值给自己定义的变量 `step01` ;
+- 第5行： 使用模块 `FMT_CTRL` （这是由K7sfunc导入的），处理 `step01` ，转换为常规的8位视频，并将结果赋值给 `step02` ;
+- 第6行： 使用另一个模块 `MVT_LQ` （这也是由K7sfunc导入的），处理 `step02` ， `container_fps` `display_fps` （也都是由mpv提供的）分别表示源帧率和显示刷新率，即补帧到显示器的等值帧率，并将结果赋值给 `step03` ;
+- 第7行： 即输出 `step03` ，如果无误，即正常输出补帧后的视频。输出内容也通常是vpy脚本的最后固定内容
 
-第四行将 `video_in` （这是由mpv提供的）即视频，赋值给自己定义的变量 `step01` ;
+>[!TIP]
+>使用完整写法的参数可以改变顺序，即：
+>```
+>step03 = MVT_LQ(step02, fps_out=display_fps, fps_in=container_fps)
+>```
 
-第五行使用模块 `FMT_CTRL` （这是由K7sfunc导入的），处理 `step01` ，转换为常规的8位视频，并将结果赋值给 `step02` ;
+>[!TIP]
+>在向模块内传递参数的时候，可以省略为（第6行的示例）：
+>```
+>step03 = MVT_LQ(step02, container_fps, display_fps)
+>```
+>>(重要)：简略的前提是顺序要和模块内一一对应，也可以简略和完整混合，即：
+>>```
+>>step03 = MVT_LQ(step02, fps_in=container_fps, fps_out=display_fps)
+>>```
 
-第六行使用另一个模块 `MVT_LQ` （这也是由K7sfunc导入的），处理 `step02` ， `container_fps` `display_fps` （也都是由mpv提供的）分别表示源帧率和显示刷新率，即补帧到显示器的等值帧率，并将结果赋值给 `step03` ;
+>[!IMPORTANT]
+>从减少命名冲突的角度出发，使用另一种“安全方法”导入更好（第3行的示例），不过会影响后续的写法：
+>```
+>import k7sfunc as k7f
+>```
+>>👉 如果你使用了“安全方法”进行导入，模块名在使用的时候要修改（第6行的示例）：
+>>```
+>>step03 = k7f.MVT_LQ(input=step02, fps_in=container_fps, fps_out=display_fps)
+>>```
 
-最后一行即输出 `step03` ，如果无误，即正常输出补帧后的视频。
-
-> TIPS:
-
-在向模块内传递参数的时候，可以省略为（第六行的示例）：
-```python
-step03 = MVT_LQ(step02, container_fps, display_fps)
-```
-简略的前提是顺序要和模块内一一对应，也可以简略和完整混合，即：
-```python
-step03 = MVT_LQ(step02, fps_in=container_fps, fps_out=display_fps)
-```
-使用完整写法的参数可以改变顺序，即：
-```python
-step03 = MVT_LQ(step02, fps_out=display_fps, fps_in=container_fps)
-```
-
-为了进一步方便，会使用同名变量不断更新赋值，即：
-```python
-import vapoursynth as vs
-from vapoursynth import core
-from k7sfunc import *
-clip = video_in
-clip = FMT_CTRL(clip, fmt_pix=1)
-clip = MVT_LQ(clip, fps_in=container_fps, fps_out=display_fps)
-clip.set_output()
-```
-
-👉 如果你使用了“安全方法”进行导入，模块名在使用的时候要修改（第六行的示例）：
-```python
-step03 = k7f.MVT_LQ(input=step02, fps_in=container_fps, fps_out=display_fps)
-```
+>[!TIP]
+>为了进一步方便，会使用同名变量不断更新赋值，即：
+>```
+>import vapoursynth as vs
+>from vapoursynth import core
+>from k7sfunc import *
+>clip = video_in
+>clip = FMT_CTRL(clip, fmt_pix=1)
+>clip = MVT_LQ(clip, fps_in=container_fps, fps_out=display_fps)
+>clip.set_output()
+>```
 
 扩展阅读 [《vpy的设计与优化思路》](https://github.com/hooke007/MPV_lazy/discussions/313)
 
