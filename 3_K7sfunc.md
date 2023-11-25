@@ -14,20 +14,22 @@ mpv专用的vs包装器
 
 每组可用的具体模块说明跳转后方的[详细介绍](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc#%E6%A8%A1%E5%9D%97%E8%AF%B4%E6%98%8E)。
 
-## 使用引导
+## 1. 使用引导
 
-1. 安装前置环境 Python + VapourSynth ，此步骤的教程可参考 [mpv通用教程(#vapoursynth)](https://hooke007.github.io/unofficial/mpv_start.html#vapoursynth) / [mpv通用教程补充](https://github.com/hooke007/MPV_lazy/discussions/66) / [从零部署](https://gist.github.com/hooke007/e502688c60ef1c5f9ef507cf4db25b34)  
+(1) 安装前置环境 Python + VapourSynth ，此步骤的教程可参考 [mpv通用教程(#vapoursynth)](https://hooke007.github.io/unofficial/mpv_start.html#vapoursynth) / [mpv通用教程补充](https://github.com/hooke007/MPV_lazy/discussions/66) / [从零部署](https://gist.github.com/hooke007/e502688c60ef1c5f9ef507cf4db25b34)  
 _（使用 mpv-lazy 可跳过此步）_
-2. [k7sfunc.py](https://github.com/hooke007/MPV_lazy/blob/main/k7sfunc.py) 为常规的python脚本，下载后放入python path即可被自动读取。（以mpv-lazy的预设方式，放在 `python.exe` 同路径下即可）  
+
+(2) [k7sfunc.py](https://github.com/hooke007/MPV_lazy/blob/main/k7sfunc.py) 为常规的python脚本，下载后放入python path即可被自动读取。（以mpv-lazy的预设方式，放在 `python.exe` 同路径下即可）  
 执行完此步骤即视为“安装完毕”。  
 _（使用 mpv-lazy 可跳过此步）_
-3. 依据自己要使用的模块下载对应的依赖，此步骤的教程可参考步骤1  
-_（使用 mpv-lazy 则可直接下载release页面的 vsLite 或 vsMega 包）_
-4. 根据此包装器编写自己的滤镜组合脚本，然后通过mpv的 `vf=vapoursynth="X/path/to/test.vpy"` 启用它  
-（优先推荐使用快捷键开关 `vf toggle vapoursynth="X/path/to/test.vpy"` ）。  
-> https://mpv.io/manual/master/#video-filters-vapoursynth
 
-### 创建自定义vpy脚本
+(3) 依据自己要使用的模块下载对应的依赖，此步骤的教程可参考步骤1  
+_（使用 mpv-lazy 则可直接下载release页面的 vsLite 或 vsMega 包）_
+
+(4) 根据此包装器编写自己的滤镜组合脚本，然后通过mpv的 [`vf=vapoursynth="X/path/to/test.vpy"`](https://mpv.io/manual/master/#video-filters-vapoursynth) 启用它  
+（优先推荐使用快捷键开关 `vf toggle vapoursynth="X/path/to/test.vpy"` ）。  
+
+### 1.1. 创建自定义vpy脚本
 
 简单认识vpy脚本的结构，它大致分为三个部分：（首）导入模块 → （主体）对待处理的对象执行各种操作 → （尾）输出结果  
 
@@ -97,7 +99,7 @@ step03.set_output()                                                        # 行
 
 更多示例（如果你不具备相关知识或不熟悉上文，则不建议）参考 [仓库内的vpy脚本](https://github.com/hooke007/MPV_lazy/tree/main/portable_config/vs)  
 
-# 模块说明
+# 2. 模块说明
 
 **对应版本 0.1.23**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
