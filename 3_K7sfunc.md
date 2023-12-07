@@ -523,7 +523,7 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 RIFE_NV(input=?, lt_d2k=False, model=40, sc_mode=1, fps_num=2, t_tta=False, ext_proc=True, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 
 #开发版
-RIFE_NV(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_num=2, sc_mode=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+RIFE_NV(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
 用 rife v4+ 补帧至固定整数倍。
@@ -532,17 +532,20 @@ RIFE_NV(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_num=2, 
 |:---|:---|:---|
 | <kbd>lt_d2k</kbd> | `True` \| `False` | 是否对超过DCI2K分辨率的源进行补帧 |
 | <kbd>model</kbd> | `40` \| `46` \| `48` | 使用的模型，分别对应 4.0 4.6 4.8 |
-| 开发版 <kbd>model</kbd> | `46` \| `412` \| `4121` | 使用的模型，分别对应 4.6 4.12 4.12lite |
+| 开发版 <kbd>model</kbd> | `46` \| `413` \| `4131` | 使用的模型，分别对应 4.6 4.13 4.13lite |
 | <kbd>ext_proc</kbd> | `True` \| `False` | 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎） |
 | <kbd>t_tta</kbd> | `True` \| `False` | 是否使用ensemble版模型 |
+| 开发版 <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
 | <kbd>fps_num</kbd> | `2` \| `3` \| `4` | 补帧倍率 |
+| 开发版 <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点） |
+| 开发版 <kbd>fps_den</kbd> | 整数 ||
 | <kbd>sc_mode</kbd> | `0` \| `1` \| `2` | 场景切换检测的模式， `0` 为禁用 |
 | <kbd>gpu</kbd> | `0` \| `1` \| `2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 | <kbd>st_eng</kbd> | `True` \| `False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（QVGA→DCI4K） |
 | <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
-开发版：性能需求 —— 模型4.12 >> 4.12lite > 4.6 ，ensemble版模型 > 常规版 ；禁用 <kbd>ext_proc</kbd> 可能速度更快
+开发版：性能需求 —— 模型4.13 >> 4.13lite > 4.6 ，ensemble版模型 > 常规版 ；禁用 <kbd>ext_proc</kbd> 速度会更快
 
 ***
 
@@ -958,6 +961,9 @@ EDI_AA_NV(input=?, gpu=-1, gpu_t=4, vs_t=?)
 
 ```python
 IVTC_STD(input=?, fps_in=23.976, ivtc_m=1, vs_t=?)
+
+# 开发版
+IVTC_STD(input=?, fps_in=25, ivtc_m=1, vs_t=?)
 ```
 
 反转错误的帧率变换（仅限伪25/30帧转24帧）。
@@ -1024,6 +1030,9 @@ UAI_NV_DML(input=?, clamp=False, model_pth="", gpu=0, gpu_t=2, vs_t=?)
 
 ```python
 UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp16=False, tf32=True, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
+
+# 开发版
+UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp16=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
 ```
 
 使用自定义的ONNX模型（仅支持放大类）
@@ -1036,6 +1045,7 @@ UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp1
 | <kbd>cuda_opt</kbd> | 整数组（仅限0或1） | 是否启用Cuda的相关优化，例如 `[1, 1, 1]` 即对应全部启用 cuda_graph cudnn cublas 。如果要加速引擎生成，则应全部禁用 |
 | <kbd>fp16</kbd> | `True` \| `False` | 是否使用半精度浮点 |
 | <kbd>tf32</kbd> | `True` \| `False` | 是否启用混合精度(fp16+fp32)的支持。当 <kbd>fp16</kbd> 为 `True` 时，禁用该项可能提升性能，但并非所有模型都可在纯fp16的条件下正常工作 |
+| 开发版无 <kbd>tf32</kbd> |||
 | <kbd>gpu</kbd> | `0` \| `1` \| `2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 | <kbd>st_eng</kbd> | `True` \| `False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（ 64x64 → <kbd>res_max</kbd> 的值） |
