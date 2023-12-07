@@ -394,15 +394,7 @@ af-remove=@vocal
 mpv原版不提供这个功能。mpv-lazy使用脚本 save_global_props.lua 来指定退出前保存的属性，可编辑对应的脚本设置文件 save_global_props.conf 来指定你想要保存的属性。
 
 _`--save-position-on-quit=yes`并非你想象的保存播放器的状态，它只针对具体的每个文件分别存储属性，并在二次播放对应文件时应用；  
-`--watch-later-options` 保存的属性不应与 save_global_props 重合；  
-watch-later-options 只接受以下属性。_
-```
-osd-level,speed,edition,pause,volume,mute,audio-delay,fullscreen,ontop,border,
-gamma,brightness,contrast,saturation,hue,
-deinterlace,vf,af,panscan,aid,vid,
-sid,sub-delay,sub-speed,sub-pos,sub-visibility,sub-scale,sub-use-margins,sub-ass-force-margins,sub-ass-vsfilter-aspect-compat,sub-ass-override,
-ab-loop-a,ab-loop-b,video-aspect-override
-```
+`--watch-later-options` 保存的属性不应与 save_global_props 重合_
 
 ## 区分不同色度还原算法
 
