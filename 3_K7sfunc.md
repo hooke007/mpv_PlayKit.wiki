@@ -280,7 +280,7 @@ CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0
 | <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
 在禁用 <kbd>lt_hd</kbd> 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。  
-如需制约或节约显存占用，应优先启用动态引擎，其次限制 <kbd>ws_size</kbd> 的值。
+如需制约或节约显存占用，应优先启用静态引擎，其次限制 <kbd>ws_size</kbd> 的值。
 
 ***
 
@@ -728,6 +728,38 @@ DFTTest算法降噪
 
 ***
 
+### DPIR_NR_NV
+
+开发版模块
+
+> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+
+```python
+DPIR_NR_NV(input=?, lt_hd=False, model=0, nr_lv=5.0, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+```
+
+用 DPIR2021 算法降低（亮度或彩色）噪点。
+
+||||
+|:---|:---|:---|
+| <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
+| <kbd>model</kbd> | `0`\|`1` | 使用的模型，分别对应 drunet_gray drunet_color |
+| <kbd>nr_lv</kbd> | 浮点 | 降噪强度 |
+| <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
+| <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
+| <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K） |
+| <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
+
+在禁用 <kbd>lt_hd</kbd> 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。  
+如需制约或节约显存占用，应优先启用静态引擎，其次限制 <kbd>ws_size</kbd> 的值。
+
+>[!NOTE]
+>使用 vsMega 包的用户：此功能所需的所有模型均不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7f.0_2_1.dpir.7z`  
+>解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/models/dpir/drunet_color.onnx`
+
+
+***
+
 ### FFT3D_STD
 
 > 所需依赖：[FFT3DFilter](https://vsdb.top/plugins/fft3dfilter) + [libfftw3f-3.dll](http://fftw.org/install/windows.html) + [Neo_FFT3D](https://vsdb.top/plugins/neo_fft3d)
@@ -917,6 +949,37 @@ DEINT_EX(input=?, fps_in=23.976, obs=True, deint_lv=6, src_type=0, deint_den=1, 
 | <kbd>tff</kbd> | `0`\|`1`\|`2` | 场序，分别对应： 自动检测 顶场优先 底场优先 |
 | <kbd>cpu</kbd> | `True`\|`False` | 是否仅使用CPU |
 | <kbd>gpu</kbd> | `-1`\|`0`\|`1`\|`2` | 使用的显卡序号， `-1` 为自动， `0` 为排序一号 |
+
+***
+
+### DPIR_DBLK_NV
+
+开发版模块
+
+> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+
+```python
+DPIR_DBLK_NV(input=?, lt_hd=False, model=2, nr_lv=50.0, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+```
+
+用 DPIR2021 算法去块。
+
+||||
+|:---|:---|:---|
+| <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
+| <kbd>model</kbd> | `2`\|`3` | 使用的模型，分别对应 drunet_deblocking_grayscale drunet_deblocking_color |
+| <kbd>nr_lv</kbd> | 浮点 | 去块强度 |
+| <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
+| <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
+| <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K） |
+| <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
+
+在禁用 <kbd>lt_hd</kbd> 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。  
+如需制约或节约显存占用，应优先启用静态引擎，其次限制 <kbd>ws_size</kbd> 的值。
+
+>[!NOTE]
+>使用 vsMega 包的用户：此功能所需的所有模型均不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7f.0_2_1.dpir.7z`  
+>解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/models/dpir/drunet_deblocking_color.onnx`
 
 ***
 
