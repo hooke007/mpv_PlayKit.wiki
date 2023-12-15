@@ -311,19 +311,22 @@ EDI_US_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
 
 ```python
 ESRGAN_DML(input=?, lt_hd=False, model=5005, scale=2, gpu=0, gpu_t=2, vs_t=?)
+
+# 开发版
+ESRGAN_DML(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, vs_t=?)
 ```
 
-用 Real-ESRGAN 固定放大整数倍（只适合Anime风格）。
+用 Real-ESRGAN 固定放大两/四倍（只适合Anime风格）。
 
 ||||
 |:---|:---|:---|
 | <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
-| <kbd>model</kbd> | `0`\|`2`\|`5005`\|`5006`\|`5007` | 使用的模型， `0` 为realesr-animevideoxs， `2` 为realesr-animevideov3， `5005` - `5007` 分别为janaiv2的最快和最好质量型号 |
-| <kbd>scale</kbd> | `1`\|`2`\|`3`\|`4` | 放大倍率， `1` 为不放大。animevideoxs模型原生放大2倍，animevideov3模型原生放大4倍，janaiv2模型原生放大2倍 |
+| <kbd>model</kbd> | `0`\|`2`\|`5005`\|`5006`\|`5007` | 使用的模型，详见下方解释 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡，0为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过4） |
 
-当 <kbd>scale</kbd> 的倍率与模型的原生放大倍率不匹配时，将启用内部高质量采样处理（例如模型为4倍而参数指定2倍数），或内部运行两次模型来匹配（例如模型为2倍而参数指定4倍数）。
+模型代号中的 `0` 为realesr-animevideoxs， `2` 为realesr-animevideov3， `5005` - `5007` 分别为janaiv2的最快和最好质量型号  
+模型 RealESRGANv2-animevideo-xsx2 原生放大2倍， realesr-animevideov3 模型原生放大4倍， animejanaiV2 模型原生放大2倍
 
 ***
 
@@ -333,22 +336,25 @@ ESRGAN_DML(input=?, lt_hd=False, model=5005, scale=2, gpu=0, gpu_t=2, vs_t=?)
 
 ```python
 ESRGAN_NV(input=?, lt_hd=False, model=5005, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+
+# 开发版
+ESRGAN_NV(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
-用 Real-ESRGAN 固定放大整数倍（只适合Anime风格）。
+用 Real-ESRGAN 固定放大两/4倍（只适合Anime风格）。
 
 ||||
 |:---|:---|:---|
 | <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
-| <kbd>model</kbd> | `0`\|`2`\|`5005`\|`5006`\|`5007` | 使用的模型， `0` 为realesr-animevideoxs， `2` 为realesr-animevideov3， `5005` - `5007` 分别为janaiv2的最快和最好质量型号 |
-| <kbd>scale</kbd> | `1`\|`2`\|`3`\|`4` | 放大倍率， `1` 为不放大。animevideoxs模型原生放大2倍，animevideov3模型原生放大4倍，janaiv2模型原生放大2倍 |
+| <kbd>model</kbd> | `0`\|`2`\|`5005`\|`5006`\|`5007` | 使用的模型，详见下方解释 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 | <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K） |
 | <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
 在禁用 <kbd>lt_hd</kbd> 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。  
-当 <kbd>scale</kbd> 的倍率与模型的原生放大倍率不匹配时，将启用内部高质量采样处理（例如模型为4倍而参数指定2倍数），或内部运行两次模型来匹配（例如模型为2倍而参数指定4倍数）。
+模型代号中的 `0` 为realesr-animevideoxs， `2` 为realesr-animevideov3， `5005` - `5007` 分别为janaiv2的最快和最好质量型号  
+模型 RealESRGANv2-animevideo-xsx2 原生放大2倍， realesr-animevideov3 模型原生放大4倍， animejanaiV2 模型原生放大2倍
 
 ***
 
@@ -358,20 +364,20 @@ ESRGAN_NV(input=?, lt_hd=False, model=5005, scale=2, gpu=0, gpu_t=2, st_eng=Fals
 
 ```python
 WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, scale=2, gpu=0, gpu_t=2, vs_t=?)
+
+# 开发版
+WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, vs_t=?)
 ```
 
-用 waifu2x 固定放大整数倍（只适合Anime风格）。
+用 waifu2x 固定放大两倍（只适合Anime风格）。
 
 ||||
 |:---|:---|:---|
 | <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
 | <kbd>model</kbd> | `3`\|`5`\|`6` | 使用的模型， `3` 为upconv_7_anime_style_art_rgb， `5` 为upresnet10， `6` 为cunet |
 | <kbd>nr_lv</kbd> | `-1`\|`0`\|`1`\|`2`\|`3` | 降噪强度， `-1` 为不降噪 |
-| <kbd>scale</kbd> | `1`\|`2`\|`3`\|`4` | 放大倍率， `1` 为不放大。各模型的原生放大倍率为2倍 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
-
-当 <kbd>scale</kbd> 的倍率与模型的原生放大倍率不匹配时，将启用内部高质量采样处理（例如模型为2倍而参数指定1倍数），或内部运行两次模型来匹配（例如模型为2倍而参数指定4倍数）。
 
 ***
 
@@ -381,23 +387,24 @@ WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, scale=2, gpu=0, gpu_t=2, vs_t=
 
 ```python
 WAIFU_NV(input=?, lt_hd=False, model=3, nr_lv=1, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+
+# 开发版
+WAIFU_NV(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
-用 waifu2x 固定放大整数倍（只适合Anime风格）。
+用 waifu2x 固定放大两倍（只适合Anime风格）。
 
 ||||
 |:---|:---|:---|
 | <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
 | <kbd>model</kbd> | `3`\|`5`\|`6` | 使用的模型， `3` 为upconv_7_anime_style_art_rgb， `5` 为upresnet10， `6` 为cunet |
 | <kbd>nr_lv</kbd> | `-1`\|`0`\|`1`\|`2`\|`3` | 降噪强度， `-1` 为不降噪 |
-| <kbd>scale</kbd> | `1`\|`2`\|`3`\|`4` | 放大倍率， `1` 为不放大。各模型的原生放大倍率为2倍 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 | <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K） |
 | <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
 在禁用 <kbd>lt_hd</kbd> 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。  
-当 <kbd>scale</kbd> 的倍率与模型的原生放大倍率不匹配时，将启用内部高质量采样处理（例如模型为2倍而参数指定1倍数），或内部运行两次模型来匹配（例如模型为2倍而参数指定4倍数）。
 
 ***
 
