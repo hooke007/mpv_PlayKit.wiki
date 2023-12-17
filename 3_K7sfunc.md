@@ -307,7 +307,7 @@ EDI_US_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
 
 ### ESRGAN_DML
 
-> 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
 ESRGAN_DML(input=?, lt_hd=False, model=5005, scale=2, gpu=0, gpu_t=2, vs_t=?)
@@ -332,7 +332,7 @@ ESRGAN_DML(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, vs_t=?)
 
 ### ESRGAN_NV
 
-> 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
 ESRGAN_NV(input=?, lt_hd=False, model=5005, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
@@ -360,7 +360,7 @@ ESRGAN_NV(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, st_eng=False, ws_siz
 
 ### WAIFU_DML
 
-> 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
 WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, scale=2, gpu=0, gpu_t=2, vs_t=?)
@@ -383,7 +383,7 @@ WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, vs_t=?)
 
 ### WAIFU_NV
 
-> 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
 WAIFU_NV(input=?, lt_hd=False, model=3, nr_lv=1, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
