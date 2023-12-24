@@ -358,6 +358,24 @@ ESRGAN_NV(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, st_eng=False, ws_siz
 
 ***
 
+### NGU_HQ
+
+> 所需依赖：[](https://github.com/Jaded-Encoding-Thaumaturgy/DualSynth-madVR) + [madVR(beta/test)](https://www.videohelp.com/software/madVR)
+
+```python
+NGU_HQ(input=?, vs_t=?)
+```
+
+使用madVR的NGU-AA(high)算法放大两倍（实验性）
+
+仅供测试，当前既无法指定显卡，性能的利用率也非常低（比在mpc在使用的性能要求可能要翻倍）。
+
+>[!NOTE]
+>使用 vsLite/vsMega 包的用户：此功能所需的madVR组件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_4_3.mad-vr.b204.7z`  
+>解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/madVR/madVR64.ax`
+
+***
+
 ### WAIFU_DML
 
 > 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
@@ -1138,5 +1156,30 @@ UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp1
 >因此，不要填 `[3840, 2160]` 这种不切实际的值（这表示支持4k超到8k，等有RTX6090的话你再试试）。
 
 👉[**外部及历史模型备份**](https://github.com/hooke007/dotfiles/releases/tag/onnx_models) 
+
+***
+
+### UVR_MAD
+
+> 所需依赖：[](https://github.com/Jaded-Encoding-Thaumaturgy/DualSynth-madVR) + [madVR(beta/test)](https://www.videohelp.com/software/madVR)
+
+```python
+UVR_MAD(input=?, ngu=0, ngu_q=1, rca_lv=0, rca_q=1, vs_t=?)
+```
+
+使用自定义的madVR参数渲染（实验性）
+
+||||
+|:---|:---|:---|
+| <kbd>ngu</kbd> | `0`\|`1`\|`2`\|`3`\|`4` | 是否使用NGU放大两倍， `0` 为禁用，剩下的数值分别对应变体 Anti-Alias Soft Standard Sharp |
+| <kbd>ngu_q</kbd> | `1`\|`2`\|`3`\|`4` | NGU的质量，分别对应 low media high veryHigh |
+| <kbd>rca_lv</kbd> | `0`\|`1`\|`2`\|`3`\|`4`\|`5`\|`6`\|`7`\|`8`\|`9`\|`10`\|`11`\|`12`\|`13`\|`14` | reduce compression artifacts 的强度， `0` 为禁用 |
+| <kbd>rca_q</kbd> | `1`\|`2`\|`3`\|`4` | reduce compression artifacts 的质量，分别对应 low media high veryHigh |
+
+仅供测试，当前既无法指定显卡，性能的利用率也非常低（比在mpc在使用的性能要求可能要翻倍）。
+
+>[!NOTE]
+>使用 vsLite/vsMega 包的用户：此功能所需的madVR组件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_4_3.mad-vr.b204.7z`  
+>解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/madVR/madVR64.ax`
 
 ***
