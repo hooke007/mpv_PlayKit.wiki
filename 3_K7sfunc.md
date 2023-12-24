@@ -131,12 +131,12 @@ vs-plugins
 [BM3DCUDA_RTC](https://vsdb.top/plugins/bm3dcuda_rtc)  
 [Bwdif](https://vsdb.top/plugins/bwdif)  
 [dfttest2](https://github.com/AmusementClub/vs-dfttest2)  
+[DualSynth-madVR](https://github.com/Jaded-Encoding-Thaumaturgy/DualSynth-madVR)  
 [EEDI2CUDA](https://github.com/hooke007/VapourSynth-EEDI2CUDA)  
 [EEDI3](https://vsdb.top/plugins/eedi3m)  
 [FFT3DFilter](https://vsdb.top/plugins/fft3dfilter)  
 [fmtconv](https://vsdb.top/plugins/fmtc)  
 [KNLMeansCL](https://vsdb.top/plugins/knlm)  
-[libfftw3f-3.dll](http://fftw.org/install/windows.html)  
 [Miscellaneous_Filters](https://vsdb.top/plugins/misc)  
 [MVTools](https://vsdb.top/plugins/mv)  
 [Neo_f3kdb](https://vsdb.top/plugins/neo_f3kdb)  
@@ -156,6 +156,10 @@ vs-plugins
 [vsmlrt](https://github.com/AmusementClub/vs-mlrt)  
 [Yadifmod](https://vsdb.top/plugins/yadifmod)  
 [znedi3](https://vsdb.top/plugins/znedi3)  
+
+addones  
+[libfftw3f-3.dll](http://fftw.org/install/windows.html)  
+[madVR(beta/test)](https://www.videohelp.com/software/madVR)  
 
 </details>
 
@@ -360,7 +364,9 @@ ESRGAN_NV(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, st_eng=False, ws_siz
 
 ### NGU_HQ
 
-> 所需依赖：[](https://github.com/Jaded-Encoding-Thaumaturgy/DualSynth-madVR) + [madVR(beta/test)](https://www.videohelp.com/software/madVR)
+开发版模块
+
+> 所需依赖：[DualSynth-madVR](https://github.com/Jaded-Encoding-Thaumaturgy/DualSynth-madVR) + [madVR(beta/test)](https://www.videohelp.com/software/madVR)
 
 ```python
 NGU_HQ(input=?, vs_t=?)
@@ -779,7 +785,7 @@ DPIR_NR_NV(input=?, lt_hd=False, model=0, nr_lv=5.0, gpu=0, gpu_t=2, st_eng=Fals
 如需制约或节约显存占用，应优先启用静态引擎，其次限制 <kbd>ws_size</kbd> 的值。
 
 >[!NOTE]
->使用 vsMega 包的用户：此功能所需的所有模型均不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7f.0_2_1.dpir.7z`  
+>使用 vsMega 包的用户：此功能所需的所有模型均不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_0.dpir-models.7z`  
 >解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/models/dpir/drunet_color.onnx`
 
 
@@ -1003,7 +1009,7 @@ DPIR_DBLK_NV(input=?, lt_hd=False, model=2, nr_lv=50.0, gpu=0, gpu_t=2, st_eng=F
 如需制约或节约显存占用，应优先启用静态引擎，其次限制 <kbd>ws_size</kbd> 的值。
 
 >[!NOTE]
->使用 vsMega 包的用户：此功能所需的所有模型均不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7f.0_2_1.dpir.7z`  
+>使用 vsMega 包的用户：此功能所需的所有模型均不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_0.dpir-models.7z`  
 >解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/models/dpir/drunet_deblocking_color.onnx`
 
 ***
@@ -1161,7 +1167,9 @@ UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp1
 
 ### UVR_MAD
 
-> 所需依赖：[](https://github.com/Jaded-Encoding-Thaumaturgy/DualSynth-madVR) + [madVR(beta/test)](https://www.videohelp.com/software/madVR)
+开发版模块
+
+> 所需依赖：[DualSynth-madVR](https://github.com/Jaded-Encoding-Thaumaturgy/DualSynth-madVR) + [madVR(beta/test)](https://www.videohelp.com/software/madVR)
 
 ```python
 UVR_MAD(input=?, ngu=0, ngu_q=1, rca_lv=0, rca_q=1, vs_t=?)
