@@ -527,7 +527,7 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 ||||
 |:---|:---|:---|
 | <kbd>model</kbd> | `9`\|`21`\|`24` | 使用的模型，分别对应4.0 4.6 4.8 |
-| 开发版 <kbd>model</kbd> | `21`\|`33`\|`35` | 使用的模型，分别对应4.6 4.12 4.12lite |
+| 开发版 <kbd>model</kbd> | `21`\|`37`\|`39` | 使用的模型，分别对应4.6 4.13 4.13lite |
 | 开发版 <kbd>t_tta</kbd> | `True`\|`False` | 是否使用ensemble版模型 |
 | <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点） |
 | <kbd>fps_den</kbd> | 整数 ||
