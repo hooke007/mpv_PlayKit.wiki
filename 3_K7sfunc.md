@@ -533,7 +533,7 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 | <kbd>fps_den</kbd> | 整数 ||
 | <kbd>sc_mode</kbd> | `0`\|`1`\|`2` | 场景切换检测的模式， `0` 为禁用 |
 | <kbd>skip</kbd> | `True`\|`False` | 是否跳过静止帧，不对该类帧进行补偿计算 |
-| <kbd>stat_th</kbd> | 浮点 | 静止帧的检测阈值 |
+| <kbd>stat_th</kbd> | 浮点 | 静止帧的检测阈值（最大 `60.0` ） |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 
@@ -1102,15 +1102,17 @@ UAI_NV_DML(input=?, clamp=False, model_pth="", gpu=0, gpu_t=2, vs_t=?)
 
 基于dx12显卡加速的使用自定义的ONNX模型（仅支持放大类）
 
-
 ||||
 |:---|:---|:---|
 | <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
 | <kbd>model_pth</kbd> | 字符串 | 模型路径（仅支持fp32接口的模型），当前仅支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"` |
+| 开发版 <kbd>model_pth</kbd> | 字符串 | 模型路径（仅支持fp32接口的模型） |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 
 <kbd>model_pth</kbd> 所用的模型仅支持部分onnx格式，可在下方链接中找到个人收集的兼容的第三方模型。  
+（开发版）既支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`  
+（开发版）也支持读取外部绝对路径，示例 `r"X:/xxx/yourmodel.onnx"`  
 如果你使用的是 mpv-lazy ，则内建模型的目录为 `.../mpv-lazy/vapoursynth64/plugins/models/` ，请将要使用的模型放置于此路径下。
 
 👉[**外部及历史模型备份**](https://github.com/hooke007/dotfiles/releases/tag/onnx_models) 
@@ -1133,7 +1135,8 @@ UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp1
 ||||
 |:---|:---|:---|
 | <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
-| <kbd>model_pth</kbd> | 字符串 | 模型路径（仅支持fp32接口的模型），当前仅支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"` |
+| <kbd>model_pth</kbd> | 字符串 | 模型路径（支持fp16/fp32接口的模型），当前仅支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"` |
+| 开发版 <kbd>model_pth</kbd> | 字符串 | 模型路径（支持fp16/fp32接口的模型） |
 | <kbd>opt_lv</kbd> | `0`\|`1`\|`2`\|`3`\|`4`\|`5` | 构建优化等级。等级越低引擎的生成越快，但可能需要占用更多的性能开销。等级过高可能无法正常生成引擎 |
 | <kbd>cuda_opt</kbd> | 整数组（仅限0或1） | 是否启用Cuda的相关优化，例如 `[1, 1, 1]` 即对应全部启用 cuda_graph cudnn cublas 。如果要加速引擎生成，则应全部禁用 |
 | <kbd>fp16</kbd> | `True`\|`False` | 是否使用半精度浮点 |
@@ -1147,6 +1150,8 @@ UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp1
 | <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
 <kbd>model_pth</kbd> 所用的模型仅支持部分onnx格式，可在下方链接中找到个人收集的兼容的第三方模型。  
+（开发版）既支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`  
+（开发版）也支持读取外部绝对路径，示例 `r"X:/xxx/yourmodel.onnx"`  
 如果你使用的是 mpv-lazy ，则内建模型的目录为 `.../mpv-lazy/vapoursynth64/plugins/models/` ，请将要使用的模型放置于此路径下。
 
 >[!IMPORTANT]
