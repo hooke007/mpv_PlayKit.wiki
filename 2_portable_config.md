@@ -154,8 +154,6 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 | MEMC_SVP_PRO | 运动补偿//补帧 | SVP_PRO |
 | NR_BM3D_NV | 位于最好的降噪算法梯队，复杂且高开销 | BM3D_NV |
 | NR_CCD_STD | 降低彩噪 | CCD_STD |
-| NR_NLM_NV | 降噪 | NLM_NV |
-| NR_NLM_STD | 降噪 | NLM_STD |
 | SR_ESRGAN_DML | 放大//降噪（开销极大） | ESRGAN_DML |
 | SR_ESRGAN_NV | 放大//降噪（开销极大） | ESRGAN_NV |
 | SR_WAIFU_DML | 放大//降噪（开销非常大） | WAIFU_DML |
@@ -185,16 +183,6 @@ _扩展名为cube结尾的是调色预设文件，icc/icm结尾的是色彩特�
 | FGCine* (8) | FILTERGRADE的免费电影感色调包 |
 | pinkgirl | Krell-粉嫩少女-17 |
 | | |
-| | |
-| ACESCG_Linear | ACES CG Linear (Academy Color Encoding System AP1) |
-| AdobeRGB1998 | Adobe RGB (1998) |
-| DCI(P3)_RGB | SMPTE RP 431-2-2007 DCI (P3) |
-| Display_P3 | Display P3 |
-| Generic_RGB | 普通RGB |
-| ITU_709 | Rec. ITU-R BT.709-5 |
-| ITU_2020 | Rec. ITU-R BT.2020-1 |
-| ROMM_RGB | ROMM RGB: ISO 22028-2:2013 |
-| sRGB | sRGB IEC61966-2.1 |
 
 涉及的mpv选项  
 [`--icc-profile=<file>`](https://mpv.io/manual/master/#options-icc-profile)  
