@@ -314,9 +314,6 @@ EDI_US_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
 > 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-ESRGAN_DML(input=?, lt_hd=False, model=5005, scale=2, gpu=0, gpu_t=2, vs_t=?)
-
-# 开发版
 ESRGAN_DML(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, vs_t=?)
 ```
 
@@ -339,9 +336,6 @@ ESRGAN_DML(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, vs_t=?)
 > 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-ESRGAN_NV(input=?, lt_hd=False, model=5005, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
-
-# 开发版
 ESRGAN_NV(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
@@ -364,8 +358,6 @@ ESRGAN_NV(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, st_eng=False, ws_siz
 
 ### NGU_HQ
 
-开发版模块
-
 > 所需依赖：[DualSynth-madVR](https://github.com/Jaded-Encoding-Thaumaturgy/DualSynth-madVR) + [madVR(beta/test)](https://www.videohelp.com/software/madVR)
 
 ```python
@@ -387,9 +379,6 @@ NGU_HQ(input=?, vs_t=?)
 > 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, scale=2, gpu=0, gpu_t=2, vs_t=?)
-
-# 开发版
 WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, vs_t=?)
 ```
 
@@ -410,9 +399,6 @@ WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, vs_t=?)
 > 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-WAIFU_NV(input=?, lt_hd=False, model=3, nr_lv=1, scale=2, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
-
-# 开发版
 WAIFU_NV(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
@@ -516,9 +502,6 @@ MVT_MQ(input=?, fps_in=23.976, fps_out=59.940, qty_lv=1, block=True, blksize=8, 
 > 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [RIFE(fork)](https://github.com/styler00dollar/VapourSynth-RIFE-ncnn-Vulkan) + [VMAF](https://vsdb.top/plugins/vmaf)
 
 ```python
-RIFE_STD(input=?, model=9, sc_mode=1, skip=True, stat_th=60.0, fps_num=2, fps_den=1, gpu=0, gpu_t=2, vs_t=?)
-
-#开发版
 RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=True, stat_th=60.0, gpu=0, gpu_t=2, vs_t=?)
 ```
 
@@ -526,9 +509,8 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 
 ||||
 |:---|:---|:---|
-| <kbd>model</kbd> | `9`\|`21`\|`24` | 使用的模型，分别对应4.0 4.6 4.8 |
-| 开发版 <kbd>model</kbd> | `21`\|`37`\|`39` | 使用的模型，分别对应4.6 4.13 4.13lite |
-| 开发版 <kbd>t_tta</kbd> | `True`\|`False` | 是否使用ensemble版模型 |
+| <kbd>model</kbd> | `21`\|`37`\|`39` | 使用的模型，分别对应4.6 4.13 4.13lite |
+| <kbd>t_tta</kbd> | `True`\|`False` | 是否使用ensemble版模型 |
 | <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点） |
 | <kbd>fps_den</kbd> | 整数 ||
 | <kbd>sc_mode</kbd> | `0`\|`1`\|`2` | 场景切换检测的模式， `0` 为禁用 |
@@ -537,7 +519,7 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 
-开发版：性能需求 —— 模型4.12 >> 4.12lite > 4.6 ，ensemble版模型 > 常规版
+性能需求 —— 模型4.13 >> 4.13lite > 4.6 ，ensemble版模型 > 常规版
 
 ***
 
@@ -551,9 +533,6 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 > plugins: [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
-RIFE_NV(input=?, lt_d2k=False, model=40, sc_mode=1, fps_num=2, t_tta=False, ext_proc=True, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
-
-#开发版
 RIFE_NV(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
@@ -562,21 +541,19 @@ RIFE_NV(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.9
 ||||
 |:---|:---|:---|
 | <kbd>lt_d2k</kbd> | `True`\|`False` | 是否对超过DCI2K分辨率的源进行补帧 |
-| <kbd>model</kbd> | `40`\|`46`\|`48` | 使用的模型，分别对应 4.0 4.6 4.8 |
-| 开发版 <kbd>model</kbd> | `46`\|`413`\|`4131` | 使用的模型，分别对应 4.6 4.13 4.13lite |
+| <kbd>model</kbd> | `46`\|`413`\|`4131` | 使用的模型，分别对应 4.6 4.13 4.13lite |
 | <kbd>ext_proc</kbd> | `True`\|`False` | 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎） |
 | <kbd>t_tta</kbd> | `True`\|`False` | 是否使用ensemble版模型 |
-| 开发版 <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
-| <kbd>fps_num</kbd> | `2`\|`3`\|`4` | 补帧倍率 |
-| 开发版 <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点） |
-| 开发版 <kbd>fps_den</kbd> | 整数 ||
+| <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
+| <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点） |
+| <kbd>fps_den</kbd> | 整数 ||
 | <kbd>sc_mode</kbd> | `0`\|`1`\|`2` | 场景切换检测的模式， `0` 为禁用 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 | <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（QVGA→DCI4K） |
 | <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
-开发版：性能需求 —— 模型4.13 >> 4.13lite > 4.6 ，ensemble版模型 > 常规版 ；禁用 <kbd>ext_proc</kbd> 速度会更快
+性能需求 —— 模型4.13 >> 4.13lite > 4.6 ，ensemble版模型 > 常规版 ；禁用 <kbd>ext_proc</kbd> 速度可能会更快
 
 ***
 
@@ -760,8 +737,6 @@ DFTTest算法降噪
 ***
 
 ### DPIR_NR_NV
-
-开发版模块
 
 > 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
@@ -985,8 +960,6 @@ DEINT_EX(input=?, fps_in=23.976, obs=True, deint_lv=6, src_type=0, deint_den=1, 
 
 ### DPIR_DBLK_NV
 
-开发版模块
-
 > 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
@@ -1053,9 +1026,6 @@ EDI_AA_NV(input=?, gpu=-1, gpu_t=4, vs_t=?)
 > 所需依赖：[TIVTC](https://vsdb.top/plugins/tivtc) + [VIVTC](https://vsdb.top/plugins/vivtc)
 
 ```python
-IVTC_STD(input=?, fps_in=23.976, ivtc_m=1, vs_t=?)
-
-# 开发版
 IVTC_STD(input=?, fps_in=25, ivtc_m=1, vs_t=?)
 ```
 
@@ -1105,14 +1075,13 @@ UAI_NV_DML(input=?, clamp=False, model_pth="", gpu=0, gpu_t=2, vs_t=?)
 ||||
 |:---|:---|:---|
 | <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
-| <kbd>model_pth</kbd> | 字符串 | 模型路径（仅支持fp32接口的模型），当前仅支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"` |
-| 开发版 <kbd>model_pth</kbd> | 字符串 | 模型路径（仅支持fp32接口的模型） |
+| <kbd>model_pth</kbd> | 字符串 | 模型路径（仅支持fp32接口的模型） |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 
 <kbd>model_pth</kbd> 所用的模型仅支持部分onnx格式，可在下方链接中找到个人收集的兼容的第三方模型。  
-（开发版）既支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`  
-（开发版）也支持读取外部绝对路径，示例 `r"X:/xxx/yourmodel.onnx"`  
+既支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`  
+也支持读取外部绝对路径，示例 `r"X:/xxx/yourmodel.onnx"`  
 如果你使用的是 mpv-lazy ，则内建模型的目录为 `.../mpv-lazy/vapoursynth64/plugins/models/` ，请将要使用的模型放置于此路径下。
 
 👉[**外部及历史模型备份**](https://github.com/hooke007/dotfiles/releases/tag/onnx_models) 
@@ -1124,9 +1093,6 @@ UAI_NV_DML(input=?, clamp=False, model_pth="", gpu=0, gpu_t=2, vs_t=?)
 > 所需依赖： [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
-UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp16=False, tf32=True, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
-
-# 开发版
 UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp16=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
 ```
 
@@ -1135,13 +1101,10 @@ UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp1
 ||||
 |:---|:---|:---|
 | <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
-| <kbd>model_pth</kbd> | 字符串 | 模型路径（支持fp16/fp32接口的模型），当前仅支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"` |
-| 开发版 <kbd>model_pth</kbd> | 字符串 | 模型路径（支持fp16/fp32接口的模型） |
+| <kbd>model_pth</kbd> | 字符串 | 模型路径（支持fp16/fp32接口的模型） |
 | <kbd>opt_lv</kbd> | `0`\|`1`\|`2`\|`3`\|`4`\|`5` | 构建优化等级。等级越低引擎的生成越快，但可能需要占用更多的性能开销。等级过高可能无法正常生成引擎 |
 | <kbd>cuda_opt</kbd> | 整数组（仅限0或1） | 是否启用Cuda的相关优化，例如 `[1, 1, 1]` 即对应全部启用 cuda_graph cudnn cublas 。如果要加速引擎生成，则应全部禁用 |
 | <kbd>fp16</kbd> | `True`\|`False` | 是否使用半精度浮点 |
-| <kbd>tf32</kbd> | `True`\|`False` | 是否启用混合精度(fp16+fp32)的支持。当 <kbd>fp16</kbd> 为 `True` 时，禁用该项可能提升性能，但并非所有模型都可在纯fp16的条件下正常工作 |
-| 开发版无 <kbd>tf32</kbd> |||
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 | <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（ 64x64 → <kbd>res_max</kbd> 的值） |
@@ -1150,8 +1113,8 @@ UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp1
 | <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
 <kbd>model_pth</kbd> 所用的模型仅支持部分onnx格式，可在下方链接中找到个人收集的兼容的第三方模型。  
-（开发版）既支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`  
-（开发版）也支持读取外部绝对路径，示例 `r"X:/xxx/yourmodel.onnx"`  
+既支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`  
+也支持读取外部绝对路径，示例 `r"X:/xxx/yourmodel.onnx"`  
 如果你使用的是 mpv-lazy ，则内建模型的目录为 `.../mpv-lazy/vapoursynth64/plugins/models/` ，请将要使用的模型放置于此路径下。
 
 >[!IMPORTANT]
@@ -1171,8 +1134,6 @@ UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp1
 ***
 
 ### UVR_MAD
-
-开发版模块
 
 > 所需依赖：[DualSynth-madVR](https://github.com/Jaded-Encoding-Thaumaturgy/DualSynth-madVR) + [madVR(beta/test)](https://www.videohelp.com/software/madVR)
 
