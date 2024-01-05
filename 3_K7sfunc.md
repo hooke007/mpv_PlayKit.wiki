@@ -286,6 +286,10 @@ CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0
 在禁用 <kbd>lt_hd</kbd> 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。  
 如需制约或节约显存占用，应优先启用静态引擎，其次限制 <kbd>ws_size</kbd> 的值。
 
+>[!NOTE]
+>使用 vsMega 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_0_7.cugan-models.7z`  
+>解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/models/cugan/pro-conservative-up2x.onnx`
+
 ***
 
 ### EDI_US_STD
@@ -369,7 +373,7 @@ NGU_HQ(input=?, vs_t=?)
 仅供测试，当前既无法指定显卡，性能的利用率也非常低（比在mpc在使用的性能要求可能要翻倍）。
 
 >[!NOTE]
->使用 vsLite/vsMega 包的用户：此功能所需的madVR组件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_4_3.mad-vr.b204.7z`  
+>使用 vsLite/vsMega 包的用户：此功能所需的madVR组件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_4_3.mad.b204.7z`  
 >解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/madVR/madVR64.ax`
 
 ***
@@ -391,6 +395,10 @@ WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, vs_t=?)
 | <kbd>nr_lv</kbd> | `-1`\|`0`\|`1`\|`2`\|`3` | 降噪强度， `-1` 为不降噪 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
+
+>[!NOTE]
+>使用 vsLite/vsMega 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_1.waifu-models.7z`  
+>解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/models/waifu2x/upconv_7_anime_style_art_rgb/noise0_scale2.0x_model.onnx`
 
 ***
 
@@ -415,6 +423,10 @@ WAIFU_NV(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, st_eng=False, w
 | <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
 在禁用 <kbd>lt_hd</kbd> 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。  
+
+>[!NOTE]
+>使用 vsMega 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_1.waifu-models.7z`  
+>解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/models/waifu2x/upconv_7_anime_style_art_rgb/noise0_scale2.0x_model.onnx`
 
 ***
 
@@ -1153,7 +1165,7 @@ UVR_MAD(input=?, ngu=0, ngu_q=1, rca_lv=0, rca_q=1, vs_t=?)
 仅供测试，当前既无法指定显卡，性能的利用率也非常低（比在mpc在使用的性能要求可能要翻倍）。
 
 >[!NOTE]
->使用 vsLite/vsMega 包的用户：此功能所需的madVR组件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_4_3.mad-vr.b204.7z`  
+>使用 vsLite/vsMega 包的用户：此功能所需的madVR组件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_4_3.mad.b204.7z`  
 >解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/madVR/madVR64.ax`
 
 ***
