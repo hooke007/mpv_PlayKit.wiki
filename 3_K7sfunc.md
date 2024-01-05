@@ -586,6 +586,9 @@ SVP_LQ(input=?, fps_in=23.976, fps_num=2, cpu=0, gpu=0, vs_t=?)
 | <kbd>cpu</kbd> | `0`\|`1` | 是否只使用CPU， `0` 为启用显卡加速 |
 | <kbd>gpu</kbd> | `0`\|`11`\|`12`\|`21` | 指定显卡， `0` 为排序一号 |
 
+>[!NOTE]
+>使用 vsLite/vsMega 包的用户：此功能所需的SVP组件不被附带在包中
+
 ***
 
 ### SVP_STD
@@ -605,6 +608,9 @@ SVP_STD(input=?, fps_in=23.976, fps_out=59.940, cpu=0, gpu=0, vs_t=?)
 | <kbd>cpu</kbd> | `0`\|`1` | 是否只使用CPU， `0` 为启用显卡加速 |
 | <kbd>gpu</kbd> | `0`\|`11`\|`12`\|`21` | 指定显卡， `0` 为排序一号 |
 
+>[!NOTE]
+>使用 vsLite/vsMega 包的用户：此功能所需的SVP组件不被附带在包中
+
 ***
 
 ### SVP_HQ
@@ -623,6 +629,9 @@ SVP_HQ(input=?, fps_in=23.976, fps_dp=59.940, cpu=0, gpu=0, vs_t=?)
 | <kbd>fps_dp</kbd> | 浮点 | 指定显示器刷新率 |
 | <kbd>cpu</kbd> | `0`\|`1` | 是否只使用CPU， `0` 为启用显卡加速 |
 | <kbd>gpu</kbd> | `0`\|`11`\|`12`\|`21` | 指定显卡， `0` 为排序一号 |
+
+>[!NOTE]
+>使用 vsLite/vsMega 包的用户：此功能所需的SVP组件不被附带在包中
 
 ***
 
@@ -645,6 +654,9 @@ SVP_PRO(input=?, fps_in=23.976, fps_num=2, fps_den=1, abs=False, cpu=0, nvof=Fal
 | <kbd>cpu</kbd> | `0`\|`1` | 是否只使用CPU， `0` 为使用显卡加速 |
 | <kbd>nvof</kbd> | `True`\|`False` | 是否使用Nvdia Optical Flow（启用时需要使用显卡加速） |
 | <kbd>gpu</kbd> | `0`\|`11`\|`12`\|`21` | 指定显卡， `0` 为排序一号 |
+
+>[!NOTE]
+>使用 vsLite/vsMega 包的用户：此功能所需的SVP组件不被附带在包中
 
 ***
 
