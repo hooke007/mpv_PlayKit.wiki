@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20231108
+ver.20240117
 
 ## 懒人包是什么
 
@@ -309,6 +309,18 @@ sub-ass-vsfilter-blur-compat=no
 可以在input.conf（mpv-lazy则对应input_uosc.conf）中新增快捷键以供在运行时启用
 ```
 <key> cycle-values sub-ass-override "yes" "strip"
+```
+
+
+## 高级次字幕
+
+mpv渲染ASS次字幕时默认剥离所有效果以类似SRT的方式渲染，在 mpv.conf 中更改此参数可使其的渲染行为贴合主字幕。
+```ini
+secondary-sub-ass-override=yes
+```
+mpv默认将次字幕置于顶部输出，更改此参数可恢复预设位置。
+```ini
+secondary-sub-pos=100
 ```
 
 
