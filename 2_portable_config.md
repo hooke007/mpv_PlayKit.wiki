@@ -127,6 +127,9 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 个别着色器略作修改，与上游存在细微差异  
 详细的中文介绍：[《mpv-lazy 第三方着色器》](https://hooke007.github.io/unofficial/mpv_shaders.html)
 
+追加关联文档：
+- [《可调节式的着色器》](https://github.com/hooke007/MPV_lazy/discussions/410)
+
 ***
 
 ### VS脚本路径 [🔗](https://github.com/hooke007/MPV_lazy/tree/main/portable_config/vs)
