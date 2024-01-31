@@ -76,7 +76,10 @@ _以下内容除非特别注明，都默认是在描述--vo=gpu下的特性。_
 
 ✅通常不必指定到具体的解码api。不是所有的硬解码api都能正确渲染（例如 `hwdec=dxva2` 存在错误的RGB颜色转换）。  
 >RTX显卡用户可以使用 `hwdec=nvdec` 或 `hwdec=nvdec-copy` 来实现硬解部分YUV444像素格式；  
->另一个超前选择（可能存在问题）是 `hwdec=vulkan` / `hwdec=vulkan-copy` ，它对标准化的编码h26x有极致的优化，另见官方说明 [mpv#11739](https://github.com/mpv-player/mpv/issues/11739)  
+>
+>另一个超前选择（可能存在问题）是 `hwdec=vulkan` / `hwdec=vulkan-copy` ，它对标准化的编码h26x有极致的优化，另见官方说明（Intel与AMD显卡用户需要设置对应的环境变量） [mpv#11739](https://github.com/mpv-player/mpv/issues/11739)  
+>
+>`hwdec=d3d12va-copy` 未通过官方支持，但也可用。
 
 👉不同的图形api下支持的解码模式是不同的，进一步参考下文的 **“图形API的选择”** 。
 
