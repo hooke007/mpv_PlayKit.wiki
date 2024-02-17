@@ -100,7 +100,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应版本 0.1.23**  
+**对应的正式版本 0.4.7**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -271,6 +271,10 @@ ACNET_STD(input=?, nr=1, nr_lv=1, gpu=0, gpu_m=1, vs_t=?)
 ```python
 CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
+```python
+#开发版
+CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, sharp_lv=1.0, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+```
 
 用 Real-CUGAN (pro) 固定放大两倍，附带降噪（只适合Anime风格）。
 
@@ -278,6 +282,7 @@ CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0
 |:---|:---|:---|
 | <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
 | <kbd>nr_lv</kbd> | `-1`\|`0`\|`3` | 降噪强度， `-1` 为不降噪 |
+| 开发版 <kbd>sharp_lv</kbd> | 浮点 | 锐度，应介于 `0..0` 到 `2.0` |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 | <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K） |
@@ -327,11 +332,12 @@ ESRGAN_DML(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, vs_t=?)
 |:---|:---|:---|
 | <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
 | <kbd>model</kbd> | `0`\|`2`\|`5005`\|`5006`\|`5007` | 使用的模型，详见下方解释 |
+| 开发版 <kbd>model</kbd> | `0`\|`2`\|`5005`\|`5006`\|`5007`\|`5008`\|`5009`\|`5010` | 使用的模型，详见下方解释 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡，0为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过4） |
 
-模型代号中的 `0` 为realesr-animevideoxs， `2` 为realesr-animevideov3， `5005` - `5007` 分别为janaiv2的最快和最好质量型号  
-模型 RealESRGANv2-animevideo-xsx2 原生放大2倍， realesr-animevideov3 模型原生放大4倍， animejanaiV2 模型原生放大2倍
+模型代号中的 `0` 为realesr-animevideoxs， `2` 为realesr-animevideov3， `5005` - `5007` 分别为janaiv2的最快和最好质量型号（`5008` - `5010` 分别为janaiv3-hd的最快和最好质量型号）  
+模型 RealESRGANv2-animevideo-xsx2 原生放大2倍， realesr-animevideov3 模型原生放大4倍， animejanaiV2/3 模型原生放大2倍
 
 ***
 
@@ -349,14 +355,15 @@ ESRGAN_NV(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, st_eng=False, ws_siz
 |:---|:---|:---|
 | <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
 | <kbd>model</kbd> | `0`\|`2`\|`5005`\|`5006`\|`5007` | 使用的模型，详见下方解释 |
+| 开发版 <kbd>model</kbd> | `0`\|`2`\|`5005`\|`5006`\|`5007`\|`5008`\|`5009`\|`5010` | 使用的模型，详见下方解释 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 | <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K） |
 | <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
 在禁用 <kbd>lt_hd</kbd> 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。  
-模型代号中的 `0` 为realesr-animevideoxs， `2` 为realesr-animevideov3， `5005` - `5007` 分别为janaiv2的最快和最好质量型号  
-模型 RealESRGANv2-animevideo-xsx2 原生放大2倍， realesr-animevideov3 模型原生放大4倍， animejanaiV2 模型原生放大2倍
+模型代号中的 `0` 为realesr-animevideoxs， `2` 为realesr-animevideov3， `5005` - `5007` 分别为janaiv2的最快和最好质量型号（`5008` - `5010` 分别为janaiv3-hd的最快和最好质量型号）  
+模型 RealESRGANv2-animevideo-xsx2 原生放大2倍， realesr-animevideov3 模型原生放大4倍， animejanaiV2/3 模型原生放大2倍
 
 ***
 
@@ -522,6 +529,7 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 ||||
 |:---|:---|:---|
 | <kbd>model</kbd> | `21`\|`37`\|`39` | 使用的模型，分别对应4.6 4.13 4.13lite |
+| 开发版 <kbd>model</kbd> | `23`\|`41`\|`43`\|`45` | 使用的模型，分别对应4.6 4.13lite 4.14 4.14lite |
 | <kbd>t_tta</kbd> | `True`\|`False` | 是否使用ensemble版模型 |
 | <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点） |
 | <kbd>fps_den</kbd> | 整数 ||
@@ -554,6 +562,7 @@ RIFE_NV(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.9
 |:---|:---|:---|
 | <kbd>lt_d2k</kbd> | `True`\|`False` | 是否对超过DCI2K分辨率的源进行补帧 |
 | <kbd>model</kbd> | `46`\|`413`\|`4131` | 使用的模型，分别对应 4.6 4.13 4.13lite |
+| 开发版 <kbd>model</kbd> | `46`\|`4131`\|`414`\|`4141` | 使用的模型，分别对应 4.6 4.13lite 4.14 4.14lite |
 | <kbd>ext_proc</kbd> | `True`\|`False` | 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎） |
 | <kbd>t_tta</kbd> | `True`\|`False` | 是否使用ensemble版模型 |
 | <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
