@@ -539,7 +539,7 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 
-性能需求 —— 模型4.13 >> 4.13lite > 4.6 ，ensemble版模型 > 常规版
+性能需求 —— 模型4.14 > 4.14lite > 4.13lite > 4.6 ，ensemble版模型 > 常规版
 
 ***
 
@@ -574,7 +574,7 @@ RIFE_NV(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.9
 | <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（QVGA→DCI4K） |
 | <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
-性能需求 —— 模型4.13 >> 4.13lite > 4.6 ，ensemble版模型 > 常规版 ；禁用 <kbd>ext_proc</kbd> 速度可能会更快
+性能需求 —— 模型4.14 > 4.14lite > 4.13lite > 4.6 ，ensemble版模型 > 常规版 ；禁用 <kbd>ext_proc</kbd> 速度可能会更快
 
 ***
 
