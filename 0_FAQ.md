@@ -461,17 +461,23 @@ _`--save-position-on-quit=yes`并非你想象的保存播放器的状态，它�
 一般视频看不出来？正常，首先人眼对亮度平面的敏感度远高于色度平面；其次，因为你没有特殊的母源作为参考。  
 [chroma-444.png](https://github.com/hooke007/MPV_lazy/blob/obs/Temp/IMG/chroma-444.png) 当基准， [chroma-420.jpg](https://github.com/hooke007/MPV_lazy/blob/obs/Temp/IMG/chroma-420.jpg) 是经过预处理的色度半采样成品，分别打开多个mpv空窗口，分别拖入进行对比。
 
-在开始比较前，需要做以下准备：  
+按以下流程操作：  
 - 在 **mpv.conf** 中设置 `image-display-duration=inf` 防止1秒读图后自动关闭
 - 在 **input.conf** 中添加以下这行代码，就可以在运行时使用快捷键快速切换色度升频的算法，即时观看差异。  
-`<key> cycle-values cscale "bilinear" "spline36" "sinc" "lanczos" "jinc" "bicubic" "catmull_rom"`  
-不嫌烦的话，也可以在运行时调出控制台console，输入例如 `set cscale ewa_lanczos` 的命令手动切换某个算法  
-（当然也别忘了和可能是目前最好的色度升频着色器 [KrigBilateral](https://github.com/hooke007/MPV_lazy/blob/main/portable_config/shaders/KrigBilateral.glsl) 作对比）
+  ```
+  <key> cycle-values cscale "bilinear" "spline36" "sinc" "lanczos" "jinc" "bicubic" "catmull_rom"
+  ```  
+  不嫌烦的话，也可以在运行时调出控制台console，输入例如 `set cscale ewa_lanczos` 的命令手动切换某个算法  
+（当然也别忘了和高质量的色度升频着色器 [KrigBilateral](https://github.com/hooke007/MPV_lazy/blob/main/portable_config/shaders/KrigBilateral.glsl) 作对比）
 
-我的简单测试结果 —— 从左上到右下分别是：无损源 bilinear catmull_rom KrigBilateral  
-在这个极端特例下KrigBilateral几乎完美的还原了损失的色彩，但在实际影片中的绝大多数场景下，除了nearest外几乎很难感知差异。  
-（所以在资源有限的情况下不要浪费性能在cscale上）  
+我的简单测试结果 —— 从左上到右下分别是：无损源，bilinear，catmull_rom，KrigBilateral  
+在这个案例下KrigBilateral几乎完美的还原了损失的色彩，但在实际影片中的绝大多数场景下，除了nearest外几乎很难感知差异。所以建议在资源有限的情况下不要浪费性能在--cscale上  
 <img width=800 src="https://github.com/hooke007/MPV_lazy/blob/obs/Temp/IMG/chroma-diff.png">
+
+>[!TIP]
+>这是极端特例，图中字母笔画只有1像素宽度，这是形成如此巨大反差的最大因素；  
+>其次常规的视频已经是色度压缩后的产物，没有真“原始”画面作为参照。  
+>在一般的视频画面帧中，几乎不存在上述案例中这种完美的情况，所以这并不具备符合现实场景的画质比较价值。
 
 ## 渲染流程
 
