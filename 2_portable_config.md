@@ -35,6 +35,9 @@ _点击段标题右侧的emoji可跳转到对应的文件夹_
 当前 mpv-lazy 版本不使用官方指定的快捷键绑定文件（ input.conf ）。此对象可由用户根据选项 [`--input-conf`](https://mpv.io/manual/master/#options-input-conf) 自定义。  
 不使用原始设定的理由是：第三方脚本扩展了原始的 input 语法，使用额外的文件以示区分。
 
+追加关联文档：
+- [《动态切换快捷键方案》](https://github.com/hooke007/MPV_lazy/discussions/415)
+
 #### FONTCONFIG
 
 [`--sub-font-provider=fontconfig`](https://mpv.io/manual/master/#options-sub-font-provider)  
@@ -187,10 +190,11 @@ _扩展名为cube结尾的是调色预设文件，icc/icm结尾的是色彩特�
 | pinkgirl | Krell-粉嫩少女-17 |
 | | |
 
-涉及的mpv选项  
-[`--icc-profile=<file>`](https://mpv.io/manual/master/#options-icc-profile)  
-[`--lut=<file>`](https://mpv.io/manual/master/#options-lut)  
-[`--image-lut=<file>`](https://mpv.io/manual/master/#options-image-lut)  
+涉及的mpv选项：  
+[`--icc-profile=<file>`](https://mpv.io/manual/master/#options-icc-profile)
+
+[`--lut=<file>`](https://mpv.io/manual/master/#options-lut) `--lut-type`  
+[`--image-lut=<file>`](https://mpv.io/manual/master/#options-image-lut) `--image-lut-type`  
 [`--target-lut=<file>`](https://mpv.io/manual/master/#options-target-lut)  
 `--vf=lut3d=file=<file>`
 
@@ -205,9 +209,9 @@ _扩展名为cube结尾的是调色预设文件，icc/icm结尾的是色彩特�
 涉及的mpv选项  
 [`--icc-cache-dir=<dirname>`](https://mpv.io/manual/master/#options-icc-cache-dir)  
 [`--gpu-shader-cache-dir=<dirname>`](https://mpv.io/manual/master/#options-gpu-shader-cache-dir)  
-[`--watch-later-directory=<path>`](https://mpv.io/manual/master/#options-watch-later-directory)
+[`--watch-later-dir=<path>`](https://mpv.io/manual/master/#options-watch-later-dir)
 
-注意：如不设定 `--watch-later-directory=<path>` ，将默认使用官方指定路径 `~~/watch_later/`
+注意：如不设定 `--watch-later-dir=<path>` ，将默认使用官方指定路径 `~~/watch_later/`
 
 涉及的脚本  
 save_global_props.lua
