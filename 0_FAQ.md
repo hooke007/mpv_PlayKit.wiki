@@ -1,5 +1,7 @@
 常见问题解答  
-ver.20240222
+ver.20240223
+
+>如无特别说明，以下的每个问答都是基于Windows单平台的情况。
 
 ## 懒人包是什么
 
@@ -30,12 +32,13 @@ profile = fast
 
 ### - 特定目录的设置
 
-类似于“特定单个文件的设置”。同样需要 `--use-filedir-conf=yes` （懒人包已默认启用）。  
+类似于 **“特定单个文件的设置”** 。同样需要 `--use-filedir-conf=yes` （懒人包已默认启用）。  
 后续操作的区别是，建立一个额外的 `mpv.conf` 将目标路径下。  
 例如你需要仅对 `D:\Videos` （不含子文件夹）中的所有视频使用参数 `hue=-1` ，那就在该路径创建一个叫 mpv.conf 的文件（并填入目标参数后保存）。
 
-🔺 “特定单个文件的设置”的优先级要更高。  
-即先应用全局设置（主设置目录的mpv.conf），其次是全局设置内引用的设置文件 `--include` ，然后应用特定目录的设置，最后再应用特定文件的设置。
+>[!NOTE]
+>**“特定单个文件的设置”** 的优先级要更高。  
+>即先应用全局设置（主设置目录的mpv.conf），其次是全局设置内引用的设置文件 `--include` ，然后应用特定目录的设置，最后再应用特定文件的设置。
 
 ## 界面操作说明
 
@@ -83,14 +86,18 @@ _以下内容除非特别注明，都默认是在描述--vo=gpu下的特性。_
 3. `--hwdec=auto-copy` 弥补了纯硬解的不足，是相对的功耗均衡选项。  
 `*-copy` 的解码方式意味着需要较强的内存显存带宽性能，尤其是当你尝试4k60fps这种非典型片源时。
 
-✅通常不必指定到具体的解码api。不是所有的硬解码api都能正确渲染（例如 `hwdec=dxva2` 存在错误的RGB颜色转换）。  
->RTX显卡用户可以使用 `hwdec=nvdec` 或 `hwdec=nvdec-copy` 来实现硬解部分YUV444像素格式；  
+>[!TIP]
+>通常不必指定到具体的解码api。不是所有的硬解码api都能正确渲染（例如 `hwdec=dxva2` 存在错误的RGB颜色转换）。  
 >
+>RTX显卡用户可以使用 `hwdec=nvdec` 或 `hwdec=nvdec-copy` 来实现硬解部分YUV444像素格式；  
+
+>[!CAUTION]
 >另一个超前选择（可能存在问题）是 `hwdec=vulkan` / `hwdec=vulkan-copy` ，它对标准化的编码h26x有极致的优化，另见官方说明（Intel与AMD显卡用户需要设置对应的环境变量） [mpv#11739](https://github.com/mpv-player/mpv/issues/11739)  
 >
 >`hwdec=d3d12va-copy` 未通过官方支持，但也可用。
 
-👉不同的图形api下支持的解码模式是不同的，进一步参考下文的 **“图形API的选择”** 。
+>[!NOTE]
+>不同的图形api所能支持的解码模式是不同的，进一步参考下文的 **“图形API的选择”** 。
 
 可以使用profile来灵活设置自动切换，来满足不同格式匹配不同解码模式的需求，示例（如果使用mpv-lazy，则最好在 profiles.conf 中补充）
 ```ini
@@ -103,19 +110,21 @@ _以下内容除非特别注明，都默认是在描述--vo=gpu下的特性。_
 
 ## 图形API的选择
 
-推荐直接使用`--gpu-context`而不是`--gpu-api`来指定，因为同个 gpu-api 下可以存在多个 gpu-context  
+推荐直接使用 `--gpu-context` 而不是 `--gpu-api` 来指定，因为同个 gpu-api 下可以存在多个 gpu-context  
 
-默认的`gpu-context=d3d11`通常是最高效的选项（但尚未支持 `--hwdec=nvdec` `--hwdec=vulkan` ，只能以 `nvdec-copy` `vulkan-copy` 的方式使用）  
-老旧设备可以尝试`gpu-context=win`  
-AMD显卡用户推荐尝试`gpu-context=winvk` 注意Vulkan下存在一些明显差异（当前需要手动指定抖动位深`--dither-depth`；`--ontop`会导致全屏时强制进入独占模式）
+Windows系统下默认的 `gpu-context=d3d11` 通常是最高效的选项（但尚未支持 `--hwdec=nvdec` `--hwdec=vulkan` ，只能以 `nvdec-copy` `vulkan-copy` 的方式使用）  
+AMD显卡用户推荐尝试 `gpu-context=winvk` ，
 
+>[!IMPORTANT]
+>Vulkan下存在一些明显差异： `--dither-depth=auto` 并不能有效检测实际位深，只能手动指定； `--ontop` 会导致全屏时强制进入独占模式）  
+
+老旧平台或设备（此处特指系统或硬件没有d3d11的支持）可以首选尝试 `gpu-context=win`
 
 ## 乱码的日志文件
 
-如果遇到播放一个文件便在对应路径生成一个类似 `mpv.20231104-115713-153.log` 的日志文件。这并非 mpv 自身的日志。根据之前的反馈，大概率来自其它软件的智障隐式层（比如 Wegame 可检查 
+如果遇到播放一个文件便在对应路径生成类似 `mpv.20231104-115713-153.log` 的日志文件。这并非 mpv 自身的日志。根据之前的反馈，大概率来自其它软件的智障隐式层（比如 Wegame 可检查 
  `vulkaninfo` ）。  
 解决方案： 系统环境变量添加 `VK_LOADER_LAYERS_DISABLE=VK_LAYER_TENCENT_wegame_cross_overlay`
-
 
 ## 音画不同步
 
@@ -170,7 +179,7 @@ _也可以从控制台<kbd>`</kbd>查看是否存在报错_
 
 ## 启用全局 G-sync 卡顿
 
-单独配置 mpv 不使用此功能，参见 “音画不同步” 部分。
+单独配置 mpv 不使用此功能，参见上文的 **“音画不同步”** 部分。
 
 ## 持续增长的帧延迟或丢帧
 
@@ -196,9 +205,10 @@ _也可以从控制台<kbd>`</kbd>查看是否存在报错_
 ## 杜比视界偏色
 
 `--vo=gpu` 不支持dovi的正常渲染，改用 `--vo=gpu-next` 。  
-👉此处仅表示转换为一般SDR播放。如需模拟HDR直出，参见下文的 “杜比视界模拟HDR直出”。  
 _但是 gpu-next 存在大量功能差异，参见 [#39](https://github.com/hooke007/MPV_lazy/discussions/39)_
 
+>[!IMPORTANT]
+>此处仅表示转换为一般SDR播放。如需模拟HDR直出，参见下文的 **“杜比视界模拟HDR直出”**。  
 
 ## 观看HDR时不做SDR转换
 
@@ -207,17 +217,21 @@ _但是 gpu-next 存在大量功能差异，参见 [#39](https://github.com/hook
 vo=gpu-next
 target-colorspace-hint=yes
 ```
-（可选）并追加如下配置预设（如果使用mpv-lazy，则最好在 profiles.conf 中补充）
-```ini
-[HDR-direct]
-profile-cond=p["video-params/sig-peak"]>1 and p["video-params/gamma"]=="pq"
-profile-restore=copy
-target-trc=pq
-target-peak=1000 # 目标峰值亮度应以你的显示器实际为准
-```
-在不同图形API下的操作略不同，参见下文：
+
+>[!TIP]
+>（可选）并追加如下配置预设（如果使用mpv-lazy，则最好在 profiles.conf 中补充）
+>```ini
+>[HDR-direct]
+>profile-cond=p["video-params/sig-peak"]>1 and p["video-params/gamma"]=="pq"
+>profile-restore=copy
+>target-trc=pq
+>target-peak=1000 # 目标峰值亮度应以你的显示器实际为准
+>```
+
+在不同图形API下的操作略不同，继续参见下文：
 
 #### - vulkan的HDR直出
+
 在 mpv.conf 中使用以下的参数
 ```ini
 gpu-context=winvk
@@ -225,6 +239,7 @@ gpu-context=winvk
 理论上，它会自动在播放hdr片源时激活显示器hdr信号，在播放sdr时自动关闭。（可能存在sdr偏色的问题）
 
 #### - d3d11的HDR直出
+
 在 mpv.conf 中使用以下的参数
 ```ini
 gpu-context=d3d11
@@ -236,20 +251,23 @@ gpu-context=d3d11
 
 #### - HDR直通
 
-直通（透传）是指交给显示设备处理映射；  
-（如果你使用了上述的 **可选** 步骤）移除掉 `[HDR-direct]` 这个profile中的 `--target-peak` 参数即可
+直通（透传 passthrough）是指交给显示设备处理映射，尽可能减少与避免mpv的相关处理。  
+目前已知如果源的当前帧亮度高于设定的 `--target-peak` ，mpv会介入处理。
+
+>[!NOTE]
+>因此，如果你使用了上述的 **（可选）** 步骤，应移除掉 `[HDR-direct]` 这个profile中的 `--target-peak` 参数
 
 ## 观看HDR时不做SDR转换（旧版）
 
-**此方法仅凭回忆记录，未验证。**  
+_此方法仅凭回忆记录，未验证。_  
 在 `--vo=gpu` 和 `--gpu-context=d3d11` 的条件下，先启用系统HDR（默认快捷键 <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>），然后打开mpv，加载hdr视频。  
 明显缺点：暂停时画面过曝，可能受显卡驱动影响而无法工作。无法在sdr和hdr片源间自如切换。
 
 ## 杜比视界模拟HDR直出
 
-请先完整阅读 “观看HDR时不做SDR转换” 部分。  
+请先完整阅读 **“观看HDR时不做SDR转换”**（非旧版） 部分。  
 这只能在 `gpu-next` 下使用，在 mpv.conf 中使用以下的参数：  
-仅演示vulkan版，如果使用d3d11，仍需手动开关，此操作参考前文的 “d3d11的HDR直出”
+_仅演示vulkan版，如果使用d3d11，仍需手动开关，此操作参考前文的 **“d3d11的HDR直出”**_
 ```ini
 vo=gpu-next
 gpu-context=winvk
@@ -258,14 +276,14 @@ target-colorspace-hint=yes
 ##以下参数建议放进profile中处理
 target-trc=pq
 target-prim=bt.2020
-target-peak=1000   # 由于内部限制如不设置会自动为 203 （这极大限制了输出亮度），演示片类可能需要上调至 10000 来模拟透传
+target-peak=1000   # 由于内部限制，如不设置会自动为 203 （这极大压制了输出亮度），演示片类可能需要上调至 10000 来模拟透传
 ```
 
 ## SDR实时转HDR直出
 
-请先完整阅读 “观看HDR时不做SDR转换” 部分。  
+请先完整阅读 **“观看HDR时不做SDR转换”** 部分。  
 这只能在 `gpu-next` 下使用，在 mpv.conf 中使用以下的参数：  
-（仅演示vulkan版，如果使用d3d11，仍需手动开关，此操作参考前文的 “d3d11的HDR直出”）
+（仅演示vulkan版，如果使用d3d11，仍需手动开关，此操作参考前文的 **“d3d11的HDR直出”**）
 ```ini
 vo=gpu-next
 gpu-context=winvk
@@ -307,8 +325,9 @@ target-prim=bt.2020
 ```ini
 sub-ass-vsfilter-blur-compat=no
 ```
-注意：这会使部分字幕的边框阴影加粗，如果很在意这个缺陷，建议转 input.conf 制作运行时切换的方案。  
-此示例及产生的副作用参见 [#310](https://github.com/hooke007/MPV_lazy/discussions/310#discussion-5192039)
+>[!WARNING]
+>这会使部分字幕的边框阴影加粗，如果很在意这个缺陷，建议转 input.conf 制作运行时切换的方案。  
+>此示例及产生的副作用参见 [#310](https://github.com/hooke007/MPV_lazy/discussions/310#discussion-5192039)
 
 #### - 仅宽度被拉伸
 
@@ -391,19 +410,20 @@ audio-device="wasapi/SPDIF 接口 (SC203 Speaker)"
 ```ini
 audio-channels=stereo
 ```
-注意：此处不使用 `--ad-lavc-downmix=yes` （解码器下混），因为在解码端执行下混之后，mpv识别到的声道不再大于2，所以不会触发mpv的下混功能。  
-`--ad-lavc-downmix` 简单粗暴效果较差且不适用于所有音源，为确保更好的效果和始终执行所需的下混功能，因此这里采用mpv的下混。
 
+>[!IMPORTANT]
+>此处不使用 `--ad-lavc-downmix=yes` （解码器下混），因为在解码端执行下混之后，mpv识别到的声道不再大于2，所以不会触发mpv的下混功能。  
+>`--ad-lavc-downmix` 简单粗暴效果较差且不适用于所有音源，为确保更好的效果和始终执行所需的下混功能，因此这里采用mpv的下混。
 
 #### - 人声增强
 
-通常发生在“多声道音频的下混”处理后，由于算法的缺陷可能使得人声的响度依旧偏低。  
+通常发生在 **“多声道音频的下混”** 处理后，由于算法的缺陷可能使得人声的响度依旧偏低。  
 
 法一：  
 使用脚本 https://gist.github.com/hooke007/1ead3a9b9196d5de69e8d37add889efb
 
 <s>法二：</s>  
-（存在问题，暂不要使用；但是如果你不使用“多声道音频的下混”，则可以正常生效）  
+（存在问题，暂不要使用；但是如果你不使用 **“多声道音频的下混”** ，则可以正常生效）  
 最简单的处理方式为使用配置预设按条件使用如下的音频滤镜：（如果使用mpv-lazy，则最好在 profiles.conf 中补充）
 ```ini
 [louder_speaking]
@@ -415,7 +435,6 @@ profile-cond=p["audio-params/channel-count"]<=2
 af-remove=@vocal
 ```
 
-
 ## AVC444p10视频播放时绿屏
 
 如果文件本身无错误。可能是压制者使用了旧版的x264编码器。  
@@ -426,7 +445,7 @@ af-remove=@vocal
 ```
 <key> cycle vd-lavc-assume-old-x264 ; script-binding input_plus/trackV_refresh
 ```
-法二：参考前文的 “特定单个文件的设置” 小节
+法二：参考前文的 **“特定单个文件的设置”** 小节
 
 ## 保存运行时修改过的选项
 
@@ -461,8 +480,7 @@ _`--save-position-on-quit=yes`并非你想象的保存播放器的状态，它�
 graph LR
 	0[video<br>视频源] --> 1[lavfi-complex<br>复合滤镜] --> 2[vf<br>视频滤镜链] --> 3[shader<br>着色器系统]
 ```
-对于上面三个大类来说，调用顺序是固定的，不因你的参数应用顺序发生改变。  
-例如你在运行时先启用着色器，后开启滤镜，mpv始终先应用滤镜而后应用着色器。  
+对于上面三个大类来说，调用顺序是固定的，不因你的参数应用顺序发生改变。例如你在运行时先启用着色器，后开启滤镜，mpv始终先应用滤镜而后应用着色器。  
 因此在庞观上可用的优化手段仅有减少启用的功能分类，减少每个分类下使用的子项目数量。
 
 - 细分
