@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20240223
+ver.20240224
 
 >如无特别说明，以下的每个问答都是基于Windows单平台的情况。
 
@@ -16,6 +16,15 @@ ver.20240223
 ```ini
 hwdec = auto
 profile = fast
+```
+
+#### - 内存读写
+
+如果你的硬盘很慢，可以考虑将本地视频缓存进内存，可以有效改进跳转（特别是帧步退）时的表现。编辑 mpv.conf
+```ini
+cache = yes
+demuxer-max-bytes = 2048MiB
+demuxer-max-back-bytes = 1048MiB   # 也可以给个较高的前缓存量防止mpv过于积极的回收已播完的内容（如果你很需要往回跳的话）
 ```
 
 ## 单实例模式
