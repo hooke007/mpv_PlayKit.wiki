@@ -37,13 +37,13 @@ demuxer-max-back-bytes = 1048MiB   # 也可以给个较高的前缓存量防止m
 这可以处理一些特例文件需要的特殊参数的情况（常规情况下你并不需要），只在播放指定文件时应用，播放其它文件时恢复。
 
 启用前置参数后，建立和目标文件名一致的conf，将其放置在 **源文件旁** 或 mpv.conf 所在目录下。  
-例如你需要仅对 test.mp4 使用参数 `hue=-1` ，那就创建一个叫 test.mp4.conf 的文件（并填入目标参数后保存），放在上述的路径（二选一）。
+>例如你需要仅对 test.mp4 使用参数 `hue=-1` ，那就创建一个叫 test.mp4.conf 的文件（并填入目标参数后保存），放在上述的路径（二选一）。
 
 ### - 特定目录的设置
 
 类似于 **“特定单个文件的设置”** 。同样需要 `--use-filedir-conf=yes` （懒人包已默认启用）。  
-后续操作的区别是，建立一个额外的 `mpv.conf` 将目标路径下。  
-例如你需要仅对 `D:\Videos` （不含子文件夹）中的所有视频使用参数 `hue=-1` ，那就在该路径创建一个叫 mpv.conf 的文件（并填入目标参数后保存）。
+后续操作的区别是，建立一个额外的 `mpv.conf` 放在目标路径下。  
+>例如你需要仅对 `D:\Videos` （不含子文件夹）中的所有视频使用参数 `hue=-1` ，那就在该路径创建一个叫 mpv.conf 的文件（并填入目标参数后保存）。
 
 >[!NOTE]
 >**“特定单个文件的设置”** 的优先级要更高。  
@@ -501,15 +501,17 @@ graph LR
 - 细分
 
 对vf来讲，其子项目的调用顺序由用户指定。  
-例如 `--vf=vflip,scale=-2:720,vapoursynth="test.vpy"` 即先垂直翻转，再缩放，最后应用vs滤镜。
+>例如 `--vf=vflip,scale=-2:720,vapoursynth="test.vpy"` 即先垂直翻转，再缩放，最后应用vs滤镜。
 
 调用顺序的改变也影响效果的改变，在不影响结果的前提下，可以合并同类滤镜减少性能损耗。  
-例如 `--vf=vapoursynth="test1.vpy",vapoursynth="test2.vpy"` 即如果你需要调用两次vs滤镜的不同脚本，建议手动合并两脚本实现只调用一次该滤镜 `--vf=vapoursynth="test3.vpy"` 。  
+>例如 `--vf=vapoursynth="test1.vpy",vapoursynth="test2.vpy"` 即如果你需要调用两次vs滤镜的不同脚本，建议手动合并两脚本实现只调用一次该滤镜 `--vf=vapoursynth="test3.vpy"` 。  
 这也是 k7sfunc 产生的初衷，详情参见对于文档 [《vpy的设计与优化思路》](https://github.com/hooke007/MPV_lazy/discussions/313)
 
 对shader来讲，这是个十分复杂的子流程（参见 [《着色器处理阶段》](https://hooke007.github.io/official_misc/VO_shader_stages.html)）  
 内置着色器（例如最常见的 `--scale` ）它的应用顺序是始终固定的。  
 但用户着色器（参见 [《第三方用户着色器》](https://hooke007.github.io/unofficial/mpv_shaders.html)）的情况要复杂的多，单个着色器甚至可能会绑定到多个不同阶段。  
 
-以相对简单的着色器为例一，adaptive_sharpen（位于OUTPUT HOOK） adaptive_sharpen_luma（位于源HOOK LUMA）不因你的调用顺序改变应用顺序，即使 `--glsl-shaders=adaptive_sharpen.glsl;adaptive_sharpen_luma.glsl` 也始终先运行 adaptive_sharpen_luma 而后  adaptive_sharpen  
-例二，对于作用于同一阶段的用户着色器，以你的调用顺序为准。例如 `--glsl-shaders=Anime4K_Restore_CNN_L.glsl;Anime4K_Denoise_Bilateral_Mean.glsl` 即先应用 Anime4K_Restore_CNN_L 而后 Anime4K_Denoise_Bilateral_Mean
+>以相对简单的着色器为例一，adaptive_sharpen（位于OUTPUT HOOK） adaptive_sharpen_luma（位于源HOOK LUMA）不因你的调用顺序改变应用顺序，  
+即使 `--glsl-shaders=adaptive_sharpen.glsl;adaptive_sharpen_luma.glsl` 也始终先运行 adaptive_sharpen_luma 而后  adaptive_sharpen  
+例二，对于作用于同一阶段的用户着色器，以你的调用顺序为准。  
+例如 `--glsl-shaders=Anime4K_Restore_CNN_L.glsl;Anime4K_Denoise_Bilateral_Mean.glsl` 即先应用 Anime4K_Restore_CNN_L 而后 Anime4K_Denoise_Bilateral_Mean
