@@ -211,6 +211,15 @@ _也可以从控制台<kbd>`</kbd>查看是否存在报错_
 
 常见于使用`--gpu-context=d3d11`时，此时应尝试`--d3d11-flip=no`
 
+## HDR转SDR色调映射时的画面亮度闪烁
+
+可能是hdr相关的参数激进导致，尝试调节下列选项（仅仅作为示例，并不是万金油的值）
+```ini
+hdr-peak-decay-rate = 100
+hdr-scene-threshold-low = 5.5
+hdr-scene-threshold-high = 10
+```
+
 ## 杜比视界偏色
 
 `--vo=gpu` 不支持dovi的正常渲染，改用 `--vo=gpu-next` 。  
