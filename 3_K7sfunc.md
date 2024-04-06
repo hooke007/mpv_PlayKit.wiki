@@ -100,7 +100,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的正式版本 0.4.7**  
+**对应的正式版本 0.5.0**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -269,10 +269,6 @@ ACNET_STD(input=?, nr=1, nr_lv=1, gpu=0, gpu_m=1, vs_t=?)
 > 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
-```
-```python
-#开发版
 CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, sharp_lv=1.0, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
@@ -282,7 +278,7 @@ CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, sharp_lv=1.0, gpu=0, gpu_t=2, st_eng=Fa
 |:---|:---|:---|
 | <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
 | <kbd>nr_lv</kbd> | `-1`\|`0`\|`3` | 降噪强度， `-1` 为不降噪 |
-| 开发版 <kbd>sharp_lv</kbd> | 浮点 | 锐度，应介于 `0..0` 到 `2.0` |
+| <kbd>sharp_lv</kbd> | 浮点 | 锐度，应介于 `0..0` 到 `2.0` |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 | <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K） |
@@ -331,8 +327,7 @@ ESRGAN_DML(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, vs_t=?)
 ||||
 |:---|:---|:---|
 | <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
-| <kbd>model</kbd> | `0`\|`2`\|`5005`\|`5006`\|`5007` | 使用的模型，详见下方解释 |
-| 开发版 <kbd>model</kbd> | `0`\|`2`\|`5005`\|`5006`\|`5007`\|`5008`\|`5009`\|`5010` | 使用的模型，详见下方解释 |
+| <kbd>model</kbd> | `0`\|`2`\|`5005`\|`5006`\|`5007`\|`5008`\|`5009`\|`5010` | 使用的模型，详见下方解释 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡，0为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过4） |
 
@@ -354,8 +349,7 @@ ESRGAN_NV(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, st_eng=False, ws_siz
 ||||
 |:---|:---|:---|
 | <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
-| <kbd>model</kbd> | `0`\|`2`\|`5005`\|`5006`\|`5007` | 使用的模型，详见下方解释 |
-| 开发版 <kbd>model</kbd> | `0`\|`2`\|`5005`\|`5006`\|`5007`\|`5008`\|`5009`\|`5010` | 使用的模型，详见下方解释 |
+| <kbd>model</kbd> | `0`\|`2`\|`5005`\|`5006`\|`5007`\|`5008`\|`5009`\|`5010` | 使用的模型，详见下方解释 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 | <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K） |
@@ -528,8 +522,7 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 
 ||||
 |:---|:---|:---|
-| <kbd>model</kbd> | `21`\|`37`\|`39` | 使用的模型，分别对应4.6 4.13 4.13lite |
-| 开发版 <kbd>model</kbd> | `23`\|`41`\|`43`\|`45` | 使用的模型，分别对应4.6 4.13lite 4.14 4.14lite |
+| <kbd>model</kbd> | `23`\|`47`\|`49` | 使用的模型，分别对应4.6 4.15 4.15lite |
 | <kbd>t_tta</kbd> | `True`\|`False` | 是否使用ensemble版模型 |
 | <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点） |
 | <kbd>fps_den</kbd> | 整数 ||
@@ -539,7 +532,7 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 
-性能需求 —— 模型4.14 > 4.14lite > 4.13lite > 4.6 ，ensemble版模型 > 常规版
+性能需求 —— 模型4.15 > 4.15lite > 4.6 ，ensemble版模型 > 常规版
 
 ***
 
@@ -561,8 +554,7 @@ RIFE_NV(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.9
 ||||
 |:---|:---|:---|
 | <kbd>lt_d2k</kbd> | `True`\|`False` | 是否对超过DCI2K分辨率的源进行补帧 |
-| <kbd>model</kbd> | `46`\|`413`\|`4131` | 使用的模型，分别对应 4.6 4.13 4.13lite |
-| 开发版 <kbd>model</kbd> | `46`\|`4131`\|`414`\|`4141` | 使用的模型，分别对应 4.6 4.13lite 4.14 4.14lite |
+| <kbd>model</kbd> | `46`\|`415`\|`4151` | 使用的模型，分别对应 4.6 4.15 4.15lite |
 | <kbd>ext_proc</kbd> | `True`\|`False` | 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎） |
 | <kbd>t_tta</kbd> | `True`\|`False` | 是否使用ensemble版模型 |
 | <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
@@ -574,7 +566,7 @@ RIFE_NV(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.9
 | <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（QVGA→DCI4K） |
 | <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
-性能需求 —— 模型4.14 > 4.14lite > 4.13lite > 4.6 ，ensemble版模型 > 常规版 ；禁用 <kbd>ext_proc</kbd> 速度可能会更快
+性能需求 —— 模型4.15 > 4.15lite > 4.6 ，ensemble版模型 > 常规版 ；禁用 <kbd>ext_proc</kbd> 速度可能会更快
 
 ***
 
