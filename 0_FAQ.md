@@ -453,6 +453,8 @@ profile-cond=p["audio-params/channel-count"]<=2
 af-remove=@vocal
 ```
 
+P.S. 其它音频增益类滤镜： loudnorm 不是唯一的选择，其它可用参考 https://github.com/mpv-player/mpv/issues/10767
+
 ## AVC444p10视频播放时绿屏
 
 如果文件本身无错误。可能是压制者使用了旧版的x264编码器。  
