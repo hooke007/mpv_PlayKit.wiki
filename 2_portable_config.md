@@ -20,7 +20,8 @@ _点击段标题右侧的emoji可跳转到对应的文件夹_
 | mpv.conf | 主要设置文件（官方指定） |
 | input.conf | 主要快捷键绑定文件（官方指定） |
 | | |
-| input_uosc.conf | 取代 input.conf （我的个人指定） |
+| input_uosc.conf | 脚本 uosc 的菜单语法示例文件，可取代 input.conf （我的个人指定） |
+| input_contextmenu_plus.conf | 脚本 contextmenu_plus 的菜单语法示例文件，可取代 input.conf （我的个人指定） |
 | profiles.conf | 追加设置文件（非必要、我的个人指定） |
 | fonts.conf | FONTCONFIG（非必要、官方指定） |
 | script-opts.conf | 管理脚本选项（非必要、我的个人指定） |
