@@ -73,13 +73,12 @@ fontconfig在win的体验比较糟糕不如原生的DirectWrite，不推荐使�
 | 脚本名 | 功能 | 说明 | 备注 |
 | --- | --- | --- | --- |
 | contextmenu_gui（组） | 图形化右键菜单 | [#60](https://github.com/hooke007/MPV_lazy/discussions/60) | 部分功能重合 uosc |
-| uosc（组） | OSC界面 多功能版 | [#186](https://github.com/hooke007/MPV_lazy/discussions/186) | 完全冲突 osc{内部脚本}<br>部分功能重合 input_plus ; load_plus ; playlist_osd ; contextmenu_gui |
+| uosc（组） | OSC界面 多功能版 | [#186](https://github.com/hooke007/MPV_lazy/discussions/186) | 完全冲突 osc{内部脚本}<br>部分功能重合 input_plus ; playlist_osd ; contextmenu_gui |
 | |
 | auto_load_fonts.js | fontconfig | [#189](https://github.com/hooke007/MPV_lazy/discussions/189) |
 | |
 | auto_sub_fonts_dir.lua | 动态切换字幕字体目录 | _脚本内_ | 功能重合 auto_load_fonts |
 | input_plus.lua | 快捷指令增强 | _脚本内_ | 部分功能重合 uosc |
-| load_plus.lua | 自动补充播放列表<br>快捷载入文件/网址<br>高级次字幕 | [#106](https://github.com/hooke007/MPV_lazy/discussions/106) | 部分功能重合 uosc |
 | playlist_osd.lua | 高级OSD播放列表 | _脚本内及设置文件_ | 部分功能重合 uosc |
 | save_global_props.lua | 保存并恢复属性值 | _脚本内及设置文件_ |
 | stats_plus.lua | 统计数据增强 | _脚本内_ | 完全冲突 stats{内部脚本} |
