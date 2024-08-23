@@ -100,7 +100,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的正式版本 0.5.0**  
+**对应的正式版本 0.6.1**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -261,6 +261,30 @@ ACNET_STD(input=?, nr=1, nr_lv=1, gpu=0, gpu_m=1, vs_t=?)
 | <kbd>nr_lv</kbd> | `1`\|`2`\|`3` | 降噪强度 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_m</kbd> | `1`\|`2` | 选择其中一种显卡加速模式，分别对应 OpenCL Cuda |
+
+***
+
+### ARTCNN_NV
+
+> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+
+```python
+ARTCNN_NV(input=?, lt_hd=False, model=8, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+```
+
+用 ArtCNN 固定放大2倍（只适合Anime风格）。
+
+||||
+|:---|:---|:---|
+| <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
+| <kbd>model</kbd> | `6`\|`7`\|`8` | 使用的模型，详见下方解释 |
+| <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
+| <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
+| <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K） |
+| <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
+
+在禁用 <kbd>lt_hd</kbd> 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。  
+模型代号中的 `6` 为ArtCNN_R16F96， `7` 为ArtCNN_R8F64， `8` 为ArtCNN_R8F64_DS  
 
 ***
 
@@ -522,7 +546,7 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 
 ||||
 |:---|:---|:---|
-| <kbd>model</kbd> | `23`\|`47`\|`49` | 使用的模型，分别对应4.6 4.15 4.15lite |
+| <kbd>model</kbd> | `23`\|`64`\|`65` | 使用的模型，分别对应4.6 4.22 4.22lite |
 | <kbd>t_tta</kbd> | `True`\|`False` | 是否使用ensemble版模型 |
 | <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点） |
 | <kbd>fps_den</kbd> | 整数 ||
@@ -532,7 +556,7 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 
-性能需求 —— 模型4.15 > 4.15lite > 4.6 ，ensemble版模型 > 常规版
+性能需求 —— 模型4.22 > 4.22lite > 4.6 ，ensemble版模型 > 常规版。4.22(lite)没有ensemble版模型
 
 ***
 
@@ -554,7 +578,7 @@ RIFE_NV(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.9
 ||||
 |:---|:---|:---|
 | <kbd>lt_d2k</kbd> | `True`\|`False` | 是否对超过DCI2K分辨率的源进行补帧 |
-| <kbd>model</kbd> | `46`\|`415`\|`4151` | 使用的模型，分别对应 4.6 4.15 4.15lite |
+| <kbd>model</kbd> | `46`\|`422`\|`4221` | 使用的模型，分别对应 4.6 4.22 4.22lite |
 | <kbd>ext_proc</kbd> | `True`\|`False` | 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎） |
 | <kbd>t_tta</kbd> | `True`\|`False` | 是否使用ensemble版模型 |
 | <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
@@ -566,7 +590,7 @@ RIFE_NV(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.9
 | <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（QVGA→DCI4K） |
 | <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
-性能需求 —— 模型4.15 > 4.15lite > 4.6 ，ensemble版模型 > 常规版 ；禁用 <kbd>ext_proc</kbd> 速度可能会更快
+性能需求 —— 模型4.22 > 4.22lite > 4.6 ，ensemble版模型 > 常规版 ；禁用 <kbd>ext_proc</kbd> 速度可能会更快。4.22(lite)没有ensemble版模型
 
 ***
 
