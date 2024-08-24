@@ -23,7 +23,7 @@ _（使用 mpv-lazy 可跳过此步）_
 _（使用 mpv-lazy 可跳过此步）_
 
 (3) 依据自己要使用的模块下载对应的依赖，此步骤的教程可参考步骤1  
-_（使用 mpv-lazy 则可直接下载release页面的 vsLite 或 vsMega 包）_
+_（使用 mpv-lazy 则可直接下载release页面的 vsAMD/vsNV 包）_
 
 (4) 根据此包装器编写自己的滤镜组合脚本，然后通过mpv的 [`vf=vapoursynth="X/path/to/test.vpy"`](https://mpv.io/manual/master/#video-filters-vapoursynth) 启用它  
 （优先推荐使用快捷键开关 `vf toggle vapoursynth="X/path/to/test.vpy"` ）。  
@@ -312,7 +312,7 @@ CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, sharp_lv=1.0, gpu=0, gpu_t=2, st_eng=Fa
 如需制约或节约显存占用，应优先启用静态引擎，其次限制 <kbd>ws_size</kbd> 的值。
 
 >[!NOTE]
->使用 vsMega 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_0_7.cugan-models.7z`  
+>使用 vsNV 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_0_7.cugan-models.7z`  
 >解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/models/cugan/pro-conservative-up2x.onnx`
 
 ***
@@ -398,7 +398,7 @@ NGU_HQ(input=?, vs_t=?)
 仅供测试，当前既无法指定显卡，性能的利用率也非常低（比在mpc在使用的性能要求可能要翻倍）。
 
 >[!NOTE]
->使用 vsLite/vsMega 包的用户：此功能所需的madVR组件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_4_3.mad.b204.7z`  
+>使用 vsAMD/vsNV 包的用户：此功能所需的madVR组件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_4_3.mad.b204.7z`  
 >解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/madVR/madVR64.ax`
 
 ***
@@ -422,7 +422,7 @@ WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, vs_t=?)
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 
 >[!NOTE]
->使用 vsLite/vsMega 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_1.waifu-models.7z`  
+>使用 vsAMD/vsNV 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_1.waifu-models.7z`  
 >解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/models/waifu2x/upconv_7_anime_style_art_rgb/noise0_scale2.0x_model.onnx`
 
 ***
@@ -450,7 +450,7 @@ WAIFU_NV(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, st_eng=False, w
 在禁用 <kbd>lt_hd</kbd> 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。  
 
 >[!NOTE]
->使用 vsMega 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_1.waifu-models.7z`  
+>使用 vsNV 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_1.waifu-models.7z`  
 >解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/models/waifu2x/upconv_7_anime_style_art_rgb/noise0_scale2.0x_model.onnx`
 
 ***
@@ -612,7 +612,7 @@ SVP_LQ(input=?, fps_in=23.976, fps_num=2, cpu=0, gpu=0, vs_t=?)
 | <kbd>gpu</kbd> | `0`\|`11`\|`12`\|`21` | 指定显卡， `0` 为排序一号 |
 
 >[!NOTE]
->使用 vsLite/vsMega 包的用户：此功能所需的SVP组件不被附带在包中
+>使用 vsAMD/vsNV 包的用户：此功能所需的SVP组件不被附带在包中
 
 ***
 
@@ -634,7 +634,7 @@ SVP_STD(input=?, fps_in=23.976, fps_out=59.940, cpu=0, gpu=0, vs_t=?)
 | <kbd>gpu</kbd> | `0`\|`11`\|`12`\|`21` | 指定显卡， `0` 为排序一号 |
 
 >[!NOTE]
->使用 vsLite/vsMega 包的用户：此功能所需的SVP组件不被附带在包中
+>使用 vsAMD/vsNV 包的用户：此功能所需的SVP组件不被附带在包中
 
 ***
 
@@ -656,7 +656,7 @@ SVP_HQ(input=?, fps_in=23.976, fps_dp=59.940, cpu=0, gpu=0, vs_t=?)
 | <kbd>gpu</kbd> | `0`\|`11`\|`12`\|`21` | 指定显卡， `0` 为排序一号 |
 
 >[!NOTE]
->使用 vsLite/vsMega 包的用户：此功能所需的SVP组件不被附带在包中
+>使用 vsAMD/vsNV 包的用户：此功能所需的SVP组件不被附带在包中
 
 ***
 
@@ -681,7 +681,7 @@ SVP_PRO(input=?, fps_in=23.976, fps_num=2, fps_den=1, abs=False, cpu=0, nvof=Fal
 | <kbd>gpu</kbd> | `0`\|`11`\|`12`\|`21` | 指定显卡， `0` 为排序一号 |
 
 >[!NOTE]
->使用 vsLite/vsMega 包的用户：此功能所需的SVP组件不被附带在包中
+>使用 vsAMD/vsNV 包的用户：此功能所需的SVP组件不被附带在包中
 
 ***
 
@@ -809,7 +809,7 @@ DPIR_NR_NV(input=?, lt_hd=False, model=0, nr_lv=5.0, gpu=0, gpu_t=2, st_eng=Fals
 如需制约或节约显存占用，应优先启用静态引擎，其次限制 <kbd>ws_size</kbd> 的值。
 
 >[!NOTE]
->使用 vsMega 包的用户：此功能所需的所有模型均不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_0.dpir-models.7z`  
+>使用 vsNV 包的用户：此功能所需的所有模型均不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_0.dpir-models.7z`  
 >解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/models/dpir/drunet_color.onnx`
 
 
@@ -1031,7 +1031,7 @@ DPIR_DBLK_NV(input=?, lt_hd=False, model=2, nr_lv=50.0, gpu=0, gpu_t=2, st_eng=F
 如需制约或节约显存占用，应优先启用静态引擎，其次限制 <kbd>ws_size</kbd> 的值。
 
 >[!NOTE]
->使用 vsMega 包的用户：此功能所需的所有模型均不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_0.dpir-models.7z`  
+>使用 vsNV 包的用户：此功能所需的所有模型均不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_0.dpir-models.7z`  
 >解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/models/dpir/drunet_deblocking_color.onnx`
 
 ***
@@ -1202,7 +1202,7 @@ UVR_MAD(input=?, ngu=0, ngu_q=1, rca_lv=0, rca_q=1, vs_t=?)
 仅供测试，当前既无法指定显卡，性能的利用率也非常低（比在mpc在使用的性能要求可能要翻倍）。
 
 >[!NOTE]
->使用 vsLite/vsMega 包的用户：此功能所需的madVR组件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_4_3.mad.b204.7z`  
+>使用 vsAMD/vsNV 包的用户：此功能所需的madVR组件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_4_3.mad.b204.7z`  
 >解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/madVR/madVR64.ax`
 
 ***
