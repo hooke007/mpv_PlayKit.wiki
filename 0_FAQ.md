@@ -299,6 +299,10 @@ target-peak=1000   # 由于内部限制，如不设置会自动为 203 （这极
 
 ## SDR实时转HDR直出
 
+>[!NOTE]
+>这里指的是mpv的原生功能  
+>与Windows11的autoHDR 或 Nvidia的RTX HDR不兼容
+
 请先完整阅读 **“观看HDR时不做SDR转换”** 部分。  
 这只能在 `gpu-next` 下使用，在 mpv.conf 中使用以下的参数：  
 （仅演示vulkan版，如果使用d3d11，仍需手动开关，此操作参考前文的 **“d3d11的HDR直出”**）
