@@ -53,6 +53,8 @@ demuxer-max-back-bytes = 1048MiB   # 也可以给个较高的前缓存量防止m
 
 原版mpv使用内置脚本osc提供的名为bottombar的默认布局。  
 <img width=800 src="https://hooke007.github.io/unofficial/_assets/mpv_start-osc.png">
+>[!IMPORTANT]
+>此界面的元素和对应的操作按钮功能都可能随版本更新而不断变化，以官方说明为准 https://mpv.io/manual/master/#the-interface  
 
 mpv-lazy 当前使用uosc作为第三方的界面，详见 [#186](https://github.com/hooke007/MPV_lazy/discussions/186)
 
