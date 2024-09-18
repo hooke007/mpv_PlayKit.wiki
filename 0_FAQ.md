@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20240224
+ver.20240918
 
 >如无特别说明，以下的每个问答都是基于Windows单平台的情况。
 
@@ -345,13 +345,18 @@ target-prim=bt.2020
 #### - 斜向夸张变形
 
 原因可能是字幕制作不规范。  
-在 mpv.conf 中使用以下的参数
+在 mpv.conf 中使用以下的一项参数
 ```ini
-sub-ass-vsfilter-blur-compat=no
+sub-ass-use-video-data = none
+## 或者
+sub-ass-use-video-data = aspect-ratio
 ```
 >[!WARNING]
 >这会使部分字幕的边框阴影加粗，如果很在意这个缺陷，建议转 input.conf 制作运行时切换的方案。  
 >此示例及产生的副作用参见 [#310](https://github.com/hooke007/MPV_lazy/discussions/310#discussion-5192039)
+
+>[!NOTE]
+>>旧版本mpv使用该参数替代 `sub-ass-vsfilter-aspect-compat=no`
 
 #### - 仅宽度被拉伸
 
@@ -360,9 +365,11 @@ sub-ass-vsfilter-blur-compat=no
 
 建议用 input.conf 快捷键方案临时禁用
 ```ini
-<key> cycle sub-ass-vsfilter-aspect-compat
+<key> cycle-values sub-ass-use-video-data none all
 ```
 
+>[!NOTE]
+>>旧版本mpv使用该方法替代 `<key> cycle sub-ass-vsfilter-aspect-compat`
 
 ## 复杂特效字幕部分掉帧
 
