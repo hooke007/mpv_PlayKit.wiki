@@ -356,7 +356,7 @@ sub-ass-use-video-data = aspect-ratio
 >此示例及产生的副作用参见 [#310](https://github.com/hooke007/MPV_lazy/discussions/310#discussion-5192039)
 
 >[!NOTE]
->>旧版本mpv使用该参数替代 `sub-ass-vsfilter-aspect-compat=no`
+>>旧版本mpv使用该参数替代 `sub-ass-vsfilter-blur-compat=no`
 
 #### - 仅宽度被拉伸
 
