@@ -13,6 +13,9 @@
 3. <s>[【个人主页2 系列手册部分】](https://hooke007.github.io/index2#%E7%B3%BB%E5%88%97%E6%89%8B%E5%86%8C) 是起初对我的两个包的补充文档（即 mpv.conf 中提到的**手册[xx]**），后续扩充内容时不再局限于此，而是从泛用性出发（如果有时间，会逐步迁移到个人主页1）</s> 已基本迁移至 个人主页1 ；
 4. [【讨论板块 信息分类】](https://github.com/hooke007/MPV_lazy/discussions/categories/info-%E4%BF%A1%E6%81%AF) 属于末端文档，针对的都是某些具体案例。比如某个脚本的功能介绍、某个插件的使用方法...甚至一些奇技淫巧。
 
+公共维基（开放编辑权限）：  
+[【第三方脚本推荐】](https://github.com/hooke007/mpv_doc-CN/wiki/1_%E8%84%9A%E6%9C%AC) 说明见 https://github.com/hooke007/mpv_doc-CN/issues/29
+
 ***
 
 ### 发行
