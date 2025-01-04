@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20240918
+ver.20250105
 
 >如无特别说明，以下的每个问答都是基于Windows单平台的情况。
 
@@ -78,6 +78,8 @@ mpv在有些平台支持 IME （多语言布局）
 ```
 。   show-text "test"
 ```
+
+一个第三方的临时禁用IME的脚本： [ime.lua](https://gist.github.com/verygoodlee/51a54415b4e77191da97db029aef383d)
 
 ## VO是什么
 
