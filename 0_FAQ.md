@@ -105,7 +105,7 @@ _以下内容除非特别注明，都默认是在描述--vo=gpu下的特性。_
 >RTX显卡用户可以使用 `hwdec=nvdec` 或 `hwdec=nvdec-copy` 来实现硬解部分YUV444像素格式；  
 
 >[!CAUTION]
->另一个超前选择（可能存在问题）是 `hwdec=vulkan` / `hwdec=vulkan-copy` ，它对标准化的编码h26x有极致的优化，另见官方说明（Intel与AMD显卡用户需要设置对应的环境变量） [mpv#11739](https://github.com/mpv-player/mpv/issues/11739)  
+>另一个超前选择（可能存在问题）是 `hwdec=vulkan` / `hwdec=vulkan-copy` ，它对标准化的编码h26x有极致的优化，另见官方说明（Intel与AMD显卡用户需要设置对应的环境变量） [mpv#13909](https://github.com/mpv-player/mpv/discussions/13909)  
 >
 >`hwdec=d3d12va-copy` 未通过官方支持，但也可用。
 
