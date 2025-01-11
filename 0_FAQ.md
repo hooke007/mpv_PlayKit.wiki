@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20250105
+ver.20250112
 
 >如无特别说明，以下的每个问答都是基于Windows单平台的情况。
 
@@ -148,6 +148,11 @@ AMD显卡用户推荐尝试 `gpu-context=winvk` ，
 G-Sync/Free-Sync 最好也一同单独（“监视器技术”项选择“固定刷新”）禁用（与 `--video-sync=display-resample` 的机制冲突）  
 如果仍存在问题，尝试进一步设置“首选刷新率”项为“最高可用”  
 <img width=500 src="https://hooke007.github.io/mpv-lazy/IMG/[04]%20sync-01.webp">
+
+>[!TIP]
+> 这里并不是说 G-Sync、Free-Sync、Adaptive-Sync 这些VRR技术完全不能使用。  
+> display-resample 是mpv修改视频输出匹配显示，而VRR是修改显示输出匹配播放器的帧率，两者都能达到减少judder的作用。  
+> VRR通常只对mpv全屏状态有效，而大部分视频的原始帧率为24FPS，这还存在其它的两个可能的问题，一是很多VRR的最低触发需求帧率为48FPS，二是如果显示帧率降到30FPS以下会较为明显的影响UI的操作体验，因此推荐禁用VRR。
 
 #### - 跳转后错位
 如果发生在使用VS补帧时跳转时间轴——  
