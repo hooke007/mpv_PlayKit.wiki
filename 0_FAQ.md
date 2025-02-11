@@ -31,7 +31,7 @@ demuxer-max-back-bytes = 1048MiB   # 也可以给个较高的前缓存量防止m
 
 原生不支持。和其它CLI程序一样，几乎没有支持限制单窗口运行的。
 
->但是有代理实现，Linux用户直接使用官方的 [umpv](https://github.com/mpv-player/mpv/blob/master/TOOLS/umpv)；
+>但是有代理实现，Linux用户使用官方的 [umpv](https://github.com/mpv-player/mpv/blob/master/TOOLS/umpv)（注意：`umpv`的实现需要占用`--input-ipc-server`功能，这与其它使用该参数的脚本冲突。）；
 >
 >mpv-lazy用户使用仓库主目录下的多个`umpv`文件（下载放置到`mpv.exe`旁），打开视频文件时选择打开方式，指定到`umpv.bat`即可。  
 >其它Windows用户需要自行安装python环境并修改`umpv.bat`内的相关路径。
