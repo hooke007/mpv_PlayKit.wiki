@@ -4,10 +4,11 @@ _该文件夹 `installer` 应放于 mpv.exe 所在路径_
 
 - mpv-install.bat  
  mpv-uninstall.bat  
-注册与反注册批处理脚本。
+ 注册与反注册批处理脚本。
 
-- mpv-install-umpv.bat  
-单实例代理注册脚本。具体使用见[FAQ相关说明](https://github.com/hooke007/MPV_lazy/wiki/0_FAQ#%E5%8D%95%E5%AE%9E%E4%BE%8B%E6%A8%A1%E5%BC%8F)
+- umpv-install.bat  
+ umpv-uninstall.bat  
+ 单实例代理注册脚本。具体使用见[FAQ相关说明](https://github.com/hooke007/MPV_lazy/wiki/0_FAQ#%E5%8D%95%E5%AE%9E%E4%BE%8B%E6%A8%A1%E5%BC%8F)
 
 注册完成后便于右键使用mpv/umpv打开视频文件，或设为默认的视频播放器
 
