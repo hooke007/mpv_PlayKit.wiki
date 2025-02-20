@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20250112
+ver.20250220
 
 >如无特别说明，以下的每个问答都是基于Windows单平台的情况。
 
@@ -84,14 +84,18 @@ mpv在有些平台支持 IME （多语言布局）
 ```
 .   show-text "test"
 ```
-如果你此时正在使用中文输入法的中文模式，你可能会发现按下 <kbd>.</kbd> 无法触发其对应功能，那么有两种处理方式：  
+如果你此时正在使用中文输入法的中文模式，你可能会发现按下 <kbd>.</kbd> 无法触发其对应功能，那么有多种处理方式：  
 (1)切换到输入法的英文布局或英文模式；  
 (2)在 input.conf 中增加中文模式的对应“键位”，即
 ```
 。   show-text "test"
 ```
+(3)在 mpv.conf 中禁用IME功能（这需要高于[7f4add8](https://github.com/mpv-player/mpv/commit/7f4add8ddbab053958f37b4a7a2f27ffc5d20096)版本的mpv）
+```
+--input-ime=no
+```
 
-一个第三方的临时禁用IME的脚本： [ime.lua](https://gist.github.com/verygoodlee/51a54415b4e77191da97db029aef383d)
+旧版mpv的用户可以使用一个第三方的临时禁用IME的脚本： [ime.lua](https://gist.github.com/verygoodlee/51a54415b4e77191da97db029aef383d)
 
 ## VO是什么
 
@@ -343,7 +347,11 @@ target-prim=bt.2020
 
 ## 字幕无法加载
 
-通常发生在ASS/SSA字幕上。  
+假定发生在SRT字幕上 :  
+1. 文本编码非 UTF-8。请编辑以重保存为UTF-8格式，或者在mpv中使用参数 `--sub-codepage=GB18030` （通常只对中文字幕有效）  
+2. 字幕内有实际的时间轴或其他格式错误
+
+假定发生在ASS/SSA字幕上 :   
 如果正确配置 `sub-auto=fuzzy` 且文件名合规的情况下，即使手动拖放字幕到窗口也无法加载，可能是字幕文件本身不合规。  
 1. 一种可能是文本编码非 UTF-8
 2. header不正确，并非以 `[Script Info]` （区分大小写） 为开头
