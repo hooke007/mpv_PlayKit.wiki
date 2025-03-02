@@ -82,7 +82,7 @@ fontconfig在win的体验比较糟糕不如原生的DirectWrite，不推荐使�
 | input_plus.lua | 快捷指令增强 | _脚本内_ | 部分功能重合 uosc |
 | playlist_osd.lua | 高级OSD播放列表 | _脚本内及设置文件_ | 部分功能重合 uosc |
 | save_global_props.lua | 保存并恢复属性值 | _脚本内及设置文件_ |
-| stats_plus.lua | 统计数据增强 | _脚本内_ | 完全冲突 stats{内部脚本} |
+| stats.lua | 统计数据（汉化） | _脚本内_ | 完全冲突 stats{内部脚本} |
 | thumbfast.lua | 缩略图引擎（新版） | _脚本内及设置文件_ |
 
 所有脚本均无预绑定的静态键位，查看 [input.conf](https://github.com/hooke007/MPV_lazy/blob/main/portable_config/input.conf)  的"LUA脚本"部分示例参考  
