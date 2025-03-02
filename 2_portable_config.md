@@ -109,6 +109,8 @@ playlist_osd.lua存在动态绑定键位，查看对应配置文件 [playlist_os
 ```
 console.conf
 osc.conf
+positioning.conf
+select.conf
 stats.conf
 ytdl_hook.conf
 ```
