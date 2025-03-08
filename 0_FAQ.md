@@ -271,34 +271,13 @@ target-colorspace-hint=yes
 >target-peak=1000 # 目标峰值亮度应以你的显示器实际为准
 >```
 
-在不同图形API下的操作略不同，继续参见下文：
-
-#### - vulkan的HDR直出
-
-在 mpv.conf 中使用以下的参数
-```ini
-gpu-context=winvk
-```
-理论上，它会自动在播放hdr片源时激活显示器hdr信号，在播放sdr时自动关闭。（可能存在sdr偏色的问题）
-
-#### - d3d11的HDR直出
-
-在 mpv.conf 中使用以下的参数
-```ini
-gpu-context=d3d11
-```
-此时，需要你在播放hdr片源时手动开启win10的hdr功能（默认快捷键 <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>），播放sdr片源时再手动关闭，比vulkan下麻烦但是大概率不存在偏色问题。
-
->全屏独占参数 `--d3d11-exclusive-fs=yes` 可能有效（假设原本无法触发hdr输出），也可能破坏渲染（假设原本已成功触发hdr输出）。  
->即如果一切正常就别加这参数添加不稳定因素，如果原本不正常就尝试该参数期待奇迹。
-
 #### - HDR直通
 
 直通（透传 passthrough）是指交给显示设备处理映射，尽可能减少与避免mpv的相关处理。  
 目前已知如果源的当前帧亮度高于设定的 `--target-peak` ，mpv会介入处理。
 
 >[!NOTE]
->因此，如果你使用了上述的 **（可选）** 步骤，应移除掉 `[HDR-direct]` 这个profile中的 `--target-peak` 参数
+>因此，如果你使用了上述的 **（可选）** 步骤，将 `[HDR-direct]` 这个profile中的 `--target-peak` 值设为最大即 10000
 
 ## 观看HDR时不做SDR转换（旧版）
 
@@ -310,16 +289,14 @@ _此方法仅凭回忆记录，未验证。_
 
 请先完整阅读 **“观看HDR时不做SDR转换”**（非旧版） 部分。  
 这只能在 `gpu-next` 下使用，在 mpv.conf 中使用以下的参数：  
-_仅演示vulkan版，如果使用d3d11，仍需手动开关，此操作参考前文的 **“d3d11的HDR直出”**_
 ```ini
 vo=gpu-next
-gpu-context=winvk
 target-colorspace-hint=yes
 
 ##以下参数建议放进profile中处理
 target-trc=pq
 target-prim=bt.2020
-target-peak=1000   # 由于内部限制，如不设置会自动为 203 （这极大压制了输出亮度），演示片类可能需要上调至 10000 来模拟透传
+target-peak=10000   # 由于内部限制，如不设置会自动为 203 （这极大压制了输出亮度）
 ```
 
 ## SDR实时转HDR直出
@@ -330,7 +307,6 @@ target-peak=1000   # 由于内部限制，如不设置会自动为 203 （这极
 
 请先完整阅读 **“观看HDR时不做SDR转换”** 部分。  
 这只能在 `gpu-next` 下使用，在 mpv.conf 中使用以下的参数：  
-（仅演示vulkan版，如果使用d3d11，仍需手动开关，此操作参考前文的 **“d3d11的HDR直出”**）
 ```ini
 vo=gpu-next
 gpu-context=winvk
