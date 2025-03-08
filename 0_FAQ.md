@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20250220
+ver.20250308
 
 >如无特别说明，以下的每个问答都是基于Windows单平台的情况。
 
@@ -255,7 +255,10 @@ _但是 gpu-next 存在大量功能差异，参见 [#39](https://github.com/hook
 
 ## 观看HDR时不做SDR转换
 
-当前只推荐在 `gpu-next` 下使用，至少在 mpv.conf 中使用以下的参数
+当前只推荐在 `gpu-next` 下使用。  
+先启用系统HDR（默认快捷键 <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>），然后打开mpv，加载hdr视频。  
+
+至少在 mpv.conf 中使用以下的参数
 ```ini
 vo=gpu-next
 target-colorspace-hint=yes
