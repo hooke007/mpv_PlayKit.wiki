@@ -107,6 +107,7 @@ playlist_osd.lua存在动态绑定键位，查看对应配置文件 [playlist_os
 
 以下为mpv内置脚本所使用的设置文件：
 ```
+commands.conf
 console.conf
 osc.conf
 positioning.conf
