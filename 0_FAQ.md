@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20250308
+ver.20250405
 
 >如无特别说明，以下的每个问答都是基于Windows单平台的情况。
 
@@ -34,11 +34,11 @@ demuxer-max-back-bytes = 1048MiB   # 也可以给个较高的前缓存量防止m
 >但是有代理实现（注意：`umpv`的实现需要占用`--input-ipc-server`功能，这与其它使用该参数的脚本冲突。）  
 >Linux用户：使用官方的 [umpv](https://github.com/mpv-player/mpv/blob/master/TOOLS/umpv)；
 >
->Windows用户：  
->下载仓库 `/installer` 目录的 `umpv-install.bat` `umpv-uninstall.bat`（放置到`mpv.exe`旁）  
+>Windows用户（懒人包用户直接跳到第二步）：  
+>1.下载仓库 `/installer` 目录的 `umpv-install.bat` `umpv-uninstall.bat`（放置到`mpv-install.bat`旁）  
 >下载[umpv_onefile](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones)，解压其中的 `umpv.exe` 放置到`mpv.exe`旁  
 >下载仓库主目录的 `umpv.conf` 放置到`mpv.exe`旁  
->以管理员模式运行`umpv-install.bat`即把此模式设为默认。  
+>2.以管理员模式运行`umpv-install.bat`即把此模式设为默认。  
 >如需兼容其它也使用`--input-ipc-server`的脚本或程序，可修改`umpv.conf`内的启动参数  
 
 其它方式见关联讨论：[《（伪）单实例模式》](https://github.com/hooke007/MPV_lazy/discussions/543)
