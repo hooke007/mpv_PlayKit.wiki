@@ -101,7 +101,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的正式版本 0.6.4**  
+**对应的正式版本 0.6.5**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -1117,10 +1117,6 @@ STAB_HQ(input=?, vs_t=?)
 > 所需依赖： [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
-UAI_NV_DML(input=?, clamp=False, model_pth="", gpu=0, gpu_t=2, vs_t=?)
-```
-```python
-# 开发版
 UAI_NV_DML(input=?, clamp=False, model_pth="", fp16_mdl=True, fp16_qnt=True, gpu=0, gpu_t=2, vs_t=?)
 ```
 
@@ -1130,8 +1126,8 @@ UAI_NV_DML(input=?, clamp=False, model_pth="", fp16_mdl=True, fp16_qnt=True, gpu
 |:---|:---|:---|
 | <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
 | <kbd>model_pth</kbd> | 字符串 | 模型路径 |
-| （开发版）<kbd>fp16_mdl</kbd> | `True`\|`False` | 模型是否为fp16 |
-| （开发版）<kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用fp16量化 |
+| <kbd>fp16_mdl</kbd> | `True`\|`False` | 模型是否为fp16 |
+| <kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用fp16量化 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 
