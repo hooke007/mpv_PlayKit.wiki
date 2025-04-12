@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20250405
+ver.20250412
 
 >如无特别说明，以下的每个问答都是基于Windows单平台的情况。
 
@@ -210,6 +210,10 @@ _如果你想使用原版mpv（建议直接使用它自带的mpv即原版）_
 
 _也可以从控制台<kbd>`</kbd>查看是否存在报错_
 
+## windows11 24H2 未知卡顿
+
+可能的表现为部分视频画面突然静止，声音正常播放（数秒后画面可能加速恢复播放，直至与音频对齐。）  
+原因尚未确认 [问题1](https://github.com/shinchiro/mpv-winbuild-cmake/issues/705) [问题2](https://github.com/mpv-player/mpv/issues/15196) ，解决方式也不完全一致。（尝试使用软解或 [MPO-GPU-FIX](https://github.com/RedDot-3ND7355/MPO-GPU-FIX)）
 
 ## 启用全局 G-sync 卡顿
 
