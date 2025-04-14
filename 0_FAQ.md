@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20250412
+ver.20250414
 
 >如无特别说明，以下的每个问答都是基于Windows单平台的情况。
 
@@ -76,6 +76,10 @@ mpv-lazy 当前使用uosc作为第三方的界面，详见 [#186](https://github
 不幸的是部分OSC类脚本通常依赖此属性进行缩放适配。因此你可以重新启用此选项以获得最佳缩放率。  
 
 当前懒人包使用uosc脚本作为界面，其自带的脚本选项 `ui-scale` 额外独立进行缩放控制（编辑 script-opts.conf ）。
+
+## 无法将外部文件或地址拖放到mpv窗口进行播放
+
+不要以管理员模式启动mpv；检查是否设置文件中意外禁用了 [`--drag-and-drop`](https://mpv.io/manual/master/#options-drag-and-drop)
 
 ## 快捷键无效
 
