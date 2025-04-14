@@ -221,7 +221,7 @@ _也可以从控制台<kbd>`</kbd>查看是否存在报错_
 ## windows11 24H2 未知卡顿
 
 目前已知的共同点似乎只有win11 24H2 & d3d11 api这两方面，可能的表现为部分视频画面突然静止，声音正常播放（数秒后画面可能加速恢复播放，直至与音频对齐。）  
-原因尚未确认 [问题1](https://github.com/shinchiro/mpv-winbuild-cmake/issues/705) [问题2](https://github.com/mpv-player/mpv/issues/15196) ，解决方式也不完全一致。（尝试使用 软解 或 `--gpu-context=winvk` 或 [MPO-GPU-FIX](https://github.com/RedDot-3ND7355/MPO-GPU-FIX)）
+原因尚未确认 [问题1](https://github.com/shinchiro/mpv-winbuild-cmake/issues/705) [问题2](https://github.com/mpv-player/mpv/issues/15196) ，解决方式也不完全一致。（尝试使用 软解 或 `--gpu-context=winvk` 或 [mpo_disable（英伟达提供））](https://nvidia.custhelp.com/app/answers/detail/a_id/5157/~/after-updating-to-nvidia-game-ready-driver-461.09-or-newer%2C-some-desktop-apps) 或 [MPO-GPU-FIX](https://github.com/RedDot-3ND7355/MPO-GPU-FIX)）
 
 ## 启用全局 G-sync 卡顿
 
