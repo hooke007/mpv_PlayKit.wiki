@@ -119,7 +119,8 @@ mpv的初始快捷键 <kbd>左键</kbd><kbd>右键</kbd> 或 原始osc时间轴�
 `--vo=gpu`是当下几乎完美的选择，`gpu-next`的定位是继任者但尚未完善。  
 gpu-next 新增了很多功能（例如杜比视界的基本播放），一些gpu原有的功能表现也不完全一致，参见 [#39](https://github.com/hooke007/MPV_lazy/discussions/39)
 
-_以下内容除非特别注明，都默认是在描述--vo=gpu下的特性。_
+>[!IMPORTANT]
+>_以下内容除非特别注明，都默认是在描述--vo=gpu下的特性。_
 
 ## 软硬解的选择
 
