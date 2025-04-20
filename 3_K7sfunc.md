@@ -10,7 +10,7 @@
 
 - 可用模块
 
-大致分为五个组：“格式控制” “超分”(SR) “运动补偿”(MEMC) “降噪”(NR) “其它”(ETC)。  
+大致分为六个组：“格式控制” “超分”(SR) “运动补偿”(MEMC) “去块降噪”(DBLK&NR) “其它”(ETC) “混合”(MIX)。  
 每组可用的具体模块说明跳转后方的 👉 [**详细介绍**](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc#2-%E6%A8%A1%E5%9D%97%E8%AF%B4%E6%98%8E)。
 
 ## 1. 使用引导
@@ -101,7 +101,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的正式版本 0.6.5**  
+**对应的正式版本 0.6.5 （开发版本 0.7.5 ）**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -111,58 +111,9 @@ step03.set_output()                                                        # 行
 - **各模块的参数 `input` 都是必填项**，它的值是由你定义的待处理的片段，其它见各自的介绍。示例即默认值。  
 _各模块的末尾参数 `vs_t` 是特殊项，表示该模块使用的vs线程数量（如无特殊需求就不要设置它），其值通常默认自动处理且最大不超过16，你可以手动指定到其它的固定值。_
 
-如需启用全部功能需要下载外部依赖。只需要指定模块的则只下载模块对应的依赖即可。（注意依赖链接的说明里可能会进一步要求你安装更多前置/附属依赖）
+对大部分模块来说，使用它们的前提是都需要下载模块对应的依赖脚本/插件/其它组件。（注意依赖链接的说明里可能会进一步要求你安装更多前置/附属依赖）
 
-<details>
-<summary>全部依赖汇总 展开查看</summary>
 
-py-scripts  
-[mvsfunc(legcy)](https://github.com/hooke007/mvsfunc-obs)  
-[nnedi3_resample](https://vsdb.top/plugins/nnedi3_resample)  
-[qtgmc](https://github.com/hooke007/MPV_lazy/blob/main/qtgmc.py)
-
-pip3-pkgs  
-`numpy` `onnx` `vstools` `vsdenoise` `vsexprtools` `vsrgtools`
-
-vs-plugins  
-[Anime4KCPP](https://vsdb.top/plugins/anime4kcpp)  
-[akarin](https://vsdb.top/plugins/akarin)  
-[BilateralGPU_RTC](https://vsdb.top/plugins/bilateralgpu_rtc)  
-[BM3D](https://vsdb.top/plugins/bm3d)  
-[BM3DCUDA_RTC](https://vsdb.top/plugins/bm3dcuda_rtc)  
-[Bwdif](https://vsdb.top/plugins/bwdif)  
-[dfttest2](https://github.com/AmusementClub/vs-dfttest2)  
-[DualSynth-madVR](https://github.com/Jaded-Encoding-Thaumaturgy/DualSynth-madVR)  
-[EEDI2CUDA](https://github.com/hooke007/VapourSynth-EEDI2CUDA)  
-[EEDI3](https://vsdb.top/plugins/eedi3m)  
-[FFT3DFilter](https://vsdb.top/plugins/fft3dfilter)  
-[fmtconv](https://vsdb.top/plugins/fmtc)  
-[KNLMeansCL](https://vsdb.top/plugins/knlm)  
-[Miscellaneous_Filters](https://vsdb.top/plugins/misc)  
-[MVTools](https://vsdb.top/plugins/mv)  
-[Neo_f3kdb](https://vsdb.top/plugins/neo_f3kdb)  
-[Neo_FFT3D](https://vsdb.top/plugins/neo_fft3d)  
-[NNEDI3CL](https://vsdb.top/plugins/nnedi3cl)  
-[RemoveGrain](https://vsdb.top/plugins/rgvs)  
-[RIFE(fork)](https://github.com/styler00dollar/VapourSynth-RIFE-ncnn-Vulkan)  
-[TDeintMod](https://vsdb.top/plugins/tdm)  
-[TemporalSoften2](https://vsdb.top/plugins/focus2)  
-[TIVTC](https://vsdb.top/plugins/tivtc)  
-[SVPflow1](https://github.com/hooke007/MPV_lazy/discussions/114)  
-[SVPflow2](https://github.com/hooke007/MPV_lazy/discussions/114)  
-[VIVTC](https://vsdb.top/plugins/vivtc)  
-[VMAF](https://vsdb.top/plugins/vmaf)  
-[vs-nlm-cuda](https://github.com/AmusementClub/vs-nlm-cuda)  
-[vs-nlm-ispc](https://github.com/AmusementClub/vs-nlm-ispc)  
-[vsmlrt](https://github.com/AmusementClub/vs-mlrt)  
-[Yadifmod](https://vsdb.top/plugins/yadifmod)  
-[znedi3](https://vsdb.top/plugins/znedi3)  
-
-addones  
-[libfftw3f-3.dll](http://fftw.org/install/windows.html)  
-[madVR(beta/test)](https://www.videohelp.com/software/madVR)  
-
-</details>
 
 ## 格式控制
 
@@ -320,7 +271,7 @@ CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, sharp_lv=1.0, gpu=0, gpu_t=2, st_eng=Fa
 
 ### EDI_US_STD
 
-> 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [mvsfunc(legcy)](https://github.com/hooke007/mvsfunc-obs) + [nnedi3_resample](https://vsdb.top/plugins/nnedi3_resample) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [znedi3](https://vsdb.top/plugins/znedi3)
+> 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [mvsfunc(legcy)](https://github.com/hooke007/K7sfunc/tree/main/vs-scripts) + [nnedi3_resample](https://github.com/hooke007/K7sfunc/tree/main/vs-scripts) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [znedi3](https://vsdb.top/plugins/znedi3)
 
 ```python
 EDI_US_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
@@ -561,20 +512,20 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 
 ***
 
-### RIFE_NV
+### RIFE_DML
+
+（开发版）
 
 > 所需依赖：  
 > （必要）  
 > pip3: `numpy` `onnx`  
-> plugins:  [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)  
-> （可选）  
-> plugins: [akarin](https://vsdb.top/plugins/akarin)
+> plugins: [akarin](https://vsdb.top/plugins/akarin) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-RIFE_NV(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+RIFE_DML(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, vs_t=?)
 ```
 
-用 rife v4+ 补帧至固定整数倍。
+用 rife v4+ 补帧至固定数倍。
 
 ||||
 |:---|:---|:---|
@@ -583,12 +534,49 @@ RIFE_NV(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.9
 | <kbd>ext_proc</kbd> | `True`\|`False` | 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎） |
 | <kbd>t_tta</kbd> | `True`\|`False` | 是否使用ensemble版模型 |
 | <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
-| <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点） |
+| <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点，但此时不适用VFR，因为会产生音画偏移） |
 | <kbd>fps_den</kbd> | 整数 ||
 | <kbd>sc_mode</kbd> | `0`\|`1`\|`2` | 场景切换检测的模式， `0` 为禁用 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
-| <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（QVGA→DCI4K） |
+
+性能需求 —— 模型4.26heavy > 4.26 > 2.25lite > 4.6 ，ensemble版模型 > 常规版 ；禁用 <kbd>ext_proc</kbd> 速度可能会更快。4.25 4.26系列 没有ensemble版模型
+
+
+***
+
+### RIFE_NV
+
+> 所需依赖：  
+> （必要）  
+> pip3: `numpy` `onnx`  
+> scripts: （开发版）[vsmlrt(fork)](https://github.com/hooke007/K7sfunc/tree/main/vs-scripts)  
+> plugins: [akarin](https://vsdb.top/plugins/akarin) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+
+```python
+RIFE_NV(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+```
+```python
+##（开发版）
+RIFE_NV(input=?, lt_d2k=False, model=46, int8_qnt=False, ext_proc=True, t_tta=False, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+```
+
+用 rife v4+ 补帧至固定数倍。
+
+||||
+|:---|:---|:---|
+| <kbd>lt_d2k</kbd> | `True`\|`False` | 是否对超过DCI2K分辨率的源进行补帧 |
+| <kbd>model</kbd> | `46`\|`4251`\|`426`\|`4262` | 使用的模型，分别对应 4.6 4.25lite 4.26 4.26heavy |
+| （开发版）<kbd>int8_qnt</kbd> | `True`\|`False` | 是否混合int8量化加速（速度提升的有限，同时质量退化严重） |
+| <kbd>ext_proc</kbd> | `True`\|`False` | 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎） |
+| <kbd>t_tta</kbd> | `True`\|`False` | 是否使用ensemble版模型 |
+| <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
+| <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点，但此时不适用VFR，因为会产生音画偏移） |
+| <kbd>fps_den</kbd> | 整数 ||
+| <kbd>sc_mode</kbd> | `0`\|`1`\|`2` | 场景切换检测的模式， `0` 为禁用 |
+| <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
+| <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
+| <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（384x384→DCI4K） |
 | <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
 性能需求 —— 模型4.26heavy > 4.26 > 2.25lite > 4.6 ，ensemble版模型 > 常规版 ；禁用 <kbd>ext_proc</kbd> 速度可能会更快。4.25 4.26系列 没有ensemble版模型
@@ -686,7 +674,36 @@ SVP_PRO(input=?, fps_in=23.976, fps_num=2, fps_den=1, abs=False, cpu=0, nvof=Fal
 
 ***
 
-## 降噪
+## 去块降噪
+
+***
+
+### DPIR_DBLK_NV
+
+> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+
+```python
+DPIR_DBLK_NV(input=?, lt_hd=False, model=2, nr_lv=50.0, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+```
+
+用 DPIR2021 算法去块。
+
+||||
+|:---|:---|:---|
+| <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
+| <kbd>model</kbd> | `2`\|`3` | 使用的模型，分别对应 drunet_deblocking_grayscale drunet_deblocking_color |
+| <kbd>nr_lv</kbd> | 浮点 | 去块强度 |
+| <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
+| <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
+| <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K） |
+| <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
+
+在禁用 <kbd>lt_hd</kbd> 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。  
+如需制约或节约显存占用，应优先启用静态引擎，其次限制 <kbd>ws_size</kbd> 的值。
+
+>[!NOTE]
+>使用 vsNV 包的用户：此功能所需的所有模型均不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_0.dpir-models.7z`  
+>解压相关文件到指定路径中，示例 `.../mpv-lazy/vs-plugins/models/dpir/drunet_deblocking_color.onnx`
 
 ***
 
@@ -983,14 +1000,11 @@ DEINT_STD(input=?, ref_m=1, tff=True, gpu=-1, deint_m=1, vs_t=?)
 
 > 所需依赖：  
 > （必要）  
-> py-scripts: [qtgmc](https://github.com/hooke007/MPV_lazy/blob/main/qtgmc.py)  
-> plugins: [znedi3](https://vsdb.top/plugins/znedi3) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [EEDI3](https://vsdb.top/plugins/eedi3m) + [FFT3DFilter](https://vsdb.top/plugins/fft3dfilter) + [TemporalSoften2](https://vsdb.top/plugins/focus2) + [libfftw3f-3.dll](http://fftw.org/install/windows.html) + [MVTools](https://vsdb.top/plugins/mv) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc)  
-> （可选）  
-> pip3: `vstools` `vsdenoise` `vsexprtools` `vsrgtools`  
-> plugins: [Bwdif](https://vsdb.top/plugins/bwdif) + [fmtconv](https://vsdb.top/plugins/fmtc) + [BM3D](https://vsdb.top/plugins/bm3d) + [RemoveGrain](https://vsdb.top/plugins/rgvs) + [KNLMeansCL](https://vsdb.top/plugins/knlm) + [dfttest2](https://github.com/AmusementClub/vs-dfttest2)
+> py-scripts: [qtgmc](https://github.com/hooke007/K7sfunc/blob/main/vs-scripts)  
+> plugins: [znedi3](https://vsdb.top/plugins/znedi3) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [EEDI3](https://vsdb.top/plugins/eedi3m) + [FFT3DFilter](https://vsdb.top/plugins/fft3dfilter) + [TemporalSoften2](https://vsdb.top/plugins/focus2) + [libfftw3f-3.dll](http://fftw.org/install/windows.html) + [MVTools](https://vsdb.top/plugins/mv) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [RemoveGrain](https://vsdb.top/plugins/rgvs) + [KNLMeansCL](https://vsdb.top/plugins/knlm) + [dfttest2](https://github.com/AmusementClub/vs-dfttest2)
 
 ```python
-DEINT_EX(input=?, fps_in=23.976, obs=True, deint_lv=6, src_type=0, deint_den=1, tff=0, cpu=True, gpu=-1, vs_t=?)
+DEINT_EX(input=?, fps_in=23.976, deint_lv=6, src_type=0, deint_den=1, tff=0, cpu=True, gpu=-1, vs_t=?)
 ```
 
 终极反交错。
@@ -998,42 +1012,12 @@ DEINT_EX(input=?, fps_in=23.976, obs=True, deint_lv=6, src_type=0, deint_den=1, 
 ||||
 |:---|:---|:---|
 | <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
-| <kbd>obs</kbd> | `True`\|`False` | 是否使用旧版实现（只需要必要级的依赖即可运行） |
 | <kbd>deint_lv</kbd> | `1`\|`2`\|`3`\|`4`\|`5`\|`6`\|`7`\|`8`\|`9`\|`10`\|`11` | 质量等级 |
 | <kbd>src_type</kbd> | `0`\|`1`\|`2`\|`3` | 源类型，分别对应： interlaced( `0` ) general-progressive( `1` ) badly-deinterlaced( `2` 或 `3` ) |
 | <kbd>deint_den</kbd> | `1`\|`2` | 输出帧率处理（当 <kbd>src_type</kbd> 为 `0` 时会先倍帧预处理），当为 `2` 时减半 |
 | <kbd>tff</kbd> | `0`\|`1`\|`2` | 场序，分别对应： 自动检测 顶场优先 底场优先 |
 | <kbd>cpu</kbd> | `True`\|`False` | 是否仅使用CPU |
 | <kbd>gpu</kbd> | `-1`\|`0`\|`1`\|`2` | 使用的显卡序号， `-1` 为自动， `0` 为排序一号 |
-
-***
-
-### DPIR_DBLK_NV
-
-> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
-
-```python
-DPIR_DBLK_NV(input=?, lt_hd=False, model=2, nr_lv=50.0, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
-```
-
-用 DPIR2021 算法去块。
-
-||||
-|:---|:---|:---|
-| <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
-| <kbd>model</kbd> | `2`\|`3` | 使用的模型，分别对应 drunet_deblocking_grayscale drunet_deblocking_color |
-| <kbd>nr_lv</kbd> | 浮点 | 去块强度 |
-| <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
-| <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
-| <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（64²→DCI2K） |
-| <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
-
-在禁用 <kbd>lt_hd</kbd> 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。  
-如需制约或节约显存占用，应优先启用静态引擎，其次限制 <kbd>ws_size</kbd> 的值。
-
->[!NOTE]
->使用 vsNV 包的用户：此功能所需的所有模型均不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_0.dpir-models.7z`  
->解压相关文件到指定路径中，示例 `.../mpv-lazy/vs-plugins/models/dpir/drunet_deblocking_color.onnx`
 
 ***
 
@@ -1112,6 +1096,10 @@ STAB_HQ(input=?, vs_t=?)
 
 ***
 
+## 混合
+
+***
+
 ### UAI_DML
 
 > 所需依赖： [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
@@ -1127,7 +1115,7 @@ UAI_NV_DML(input=?, clamp=False, model_pth="", fp16_mdl=True, fp16_qnt=True, gpu
 | <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
 | <kbd>model_pth</kbd> | 字符串 | 模型路径 |
 | <kbd>fp16_mdl</kbd> | `True`\|`False` | 模型是否为fp16 |
-| <kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用fp16量化 |
+| <kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用混合fp16量化以提速 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 
@@ -1142,10 +1130,16 @@ UAI_NV_DML(input=?, clamp=False, model_pth="", fp16_mdl=True, fp16_qnt=True, gpu
 
 ### UAI_NV_TRT
 
-> 所需依赖： [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
+> 所需依赖：  
+> scripts: （开发版）[vsmlrt(fork)](https://github.com/hooke007/K7sfunc/tree/main/vs-scripts)  
+> plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
 UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp16=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
+```
+```python
+##（开发版）
+UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], int8_qnt=False, fp16_qnt=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
 ```
 
 使用自定义的ONNX模型（仅支持放大类）
@@ -1157,6 +1151,9 @@ UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp1
 | <kbd>opt_lv</kbd> | `0`\|`1`\|`2`\|`3`\|`4`\|`5` | 构建优化等级。等级越低引擎的生成越快，但可能需要占用更多的性能开销。等级过高可能无法正常生成引擎 |
 | <kbd>cuda_opt</kbd> | 整数组（仅限0或1） | 是否启用Cuda的相关优化，例如 `[1, 1, 1]` 即对应全部启用 cuda_graph cudnn cublas 。如果要加速引擎生成，则应全部禁用 |
 | <kbd>fp16</kbd> | `True`\|`False` | 是否使用半精度浮点 |
+| （开发版已移除此参数）<kbd>fp16</kbd> | | |
+| （开发版）<kbd>int8_qnt</kbd> | `True`\|`False` | 是否混合int8量化以提速（不同架构的模型提速表现不一，但总体都有明显的质量退化） |
+| （开发版）<kbd>fp16_qnt</kbd> | `True`\|`False` | 是否混合fp16量化以提速 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 | <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（ 64x64 → <kbd>res_max</kbd> 的值） |
