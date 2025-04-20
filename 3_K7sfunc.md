@@ -314,7 +314,7 @@ CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, sharp_lv=1.0, gpu=0, gpu_t=2, st_eng=Fa
 
 >[!NOTE]
 >使用 vsNV 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_0_7.cugan-models.7z`  
->解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/models/cugan/pro-conservative-up2x.onnx`
+>解压相关文件到指定路径中，示例 `.../mpv-lazy/vs-plugins/models/cugan/pro-conservative-up2x.onnx`
 
 ***
 
@@ -400,7 +400,7 @@ NGU_HQ(input=?, vs_t=?)
 
 >[!NOTE]
 >使用 vsAMD/vsNV 包的用户：此功能所需的madVR组件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_4_3.mad.b204.7z`  
->解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/madVR/madVR64.ax`
+>解压相关文件到指定路径中，示例 `.../mpv-lazy/vs-plugins/madVR/madVR64.ax`
 
 ***
 
@@ -424,7 +424,7 @@ WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, vs_t=?)
 
 >[!NOTE]
 >使用 vsAMD/vsNV 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_1.waifu-models.7z`  
->解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/models/waifu2x/upconv_7_anime_style_art_rgb/noise0_scale2.0x_model.onnx`
+>解压相关文件到指定路径中，示例 `.../mpv-lazy/vs-plugins/models/waifu2x/upconv_7_anime_style_art_rgb/noise0_scale2.0x_model.onnx`
 
 ***
 
@@ -452,7 +452,7 @@ WAIFU_NV(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, st_eng=False, w
 
 >[!NOTE]
 >使用 vsNV 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_1.waifu-models.7z`  
->解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/models/waifu2x/upconv_7_anime_style_art_rgb/noise0_scale2.0x_model.onnx`
+>解压相关文件到指定路径中，示例 `.../mpv-lazy/vs-plugins/models/waifu2x/upconv_7_anime_style_art_rgb/noise0_scale2.0x_model.onnx`
 
 ***
 
@@ -811,7 +811,7 @@ DPIR_NR_NV(input=?, lt_hd=False, model=0, nr_lv=5.0, gpu=0, gpu_t=2, st_eng=Fals
 
 >[!NOTE]
 >使用 vsNV 包的用户：此功能所需的所有模型均不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_0.dpir-models.7z`  
->解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/models/dpir/drunet_color.onnx`
+>解压相关文件到指定路径中，示例 `.../mpv-lazy/vs-plugins/models/dpir/drunet_color.onnx`
 
 
 ***
@@ -1033,7 +1033,7 @@ DPIR_DBLK_NV(input=?, lt_hd=False, model=2, nr_lv=50.0, gpu=0, gpu_t=2, st_eng=F
 
 >[!NOTE]
 >使用 vsNV 包的用户：此功能所需的所有模型均不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_0.dpir-models.7z`  
->解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/models/dpir/drunet_deblocking_color.onnx`
+>解压相关文件到指定路径中，示例 `.../mpv-lazy/vs-plugins/models/dpir/drunet_deblocking_color.onnx`
 
 ***
 
@@ -1134,7 +1134,7 @@ UAI_NV_DML(input=?, clamp=False, model_pth="", fp16_mdl=True, fp16_qnt=True, gpu
 <kbd>model_pth</kbd> 所用的模型仅支持部分onnx格式，可在下方链接中找到个人收集的兼容的第三方模型。  
 既支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`  
 也支持读取外部绝对路径，示例 `r"X:/xxx/yourmodel.onnx"`  
-如果你使用的是 mpv-lazy ，则内建模型的目录为 `.../mpv-lazy/vapoursynth64/plugins/models/` ，请将要使用的模型放置于此路径下。
+如果你使用的是 mpv-lazy ，则内建模型的目录为 `.../mpv-lazy/vs-plugins/models/` ，请将要使用的模型放置于此路径下。
 
 👉[**外部及历史模型备份**](https://github.com/hooke007/dotfiles/releases/tag/onnx_models) 
 
@@ -1167,7 +1167,7 @@ UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp1
 <kbd>model_pth</kbd> 所用的模型仅支持部分onnx格式，可在下方链接中找到个人收集的兼容的第三方模型。  
 既支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`  
 也支持读取外部绝对路径，示例 `r"X:/xxx/yourmodel.onnx"`  
-如果你使用的是 mpv-lazy ，则内建模型的目录为 `.../mpv-lazy/vapoursynth64/plugins/models/` ，请将要使用的模型放置于此路径下。
+如果你使用的是 mpv-lazy ，则内建模型的目录为 `.../mpv-lazy/vs-plugins/models/` ，请将要使用的模型放置于此路径下。
 
 >[!IMPORTANT]
 >如果使用动态引擎，则必须指定 <kbd>res_opt</kbd> 和 <kbd>res_max</kbd> ，如使用静态引擎则不填。
@@ -1206,6 +1206,6 @@ UVR_MAD(input=?, ngu=0, ngu_q=1, rca_lv=0, rca_q=1, vs_t=?)
 
 >[!NOTE]
 >使用 vsAMD/vsNV 包的用户：此功能所需的madVR组件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_4_3.mad.b204.7z`  
->解压相关文件到指定路径中，示例 `.../mpv-lazy/vapoursynth64/plugins/madVR/madVR64.ax`
+>解压相关文件到指定路径中，示例 `.../mpv-lazy/vs-plugins/madVR/madVR64.ax`
 
 ***
