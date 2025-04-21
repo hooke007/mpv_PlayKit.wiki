@@ -101,7 +101,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的正式版本 0.6.5 （开发版本 0.7.5 ）**  
+**对应的正式版本 0.6.5 （开发版本 0.7.8 ）**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -522,7 +522,7 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 > plugins: [akarin](https://vsdb.top/plugins/akarin) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-RIFE_DML(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, vs_t=?)
+RIFE_DML(input=?, lt_d2k=False, model=46, turbo=True, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, vs_t=?)
 ```
 
 用 rife v4+ 补帧至固定数倍。
@@ -531,8 +531,7 @@ RIFE_DML(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.
 |:---|:---|:---|
 | <kbd>lt_d2k</kbd> | `True`\|`False` | 是否对超过DCI2K分辨率的源进行补帧 |
 | <kbd>model</kbd> | `46`\|`4251`\|`426`\|`4262` | 使用的模型，分别对应 4.6 4.25lite 4.26 4.26heavy |
-| <kbd>ext_proc</kbd> | `True`\|`False` | 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎） |
-| <kbd>t_tta</kbd> | `True`\|`False` | 是否使用ensemble版模型 |
+| <kbd>turbo</kbd> | `True`\|`False` | 是否使用内部提速技巧 |
 | <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
 | <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点，但此时不适用VFR，因为会产生音画偏移） |
 | <kbd>fps_den</kbd> | 整数 ||
@@ -540,8 +539,7 @@ RIFE_DML(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 
-性能需求 —— 模型4.26heavy > 4.26 > 2.25lite > 4.6 ，ensemble版模型 > 常规版 ；禁用 <kbd>ext_proc</kbd> 速度可能会更快。4.25 4.26系列 没有ensemble版模型
-
+性能需求 —— 模型4.26heavy > 4.26 > 2.25lite > 4.6
 
 ***
 
@@ -558,7 +556,7 @@ RIFE_NV(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.9
 ```
 ```python
 ##（开发版）
-RIFE_NV(input=?, lt_d2k=False, model=46, int8_qnt=False, ext_proc=True, t_tta=False, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+RIFE_NV(input=?, lt_d2k=False, model=46, int8_qnt=False, turbo=True, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
 ```
 
 用 rife v4+ 补帧至固定数倍。
@@ -568,8 +566,11 @@ RIFE_NV(input=?, lt_d2k=False, model=46, int8_qnt=False, ext_proc=True, t_tta=Fa
 | <kbd>lt_d2k</kbd> | `True`\|`False` | 是否对超过DCI2K分辨率的源进行补帧 |
 | <kbd>model</kbd> | `46`\|`4251`\|`426`\|`4262` | 使用的模型，分别对应 4.6 4.25lite 4.26 4.26heavy |
 | （开发版）<kbd>int8_qnt</kbd> | `True`\|`False` | 是否混合int8量化加速（速度提升的有限，同时质量退化严重） |
+| （开发版）<kbd>turbo</kbd> | `True`\|`False` | 是否使用内部提速技巧 |
 | <kbd>ext_proc</kbd> | `True`\|`False` | 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎） |
+| （开发版已移除此参数）<kbd>ext_proc</kbd> |  |  |  |
 | <kbd>t_tta</kbd> | `True`\|`False` | 是否使用ensemble版模型 |
+| （开发版已移除此参数）<kbd>t_tta</kbd> |  |  |
 | <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
 | <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点，但此时不适用VFR，因为会产生音画偏移） |
 | <kbd>fps_den</kbd> | 整数 ||
@@ -1102,10 +1103,16 @@ STAB_HQ(input=?, vs_t=?)
 
 ### UAI_DML
 
-> 所需依赖： [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
+> 所需依赖：  
+> pip3: `onnx`（开发版）  
+> plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
 UAI_NV_DML(input=?, clamp=False, model_pth="", fp16_mdl=True, fp16_qnt=True, gpu=0, gpu_t=2, vs_t=?)
+```
+```python
+# 开发版
+UAI_NV_DML(input=?, clamp=False, model_pth="", fp16_qnt=True, gpu=0, gpu_t=2, vs_t=?)
 ```
 
 基于dx12显卡加速的使用自定义的ONNX模型（仅支持放大类）
@@ -1115,6 +1122,7 @@ UAI_NV_DML(input=?, clamp=False, model_pth="", fp16_mdl=True, fp16_qnt=True, gpu
 | <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
 | <kbd>model_pth</kbd> | 字符串 | 模型路径 |
 | <kbd>fp16_mdl</kbd> | `True`\|`False` | 模型是否为fp16 |
+| （开发版已移除此参数）<kbd>fp16_mdl</kbd> |  |  |
 | <kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用混合fp16量化以提速 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
