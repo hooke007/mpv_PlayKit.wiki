@@ -1135,6 +1135,38 @@ UAI_NV_DML(input=?, clamp=False, model_pth="", fp16_qnt=True, gpu=0, gpu_t=2, vs
 
 ***
 
+### UAI_MIGX
+
+（开发版可用）
+
+> 所需依赖：  
+> pip3: `onnx`  
+> plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
+
+```python
+UAI_MIGX(input=?, clamp=False, model_pth="", fp16_qnt=True, exh_tune=False, gpu=0, gpu_t=2, vs_t=?)
+```
+
+基于RDNA显卡加速的使用自定义的ONNX模型（仅支持放大类）
+
+||||
+|:---|:---|:---|
+| <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
+| <kbd>model_pth</kbd> | 字符串 | 模型路径 |
+| <kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用混合fp16量化以提速 |
+| <kbd>exh_tune</kbd> | `True`\|`False` | 穷举优化法 |
+| <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
+| <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
+
+<kbd>model_pth</kbd> 所用的模型仅支持部分onnx格式，可在下方链接中找到个人收集的兼容的第三方模型。  
+既支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`  
+也支持读取外部绝对路径，示例 `r"X:/xxx/yourmodel.onnx"`  
+如果你使用的是 mpv-lazy ，则内建模型的目录为 `.../mpv-lazy/vs-plugins/models/` ，请将要使用的模型放置于此路径下。
+
+👉[**外部及历史模型备份**](https://github.com/hooke007/dotfiles/releases/tag/onnx_models) 
+
+***
+
 ### UAI_NV_TRT
 
 > 所需依赖：  
@@ -1160,7 +1192,7 @@ UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], int
 | <kbd>fp16</kbd> | `True`\|`False` | 是否使用半精度浮点 |
 | （开发版已移除）<kbd>fp16</kbd> | | |
 | （开发版）<kbd>int8_qnt</kbd> | `True`\|`False` | 是否混合int8量化以提速（不同架构的模型提速表现不一，但总体都有明显的质量退化） |
-| （开发版）<kbd>fp16_qnt</kbd> | `True`\|`False` | 是否混合fp16量化以提速 |
+| （开发版）<kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用混合fp16量化以提速 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 | <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（ 384x384 → <kbd>res_max</kbd> 的值） |
