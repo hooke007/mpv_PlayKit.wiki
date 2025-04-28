@@ -75,7 +75,7 @@ fontconfig在win的体验比较糟糕不如原生的DirectWrite，不推荐使�
 | --- | --- | --- | --- |
 | uosc（组） | OSC界面 多功能版 | [#186](https://github.com/hooke007/MPV_lazy/discussions/186) | 完全冲突 osc{内部脚本}<br>部分功能重合 input_plus ; playlist_osd ; contextmenu_plus |
 | |
-| auto_load_fonts.js | fontconfig | [#189](https://github.com/hooke007/MPV_lazy/discussions/189) |
+| auto_load_fonts.js | fontconfig | [#189](https://github.com/hooke007/MPV_lazy/discussions/189) | 功能重合 auto_sub_fonts_dir |
 | |
 | auto_sub_fonts_dir.lua | 动态切换字幕字体目录 | _脚本内_ | 功能重合 auto_load_fonts |
 | contextmenu_plus.lua | 上下文菜单辅助构建 | _脚本设置文件_ | 部分功能重合 uosc |
@@ -150,22 +150,22 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 
 | vpy示例脚本 | 应用场景 | 涉及的需外部依赖的k7f模块 |
 | --- | --- | --- |
-| ETC_DEINT_EX | 最好的反交错/去隔行算法（效果好但开销大甚至超级大） | DEINT_EX |
+| ETC_DEINT_EX | 最好的反交错/去隔行算法（效果好但开销超级大） | DEINT_EX |
 | ETC_IVTC_STD | 修正错误的25/30帧为24FPS | IVTC_STD |
-| ETC_UAI_DML | 使用自定义的AI放大模型 | UAI_DML |
-| ETC_UAI_NV_TRT | 使用自定义的AI放大模型 | UAI_NV_TRT |
 | MEMC_MVT_LQ | 运动补偿//补帧 | MVT_LQ |
-| MEMC_MVT_STD | 运动补偿//补帧 | MVT_STD |
-| MEMC_RIFE_NV | 运动补偿//补帧（效果好但开销较大） | RIFE_NV |
-| MEMC_RIFE_STD | 运动补偿//补帧（效果好但开销较大） | RIFE_STD |
-| MEMC_SVP_LQ | 运动补偿//补帧 | SVP_LQ |
-| MEMC_SVP_PRO | 运动补偿//补帧 | SVP_PRO |
-| NR_BM3D_NV | 位于最好的降噪算法梯队，复杂且高开销 | BM3D_NV |
+| MEMC_MVT_STD | ... | MVT_STD |
+| MEMC_RIFE_DML | ...（效果好但开销大） | RIFE_DML |
+| MEMC_RIFE_NV | ...（效果好但开销较大） | RIFE_NV |
+| MEMC_RIFE_STD | ...（效果好但开销大） | RIFE_STD |
+| MEMC_SVP_LQ | ... | SVP_LQ |
+| MEMC_SVP_PRO | ... | SVP_PRO |
+| MIX_UAI_DML | 使用自定义的AI放大模型 | UAI_DML |
+| MIX_UAI_MIGX | ... | UAI_MIGX |
+| MIX_UAI_NV_TRT | ... | UAI_NV_TRT |
+| MIX_UVR_MAD | madvr | UVR_MAD |
+| NR_BM3D_NV | 位于最好的降噪算法梯队，开销大 | BM3D_NV |
 | NR_CCD_STD | 降低彩噪 | CCD_STD |
-| SR_ESRGAN_DML | 放大//降噪（开销极大） | ESRGAN_DML |
-| SR_ESRGAN_NV | 放大//降噪（开销极大） | ESRGAN_NV |
-| SR_WAIFU_DML | 放大//降噪（开销非常大） | WAIFU_DML |
-| SR_WAIFU_NV | 放大//降噪（开销非常大） | WAIFU_NV |
+| SR_ARTCNN_NV | luma平面超分辨率（开销巨大） | ARTCNN_NV |
 
 关联文档：
 - [《使用自定义的超分辨率AI模型》](https://github.com/hooke007/MPV_lazy/discussions/329)
