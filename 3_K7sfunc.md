@@ -293,7 +293,7 @@ EDI_US_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
 ### ESRGAN_DML
 
 >[!CAUTION]
->已过时，换用 [UAI_DML](./#uai_dml)
+>已过时，换用 [UAI_DML](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc#uai_dml)
 
 <details>
 
@@ -322,7 +322,7 @@ ESRGAN_DML(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, vs_t=?)
 ### ESRGAN_NV
 
 >[!CAUTION]
->已过时，换用 [UAI_NV_TRT](./#uai_nv_trt)
+>已过时，换用 [UAI_NV_TRT](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc#uai_nv_trt)
 
 <details>
 
@@ -372,7 +372,7 @@ NGU_HQ(input=?, vs_t=?)
 ### WAIFU_DML
 
 >[!CAUTION]
->已过时，换用 [UAI_DML](./#uai_dml)
+>已过时，换用 [UAI_DML](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc#uai_dml)
 
 <details>
 
@@ -403,7 +403,7 @@ WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, vs_t=?)
 ### WAIFU_NV
 
 >[!CAUTION]
->已过时，换用 [UAI_NV_TRT](./#uai_nv_trt)
+>已过时，换用 [UAI_NV_TRT](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc#uai_nv_trt)
 
 <details>
 
