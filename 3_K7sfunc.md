@@ -101,7 +101,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的正式版本 0.6.5 （开发版本 0.7.11 ）**  
+**对应的正式版本 0.6.5 （开发版本 0.8.1 ）**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -292,6 +292,11 @@ EDI_US_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
 
 ### ESRGAN_DML
 
+>[!CAUTION]
+>已过时，换用 [UAI_DML](./#uai_dml)
+
+<details>
+
 > 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
@@ -310,9 +315,16 @@ ESRGAN_DML(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, vs_t=?)
 模型代号中的 `0` 为realesr-animevideoxs， `2` 为realesr-animevideov3， `5005` - `5007` 分别为janaiv2的最快和最好质量型号（`5008` - `5010` 分别为janaiv3-hd的最快和最好质量型号）  
 模型 RealESRGANv2-animevideo-xsx2 原生放大2倍， realesr-animevideov3 模型原生放大4倍， animejanaiV2/3 模型原生放大2倍
 
+</details>
+
 ***
 
 ### ESRGAN_NV
+
+>[!CAUTION]
+>已过时，换用 [UAI_NV_TRT](./#uai_nv_trt)
+
+<details>
 
 > 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
@@ -334,6 +346,8 @@ ESRGAN_NV(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, st_eng=False, ws_siz
 在禁用 <kbd>lt_hd</kbd> 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。  
 模型代号中的 `0` 为realesr-animevideoxs， `2` 为realesr-animevideov3， `5005` - `5007` 分别为janaiv2的最快和最好质量型号（`5008` - `5010` 分别为janaiv3-hd的最快和最好质量型号）  
 模型 RealESRGANv2-animevideo-xsx2 原生放大2倍， realesr-animevideov3 模型原生放大4倍， animejanaiV2/3 模型原生放大2倍
+
+</details>
 
 ***
 
@@ -357,6 +371,11 @@ NGU_HQ(input=?, vs_t=?)
 
 ### WAIFU_DML
 
+>[!CAUTION]
+>已过时，换用 [UAI_DML](./#uai_dml)
+
+<details>
+
 > 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
@@ -377,9 +396,16 @@ WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, vs_t=?)
 >使用 vsAMD/vsNV 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_1.waifu-models.7z`  
 >解压相关文件到指定路径中，示例 `.../mpv-lazy/vs-plugins/models/waifu2x/upconv_7_anime_style_art_rgb/noise0_scale2.0x_model.onnx`
 
+</details>
+
 ***
 
 ### WAIFU_NV
+
+>[!CAUTION]
+>已过时，换用 [UAI_NV_TRT](./#uai_nv_trt)
+
+<details>
 
 > 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
@@ -404,6 +430,8 @@ WAIFU_NV(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, st_eng=False, w
 >[!NOTE]
 >使用 vsNV 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_1.waifu-models.7z`  
 >解压相关文件到指定路径中，示例 `.../mpv-lazy/vs-plugins/models/waifu2x/upconv_7_anime_style_art_rgb/noise0_scale2.0x_model.onnx`
+
+</details>
 
 ***
 
