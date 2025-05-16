@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20250416
+ver.20250516
 
 >如无特别说明，以下的每个问答都是基于Windows单平台的情况。
 
@@ -498,6 +498,16 @@ af-remove=@vocal
 ```
 
 P.S. 其它音频增益类滤镜： loudnorm 不是唯一的选择，其它可用参考 https://github.com/mpv-player/mpv/issues/10767
+
+## 填满画面播放
+
+或者也有人称为播放无黑边。有放大画面、裁切画面、拉伸变形等原生实现的方法，也有外部第三方脚本辅助。  
+- 偏向平衡性的方法（mpv.conf 中写入） `--panscan=1` 。
+- 保留全部画面内容的方法 `--video-aspect-override=16/9` 。主要缺点：画面形变可能过度（可以考虑追加使用 NLS_RT.glsl 着色器改良画面）
+
+>[!NOTE]
+>有的“黑边”实际上硬编码在视频帧内，此类黑边为“画面内容”而不是帧与播放器窗口间的空隙，因此不能简单的用上述方法之一移除“黑边”。  
+>推荐在 input.conf 中临时性的使用 [`set video-crop ?x?`](https://mpv.io/manual/master/#options-video-crop) 切掉黑边，并设置 `--panscan=1` 。
 
 ## AVC444p10视频播放时绿屏
 
