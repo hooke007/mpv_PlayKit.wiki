@@ -101,7 +101,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的正式版本 0.6.5 （开发版本 0.8.1 ）**  
+**对应的正式版本 0.8.3 （开发版本 0.8.3 ）**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -542,8 +542,6 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 
 ### RIFE_DML
 
-（开发版可用）
-
 > 所需依赖：  
 > pip3: `numpy` `onnx`  
 > plugins: [akarin](https://vsdb.top/plugins/akarin) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
@@ -573,14 +571,10 @@ RIFE_DML(input=?, model=46, turbo=True, fps_in=23.976, fps_num=2, fps_den=1, sc_
 
 > 所需依赖：  
 > pip3: `numpy` `onnx`  
-> scripts: （开发版）[vsmlrt(fork)](https://github.com/hooke007/K7sfunc/tree/main/vs-scripts)  
+> scripts: [vsmlrt(fork)](https://github.com/hooke007/K7sfunc/tree/main/vs-scripts)  
 > plugins: [akarin](https://vsdb.top/plugins/akarin) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-RIFE_NV(input=?, lt_d2k=False, model=46, ext_proc=True, t_tta=False, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
-```
-```python
-##（开发版）
 RIFE_NV(input=?, model=46, int8_qnt=False, turbo=True, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, ws_size=0, vs_t=?)
 ```
 
@@ -588,23 +582,15 @@ RIFE_NV(input=?, model=46, int8_qnt=False, turbo=True, fps_in=23.976, fps_num=2,
 
 ||||
 |:---|:---|:---|
-| <kbd>lt_d2k</kbd> | `True`\|`False` | 是否对超过DCI2K分辨率的源进行补帧 |
-| （开发版已移除）<kbd>lt_d2k</kbd> |  |  |
 | <kbd>model</kbd> | `46`\|`4251`\|`426`\|`4262` | 使用的模型，分别对应 4.6 4.25lite 4.26 4.26heavy |
-| （开发版）<kbd>int8_qnt</kbd> | `True`\|`False` | 是否混合int8量化加速（速度提升的有限，同时质量退化严重） |
-| （开发版）<kbd>turbo</kbd> | `True`\|`False` | 是否使用内部提速技巧 |
-| <kbd>ext_proc</kbd> | `True`\|`False` | 是否使用外部的填充裁切处理（禁用将强制锁定为静态引擎） |
-| （开发版已移除）<kbd>ext_proc</kbd> |  |  |  |
-| <kbd>t_tta</kbd> | `True`\|`False` | 是否使用ensemble版模型 |
-| （开发版已移除）<kbd>t_tta</kbd> |  |  |
+| <kbd>int8_qnt</kbd> | `True`\|`False` | 是否混合int8量化加速（速度提升的有限，同时质量退化严重） |
+| <kbd>turbo</kbd> | `True`\|`False` | 是否使用内部提速技巧 |
 | <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
 | <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点，但此时不适用VFR，因为会产生音画偏移） |
 | <kbd>fps_den</kbd> | 整数 ||
 | <kbd>sc_mode</kbd> | `0`\|`1`\|`2` | 场景切换检测的模式， `0` 为禁用 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
-| <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（384x384→DCI4K） |
-| （开发版已移除）<kbd>st_eng</kbd> |  |  |
 | <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
 性能需求 —— 模型4.26heavy > 4.26 > 2.25lite > 4.6
@@ -1131,14 +1117,10 @@ STAB_HQ(input=?, vs_t=?)
 ### UAI_DML
 
 > 所需依赖：  
-> pip3: `onnx`（开发版）  
+> pip3: `onnx`  
 > plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
-UAI_NV_DML(input=?, clamp=False, model_pth="", fp16_mdl=True, fp16_qnt=True, gpu=0, gpu_t=2, vs_t=?)
-```
-```python
-# 开发版
 UAI_NV_DML(input=?, clamp=False, model_pth="", fp16_qnt=True, gpu=0, gpu_t=2, vs_t=?)
 ```
 
@@ -1148,8 +1130,6 @@ UAI_NV_DML(input=?, clamp=False, model_pth="", fp16_qnt=True, gpu=0, gpu_t=2, vs
 |:---|:---|:---|
 | <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
 | <kbd>model_pth</kbd> | 字符串 | 模型路径 |
-| <kbd>fp16_mdl</kbd> | `True`\|`False` | 模型是否为fp16 |
-| （开发版已移除）<kbd>fp16_mdl</kbd> |  |  |
 | <kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用混合fp16量化以提速 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
@@ -1164,8 +1144,6 @@ UAI_NV_DML(input=?, clamp=False, model_pth="", fp16_qnt=True, gpu=0, gpu_t=2, vs
 ***
 
 ### UAI_MIGX
-
-（开发版可用）
 
 > 所需依赖：  
 > pip3: `onnx`  
@@ -1198,14 +1176,10 @@ UAI_MIGX(input=?, clamp=False, model_pth="", fp16_qnt=True, exh_tune=False, gpu=
 ### UAI_NV_TRT
 
 > 所需依赖：  
-> scripts: （开发版）[vsmlrt(fork)](https://github.com/hooke007/K7sfunc/tree/main/vs-scripts)  
+> scripts: [vsmlrt(fork)](https://github.com/hooke007/K7sfunc/tree/main/vs-scripts)  
 > plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
-UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], fp16=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
-```
-```python
-##（开发版）
 UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], int8_qnt=False, fp16_qnt=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
 ```
 
@@ -1217,10 +1191,8 @@ UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], int
 | <kbd>model_pth</kbd> | 字符串 | 模型路径（支持fp16/fp32接口的模型） |
 | <kbd>opt_lv</kbd> | `0`\|`1`\|`2`\|`3`\|`4`\|`5` | 构建优化等级。等级越低引擎的生成越快，但可能需要占用更多的性能开销。等级过高可能无法正常生成引擎 |
 | <kbd>cuda_opt</kbd> | 整数组（仅限0或1） | 是否启用Cuda的相关优化，例如 `[1, 1, 1]` 即对应全部启用 cuda_graph cudnn cublas 。如果要加速引擎生成，则应全部禁用 |
-| <kbd>fp16</kbd> | `True`\|`False` | 是否使用半精度浮点 |
-| （开发版已移除）<kbd>fp16</kbd> | | |
-| （开发版）<kbd>int8_qnt</kbd> | `True`\|`False` | 是否混合int8量化以提速（不同架构的模型提速表现不一，但总体都有明显的质量退化） |
-| （开发版）<kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用混合fp16量化以提速 |
+| <kbd>int8_qnt</kbd> | `True`\|`False` | 是否混合int8量化以提速（不同架构的模型提速表现不一，但总体都有明显的质量退化） |
+| <kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用混合fp16量化以提速 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 | <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（ 384x384 → <kbd>res_max</kbd> 的值） |
