@@ -130,7 +130,8 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 > 该目录并非官方指定，只是我的个人习惯，无需遵守。
 
 大量着色器已作修改，与上游存在差异  
-【已过时】详细的中文介绍：[《mpv-lazy 第三方着色器》](https://hooke007.github.io/unofficial/mpv_shaders.html)
+【已过时】<s>详细的中文介绍：[《mpv-lazy 第三方着色器》](https://hooke007.github.io/unofficial/mpv_shaders.html)</s>  
+每项着色器的作用请阅读： https://github.com/hooke007/MPV_lazy/wiki/4_GLSL
 
 追加关联文档：
 - [《可调节式的着色器》](https://github.com/hooke007/MPV_lazy/discussions/410)
