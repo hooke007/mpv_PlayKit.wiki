@@ -1,1 +1,268 @@
 # 用户着色器
+
+>[!Important]
+>>旧版文档 [《第三方用户着色器》](https://hooke007.github.io/unofficial/mpv_shaders.html) 大部分内容已过时/存在错误。如有冲突的描述，以下文为准。
+
+## 必要说明
+
+1. 当你在使用 [`--glsl-shaders="xxxx"`](https://mpv.io/manual/master/#options-glsl-shaders) 的时候，mpv读取你指定的着色器脚本文件（无扩展名限制）。  
+着色器脚本文件通常由多个HOOK块代码构成，每一块HOOK你可以理解成一个“小着色器”，每个“小着色器”前后“串联”协同工作组成这个完整的着色器文件。  
+2. 你可以打开一个着色器脚本文件，了解它的首个块指向的纹理 `//!HOOK XXX` ，这通常决定了整个着色器在渲染流水线中的起始插入或工作的位置。  
+用户着色器常见关联的纹理工作排序：<kbd>LUMA</kbd> ➡️ <kbd>CHROMA</kbd> ➡️ <kbd>NATIVE</kbd> ➡️ <kbd>MAINPRESUB</kbd> ➡️ <kbd>MAIN</kbd> ➡️ <kbd>POSTKERNEL</kbd> ➡️ <kbd>SCALED</kbd> ➡️ <kbd>OUTPUT</kbd> （完整内容参见[《着色器处理阶段》](https://hooke007.github.io/official_misc/VO_shader_stages.html)）  
+不同着色器的如果首个块HOOK的纹理不同，它们会严格按照纹理位置依次工作，不因参数`--glsl-shaders`指定的顺序而改变；如果二者的首个块HOOK的纹理相同，这通常可以通过前述的参数影响实际的工作流程。  
+3. 有的着色器脚本内含有代码段落 `//!PARAM XXX` ，这表示这个着色器支持在运行时变更内部参数实现不同的效果。具体的操作及文件参数列表可参见[《着色器的运行时可调节参数一览》](https://github.com/hooke007/MPV_lazy/discussions/410)  
+4. 有的着色器脚本内的块里有触发条件 `//!WHEN XXX` ，这表示这段HOOK块只在满足所设置的条件时才会触发工作。  
+可以通过stats统计信息的第二页查看当前实际工作的块数量，通过工作的块数量可以了解你所指定的着色器是否 未激活/局部/完整激活。
+
+## 各族简介
+
+>[!Note]
+>>本仓库的着色器大多数做了一定程度的修改（可能与原开发者的版本表现/质量不一致），有的是制作自用。旧版文档中列出了大部分的来源，此处不再赘述。
+
+本仓库的常用变体命名解释：
+|||
+|-|-|
+| `_RT` | 可运行时调节内部参数 |
+| `_2x` `_x2` | 放大倍率 |
+| `_vk` | 须要指定图形后端`vulkan` |
+
+***
+
+### ACNet
+
+|||||
+|-|-|-|-|
+| ACNet_HDN_RT | <kbd>LUMA</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+
+### adaptive_sharpen
+
+|||||
+|-|-|-|-|
+| adaptive_sharpen_luma_RT | <kbd>LUMA</kbd> | 锐化 |
+| adaptive_sharpen_RT | <kbd>SCALED</kbd> | 锐化 |
+
+### AiUpscale
+
+全系为 <kbd>LUMA</kbd> ；全系为放大固定倍率 2x 3x 4x ；触发的起始倍率分别为1.2 2.2 3.2  
+变体`_LineArt`为2D动画特调，变体`_Photo`适合实景
+
+### AMD_CAS
+
+|||||
+|-|-|-|-|
+| AMD_CAS_RT | <kbd>LUMA</kbd> | 锐化 |
+| AMD_CAS_rgb_RT | <kbd>OUTPUT</kbd> | 锐化 |
+| AMD_CAS_scaled_RT | <kbd>LUMA</kbd> | 锐化+放大 | 触发的起始倍率 1.0 |
+| AMD_CAS_scaled_rgb_RT | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.0 |
+
+### AMD_FSR
+
+|||||
+|-|-|-|-|
+| AMD_FSR_EASU_chroma_RT | <kbd>CHROMA</kbd> | 色度还原 |
+| AMD_FSR_EASU_luma_RT | <kbd>LUMA</kbd> | 放大 | 触发的起始倍率 1.0 |
+| AMD_FSR_EASU_rgb_RT | <kbd>MAIN</kbd> | 放大 | 触发的起始倍率 1.0 |
+| AMD_FSR_RCAS_luma_RT | <kbd>LUMA</kbd> | 锐化 |
+| AMD_FSR_RCAS_rgb_RT | <kbd>MAIN</kbd> | 锐化 |
+| AMD_FSR_RT | <kbd>LUMA</kbd> | 放大+锐化 | “放大”触发的起始倍率 1.0 |
+| AMD_FSR_rgb_RT | <kbd>MAIN</kbd> | 放大+锐化 | “放大”触发的起始倍率 1.0 |
+
+### Ani
+
+变体`_CMP`为计算着色器
+
+|||||
+|-|-|-|-|
+| Ani4Kv2_ArtCNN_C4F32_i2 | <kbd>LUMA</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| AniSD_ArtCNN_C4F32_i4 | <kbd>LUMA</kbd> | 放大2倍（仅适合低清2D动画） | 触发的起始倍率 1.2 |
+
+### Anime4K
+
+变体质量由低到高排序（性能需求相反）`_US` `_S` `_M` `_L` `_VL` `_UL` `_UUL`  
+变体 `_AA` `_Soft` 带自抗锯齿效果  
+变体 `_DoG` 表示高斯差分去模糊  
+
+|||||
+|-|-|-|-|
+| Anime4K_3DGraphics_Upscale_x2_US | <kbd>MAIN</kbd> | 放大（仅适合3D游戏） |
+| Anime4K_AIO_optQ | <kbd>MAIN</kbd> | 锐化+放大2/4倍（仅适合2D动画） | “放大”触发的起始倍率 1.2 |
+| Anime4K_AutoDownscalePre_x2 | <kbd>MAIN</kbd> | 特殊，仅用于两次放大之间 |
+| Anime4K_AutoDownscalePre_x4 | <kbd>MAIN</kbd> | 特殊，仅用于两次放大之间 |
+| Anime4K_Clamp_Highlights | <kbd>MAIN</kbd> | 抗振铃（仅适合2D动画） |
+| Anime4K_Darken | <kbd>MAIN</kbd> | 加深线条颜色（仅适合2D动画） |
+| Anime4K_Deblur | <kbd>MAIN</kbd> | 去模糊（仅适合2D动画） |
+| Anime4K_Denoise_Bilateral | <kbd>MAIN</kbd> | 降噪（仅适合2D动画） |
+| Anime4K_Restore | <kbd>MAIN</kbd> | 伪影修复、锐化（仅适合2D动画） |
+| Anime4K_Thin | <kbd>MAIN</kbd> | 收细线条（仅适合2D动画） |
+| Anime4K_Upscale | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| Anime4K_Upscale_Deblur | <kbd>MAIN</kbd> | 放大2倍+去模糊（仅适合2D动画） | 触发的起始倍率 1.2 |
+| Anime4K_Upscale_Deblur_Original_x2 | <kbd>MAIN</kbd> | 放大2倍+去模糊（仅适合2D动画） |
+| Anime4K_Upscale_Denoise | <kbd>MAIN</kbd> | 放大2倍+降噪（仅适合2D动画） | 触发的起始倍率 1.2 |
+| Anime4K_Upscale | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| Anime4K_Upscale_DTD_x2 | <kbd>MAIN</kbd> | 放大2倍+Darken-Thin-Deblur（仅适合2D动画） | 触发的起始倍率 1.2 |
+| Anime4K_Upscale_Original_x2 | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） |
+
+### ArtCNN
+
+变体 `_DS` 表示带降噪  
+变体质量由低到高排序（性能需求相反） `_C4F8` `_C4F16` `_C4F32`  
+变态 `_CMP` 表示计算着色器  
+变体 `_Legacy` `_v0` 都是旧版本  
+
+|||||
+|-|-|-|-|
+| ArtCNN_C4F16 | <kbd>LUMA</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| ArtCNN_Legacy_C4F16_DS_YCbCr | <kbd>CHROMA</kbd> | 色度还原 |
+| ArtCNN_Legacy_C4F16_RGB | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| ArtCNN_Legacy_C4F32_Chroma | <kbd>CHROMA</kbd> | 色度还原 |
+
+### Bilateral
+
+|||||
+|-|-|-|-|
+| FastBilateral_RT | <kbd>CHROMA</kbd> | 色度还原 |
+| JointBilateral_RT | <kbd>CHROMA</kbd> | 色度还原 |
+| KrigBilateral | <kbd>CHROMA</kbd> | 色度还原 |
+
+### CfL_Prediction
+
+|||||
+|-|-|-|-|
+| CfL_Prediction_Lite | <kbd>CHROMA</kbd> | 色度还原 |
+
+### color
+
+|||||
+|-|-|-|-|
+| color_alt_luma | <kbd>LUMA</kbd> | 反转亮度 |
+| color_alt_rgb | <kbd>MAINPRESUB</kbd> | 反色 |
+| colorlevel_expand | <kbd>MAINPRESUB</kbd> | 动态范围扩展（有限转全范围） |
+| colorlevel_expand_chroma | <kbd>CHROMA</kbd> | 动态范围扩展（有限转全范围） |
+| colorlevel_expand_luma | <kbd>LUMA</kbd> | 动态范围扩展（有限转全范围） |
+| colorlevel_shrink | <kbd>MAINPRESUB</kbd> | 动态范围收缩 |
+| colorprim_601_to_709 | <kbd>MAINPRESUB</kbd> | 色域601转709 |
+
+### CuNNy
+
+变体质量由低到高排序（性能需求相反） `_veryfast` `_faster` `_fast` `_2x12` `_3x12` `_4x12` `_4x16` `_4x24` `_4x32` `_8x32`  
+变体 `_DS` 表示带降噪  
+变体 `_SOFT` 带自抗锯齿效果  
+
+|||||
+|-|-|-|-|
+| CuNNy_2x12_DS | <kbd>LUMA</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+
+### eq
+
+|||||
+|-|-|-|-|
+| eq_rgb_RT | <kbd>MAIN</kbd> | 调色 |
+| eq_yiq_RT | <kbd>MAIN</kbd> | 调色 |
+
+### FSRCNNX
+
+变体质量由低到高排序（性能需求相反） `_8_0_4_1` `_16_0_4_1` `_56_16_4_1`  
+
+|||||
+|-|-|-|-|
+| FSRCNNX_x2_8_0_4_1 | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| FSRCNNX_x2_8_0_4_1_LineArt | <kbd>LUMA</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| FSRCNNX_x2_16_0_4_1_anime_distort | <kbd>LUMA</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+
+### guided
+
+变体质量由低到高排序（性能需求相反） `_s` `_fast` `无`  
+
+|||||
+|-|-|-|-|
+| guided | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 降噪 |
+
+### nlmeans
+
+变体质量由低到高排序（性能需求相反） `_s` `_fast` `无`  
+变体 `_dx` 为 d3d11 后端特调以避免卡死问题  
+
+|||||
+|-|-|-|-|
+| nlmeans | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> | 降噪 |
+
+### nnedi3
+
+变体质量由低到高排序（性能需求相反） `_nns16` `_nns32` `_nns64` `_nns128` `_nns256`  
+变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数  
+
+|||||
+|-|-|-|-|
+| nnedi3_nns16_win8x4 | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+
+### NVScaler
+
+|||||
+|-|-|-|-|
+| NVScaler_RT | <kbd>LUMA</kbd> | 放大 | 触发的起始倍率 1.0 |
+| NVScaler_rgb_RT | <kbd>OUTPUT</kbd> | 放大 | 触发的起始倍率 1.0 |
+| NVSharpen_RT | <kbd>LUMA</kbd> | 锐化 |
+| NVSharpen_rgb_RT | <kbd>OUTPUT</kbd> | 锐化 |
+
+### ravu
+
+变体质量由低到高排序（性能需求相反） `_r2` `_r3` `_r4`  
+变体中涉及放大固定倍率 2x 3x 4x 的关联触发的起始倍率分别为 1.2 2.2 3.2  
+变体 `_lite` 进一步降低性能需求  
+变体 `_ar` 带自抗振铃  
+变体 `_pc` 为特调（倾向未知）
+
+|||||
+|-|-|-|-|
+| ravu_3x_r2 | <kbd>LUMA</kbd> | 放大3倍 | 触发的起始倍率 2.2 |
+| ravu_3x_r2_rgb | <kbd>MAIN</kbd> | 放大3倍 | 触发的起始倍率 2.2 |
+| ravu_3x_r2_yuv | <kbd>NATIVE</kbd> | 放大3倍 | 触发的起始倍率 2.2 |
+| ravu_zoom_ar_r2 | <kbd>LUMA</kbd> | 放大 | 触发的起始倍率 1.0 |
+| ravu_zoom_r2_chroma | <kbd>CHROMA</kbd> | 色度还原 |
+
+## SSim
+
+>[!Caution]
+>>这类着色器不太兼容其它用户着色器，仅匹配mpv的内部着色器。
+
+|||||
+|-|-|-|-|
+| SSimDownscaler_RT | <kbd>POSTKERNEL</kbd> | 缩小优化 | 特殊，仅适合和`--dscale`一起使用 |
+| SSimSuperRes_RT | <kbd>POSTKERNEL</kbd> | 放大优化 |  特殊，仅适合和`--scale`一起使用 |
+
+## superxbr
+
+>[!Important]
+>>这类着色器专项处理像素化风格，非常规用途。
+
+|||||
+|-|-|-|-|
+| superxbr | <kbd>LUMA</kbd> | 放大2倍 |
+| superxbr_rgb | <kbd>MAIN</kbd> | 放大2倍 |
+| superxbr_yuv | <kbd>NATIVE</kbd> | 放大2倍 |
+
+## unsharp
+
+|||||
+|-|-|-|-|
+| unsharp_RT | <kbd>SCALED</kbd> | 锐化/模糊 |
+| unsharp_masking_RT | <kbd>MAIN</kbd> | 锐化/模糊 |
+| unsharpMask_RT | <kbd>MAIN</kbd> | 锐化/模糊 |
+
+### ETC
+
+|||||
+|-|-|-|-|
+| deband_exFast_RT | <kbd>LUMA</kbd> | 去色带 |
+| fast_gaussian_RT | <kbd>MAIN</kbd> | 高斯模糊 |
+| faux_hdr_RT | <kbd>MAIN</kbd> | 调色 |
+| flip_RT | <kbd>MAINPRESUB</kbd> | 翻转 |
+| gray_rgb_RT | <kbd>MAINPRESUB</kbd> | 灰度化 |
+| hdeband | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 去色带 |
+| LumaSharpen_RT | <kbd>LUMA</kbd> | 锐化 |
+| minblur_usm | <kbd>LUMA</kbd> | 锐化 |
+| NLS_RT | <kbd>MAINPRESUB</kbd> | 特殊，用于非线性拉伸 |
+| PixelClipper_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
+| plane_block_RT | <kbd>LUMA</kbd> | 屏蔽通道 |
+| TsubaUP | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+
