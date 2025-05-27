@@ -8,7 +8,8 @@
 1. 当你在使用 [`--glsl-shaders="xxxx"`](https://mpv.io/manual/master/#options-glsl-shaders) 的时候，mpv读取你指定的着色器脚本文件（无扩展名限制）。  
 着色器脚本文件通常由多个HOOK块代码构成，每一块HOOK你可以理解成一个“小着色器”，每个“小着色器”前后“串联”协同工作组成这个完整的着色器文件。  
 2. 你可以打开一个着色器脚本文件，了解它的首个块指向的纹理 `//!HOOK XXX` ，这通常决定了整个着色器在渲染流水线中的起始插入或工作的位置。  
-用户着色器常见关联的纹理工作排序：<kbd>LUMA</kbd> ➡️ <kbd>CHROMA</kbd> ➡️ <kbd>NATIVE</kbd> ➡️ <kbd>MAINPRESUB</kbd> ➡️ <kbd>MAIN</kbd> ➡️ <kbd>POSTKERNEL</kbd> ➡️ <kbd>SCALED</kbd> ➡️ <kbd>OUTPUT</kbd> （完整内容参见[《着色器处理阶段》](https://hooke007.github.io/official_misc/VO_shader_stages.html)）  
+用户着色器常见关联的纹理工作排序：  
+<kbd>LUMA</kbd> ➡️ <kbd>CHROMA</kbd> ➡️ <kbd>NATIVE</kbd> ➡️ <kbd>MAINPRESUB</kbd> ➡️ <kbd>MAIN</kbd> ➡️ <kbd>POSTKERNEL</kbd> ➡️ <kbd>SCALED</kbd> ➡️ <kbd>OUTPUT</kbd> （完整内容参见[《着色器处理阶段》](https://hooke007.github.io/official_misc/VO_shader_stages.html)）  
 不同着色器的如果首个块HOOK的纹理不同，它们会严格按照纹理位置依次工作，不因参数`--glsl-shaders`指定的顺序而改变；如果二者的首个块HOOK的纹理相同，这通常可以通过前述的参数影响实际的工作流程。  
 3. 有的着色器脚本内含有代码段落 `//!PARAM XXX` ，这表示这个着色器支持在运行时变更内部参数实现不同的效果。具体的操作及文件参数列表可参见[《着色器的运行时可调节参数一览》](https://github.com/hooke007/MPV_lazy/discussions/410)  
 4. 有的着色器脚本内的块里有触发条件 `//!WHEN XXX` ，这表示这段HOOK块只在满足所设置的条件时才会触发工作。  
@@ -19,12 +20,13 @@
 >[!Note]
 >>本仓库的着色器大多数做了一定程度的修改（可能与原开发者的版本表现/质量不一致），有的是制作自用。旧版文档中列出了大部分的来源，此处不再赘述。
 
-本仓库的常用变体命名解释：
+本仓库的通用变体命名解释：
 |||
 |-|-|
 | `_RT` | 可运行时调节内部参数 |
 | `_2x` `_x2` | 放大倍率 |
-| `_vk` | 须要指定图形后端`vulkan` |
+| `_CMP` | 该着色器的类型为计算着色器 |
+| `_vk` | 须要在mpv中指定图形后端`vulkan` |
 
 ***
 
@@ -69,8 +71,6 @@
 
 ### Ani
 
-变体`_CMP`为计算着色器
-
 |||||
 |-|-|-|-|
 | Ani4Kv2_ArtCNN_C4F32_i2 | <kbd>LUMA</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
@@ -106,7 +106,6 @@
 
 变体 `_DS` 表示带降噪  
 变体质量由低到高排序（性能需求相反） `_C4F8` `_C4F16` `_C4F32`  
-变态 `_CMP` 表示计算着色器  
 变体 `_Legacy` `_v0` 都是旧版本  
 
 |||||
