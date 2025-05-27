@@ -219,7 +219,7 @@
 | ravu_zoom_ar_r2 | <kbd>LUMA</kbd> | 放大 | 触发的起始倍率 1.0 |
 | ravu_zoom_r2_chroma | <kbd>CHROMA</kbd> | 色度还原 |
 
-## SSim
+### SSim
 
 >[!Caution]
 >>这类着色器不太兼容其它用户着色器，仅匹配mpv的内部着色器。
@@ -229,7 +229,7 @@
 | SSimDownscaler_RT | <kbd>POSTKERNEL</kbd> | 缩小优化 | 特殊，仅适合和`--dscale`一起使用 |
 | SSimSuperRes_RT | <kbd>POSTKERNEL</kbd> | 放大优化 |  特殊，仅适合和`--scale`一起使用 |
 
-## superxbr
+### superxbr
 
 >[!Important]
 >>这类着色器专项处理像素化风格，非常规用途。
@@ -240,7 +240,7 @@
 | superxbr_rgb | <kbd>MAIN</kbd> | 放大2倍 |
 | superxbr_yuv | <kbd>NATIVE</kbd> | 放大2倍 |
 
-## unsharp
+### unsharp
 
 |||||
 |-|-|-|-|
