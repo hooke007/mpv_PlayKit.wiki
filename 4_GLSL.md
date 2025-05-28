@@ -261,6 +261,7 @@
 | LumaSharpen_RT | <kbd>LUMA</kbd> | 锐化 |
 | minblur_usm | <kbd>LUMA</kbd> | 锐化 |
 | NLS_RT | <kbd>MAINPRESUB</kbd> | 特殊，用于非线性拉伸 |
+| pan_RT | <kbd>MAINPRESUB</kbd> | 上下平移画面 |
 | PixelClipper_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
 | plane_block_RT | <kbd>LUMA</kbd> | 屏蔽通道 |
 | TsubaUP | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
