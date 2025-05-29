@@ -55,7 +55,7 @@
 | AMD_CAS_RT | <kbd>LUMA</kbd> | 锐化 |
 | AMD_CAS_rgb_RT | <kbd>OUTPUT</kbd> | 锐化 |
 | AMD_CAS_scaled_RT | <kbd>LUMA</kbd> | 锐化+放大 | 触发的起始倍率 1.0 |
-| AMD_CAS_scaled_rgb_RT | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.0 |
+| AMD_CAS_scaled_rgb_RT | <kbd>MAIN</kbd> | 锐化+放大 | 触发的起始倍率 1.0 |
 
 ### AMD_FSR
 
