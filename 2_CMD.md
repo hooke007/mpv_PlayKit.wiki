@@ -27,7 +27,7 @@ mpv有个强大的内置脚本，在旧版本中是个叫做console的单脚本�
 
 mpv手册中所记录的大部分命令在章节[《list-of-input-commands》](https://mpv.io/manual/master/#list-of-input-commands)，或者快速查看仓库的常用简易命令示例 [input_easy.conf](https://github.com/hooke007/MPV_lazy/blob/main/portable_config/input_easy.conf)。
 
-### 选项与属性
+### 1. 选项与属性
 
 写在 `mpv.conf` 里每一行参数的前半部分都是选项（`=`号后半部分是选项的值），大多数选项都有对应的一个同名属性，可让你在mpv运行时通过变更属性的值来达到“临时修改选项的效果”。（当然，不是所有的属性都支持在运行时变更值，常见的大部分都支持，因此此篇跳过特例的讲述。）
 
@@ -38,3 +38,15 @@ set volume 90
 # “循环值” “硬解模式” “yes⬅️➡️no”
 cycle-values hwdec yes no
 ```
+
+### 2. 用户脚本的命令
+
+...
+
+### 3. 滤镜的命令
+
+...
+
+### 4. 着色器的命令
+
+...
