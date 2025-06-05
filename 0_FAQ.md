@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20250516
+ver.20250606
 
 >如无特别说明，以下的每个问答都是基于Windows单平台的情况。
 
@@ -270,6 +270,10 @@ hdr-scene-threshold-low = 5.5
 hdr-scene-threshold-high = 10
 ```
 
+## HDR转SDR色调映射时的画面亮度过低
+
+可能是hdr片源制作上的缺陷或过度不匹配。详见 [#586](https://github.com/hooke007/MPV_lazy/discussions/586)
+
 ## 杜比视界偏色
 
 `--vo=gpu` 不支持dovi的正常渲染，改用 `--vo=gpu-next` 。  
@@ -509,6 +513,11 @@ P.S. 其它音频增益类滤镜： loudnorm 不是唯一的选择，其它可�
 >有的“黑边”实际上硬编码在视频帧内，此类黑边为“画面内容”而不是帧与播放器窗口间的空隙，因此不能简单的用上述方法之一移除“黑边”。  
 >推荐在 input.conf 中临时性的使用 [`set video-crop ?x?`](https://mpv.io/manual/master/#options-video-crop) 切掉黑边，并设置 `--panscan=1` 。
 
+## WIN11 SDR输出的色彩异常
+
+可能是win11新引入的色彩管理中的选项导致。尝试关闭ACM “设置-系统-屏幕-颜色配置文件-自动管理应用的颜色”。
+<img height=200 src="https://github.com/user-attachments/assets/c2800386-31b2-42f8-87b3-61e576ce2071">
+
 ## AVC444p10视频播放时绿屏
 
 如果文件本身无错误。可能是压制者使用了旧版的x264编码器。  
@@ -545,7 +554,7 @@ _`--save-position-on-quit=yes`并非你想象的保存播放器的状态，它�
 （当然也别忘了和高质量的色度升频着色器 [KrigBilateral](https://github.com/hooke007/MPV_lazy/blob/main/portable_config/shaders/KrigBilateral.glsl) 作对比）
 
 我的简单测试结果 —— 从左上到右下分别是：无损源，bilinear，catmull_rom，KrigBilateral  
-在这个案例下KrigBilateral几乎完美的还原了损失的色彩，但在实际影片中的绝大多数场景下，除了nearest外几乎很难感知差异。所以建议在资源有限的情况下不要浪费性能在--cscale上  
+在这个案例下KrigBilateral几乎完美的还原了损失的色彩，但在实际影片中的绝大多数场景下，除了nearest外几乎很难感知差异（会产生色度锯齿）。所以建议在资源有限的情况下不要浪费性能在--cscale上  
 <img width=800 src="https://github.com/hooke007/MPV_lazy/blob/obs/Temp/IMG/chroma-diff.png">
 
 >[!TIP]
