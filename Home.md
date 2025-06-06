@@ -9,7 +9,7 @@
 
 出于不值一提的“历史原因”，我写的关于mpv的文档比较分散，做一个简要概括防止迷路：
 1. 右侧导航的[【installer】](https://github.com/hooke007/MPV_lazy/wiki/1_installer) [【portable_config】](https://github.com/hooke007/MPV_lazy/wiki/2_portable_config)，依次详细解释了仓库主分支的各个文件夹的作用。仓库内的conf设置文件也自带丰富的注释；
-2. [【个人主页1】](https://hooke007.github.io/) 的内容主要是官方文档的汉化与零基础入门的指引教程，面向各平台的各种用户，完全独立通用性最强；
+2. [【个人主页1】](https://hooke007.github.io/) 的内容主要是官方文档的汉化与零基础入门的指引教程，面向各平台的各种用户，完全独立通用性最强 **（但部分内容已过时）** ；
 3. [【FAQ 常见问题解答】](https://github.com/hooke007/MPV_lazy/wiki/0_FAQ)
 4. [【讨论板块 信息分类】](https://github.com/hooke007/MPV_lazy/discussions/categories/info-%E4%BF%A1%E6%81%AF) 属于末端文档，针对的都是某些具体案例。比如某个脚本的功能介绍、某个插件的使用方法...甚至一些奇技淫巧。
 
