@@ -47,7 +47,6 @@ _此时在 **mpv.conf** 中 `~~/`引用的相对路径即指向 `.../mpv-lazy/po
    └─ /portable_config/
       │  input.conf
       │  mpv.conf
-      │  profiles.conf
       │
       ├─ /fonts/
       │    ?????.ttf
@@ -64,7 +63,6 @@ _此时在 **mpv.conf** 中 `~~/`引用的相对路径即指向 `.../mpv-lazy/po
       │
       ├─ /shaders/
       │    ?????.glsl
-      │    ?????.hook
       │
       └─ /vs/
          └─ ?????.vpy
@@ -77,40 +75,19 @@ _此时在 **mpv.conf** 中 `~~/`引用的相对路径即指向 `.../mpv-lazy/po
 /.../
 └─ /mpv-lazy/
    │  python.exe
-   │  VSPipe.exe
    │  VapourSynth.dll
-   │  xxxx.py
    │  <等等文件>
    │  
-   └─ /vapoursynth64/
-      └─ /plugins/
-         └─ <这里放置自行添加的vs插件>
+   └─ /vs-plugins/
+      └─ <这里放置自行添加的vs插件>
 ```
 
-youtube-dl或YT-DLP增强mpv的流媒体解析能力
+YT-DLP增强mpv的流媒体解析能力
 ```
 /.../
 └─ /mpv-lazy/
-   │  youtube-dl.exe
+   │
    └─ yt-dlp.exe
-```
-
-
-由于我使用的是静态库构建的mpv，而一些第三方脚本依赖FFmpeg，因此需要额外放置  
-如果你使用shared版FFmpeg，那就要把压缩包内 ffmpeg.exe 旁的各种 dll 文件一起解压出来
-```
-/.../
-└─ /mpv-lazy/
-   │  ffmpeg.exe
-   │  ffplay.exe （目前没见过脚本需要ffplay的）
-   └─ ffprobe.exe
-```
-
-tcl/tk依照可选脚本( contextmenu_gui )的预设放在此处
-```
-/.../
-└─ /mpv-lazy/
-   └─ tclsh.exe
 ```
 
 安装注册相关的文件置于 `mpv.exe` 的次级
@@ -118,12 +95,10 @@ tcl/tk依照可选脚本( contextmenu_gui )的预设放在此处
 /.../
 └─ /mpv-lazy/
    └─ /installer/
-      │  mpv-BenchMark.conf
-      │  mpv-test.conf
+      │  mpv-？？.conf
       │  mpv-？？模式.bat
       │  mpv-icon.ico
-      │  mpv-install.bat
-      └─ mpv-uninstall.bat
+      └─ mpv-？？.bat
 ```
 
 ***
