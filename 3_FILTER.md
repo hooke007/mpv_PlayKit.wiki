@@ -19,7 +19,7 @@ mpv的原生格式转换滤镜。一些有用的案例可参见[《实用向的�
 
 ### [d3d11vpp](https://mpv.io/manual/master/#video-filters-d3d11vpp)
 
-只能在 `--gpu-api=d3d11` 条件下使用的滤镜（最好辅以 `--hwdec=d3d11va` ）。
+只能在 `--gpu-api=d3d11` 条件下使用的滤镜（最好辅以 `--hwdec=d3d11va` ）。  
 它允许你利用现代化的显卡功能，比如[《RTX Video Super Resolution》](https://github.com/hooke007/MPV_lazy/discussions/286)
 
 ### Vapoursynth
