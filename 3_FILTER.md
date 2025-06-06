@@ -27,4 +27,9 @@ mpv的原生格式转换滤镜。一些有用的案例可参见[《实用向的�
 >旧版的小文档[《在mpv中使用VapourSynth滤镜》](https://github.com/hooke007/MPV_lazy/discussions/66)是完整的从零开始的教程，但不适合快速上手；  
 >随着依赖的更新，该文档也没有及时跟进存在过时和错误，故不再推荐。
 
-需要额外部署前置的特殊滤镜，我做了一个封装器以简化使用，参见[Wiki的K7sfunc分页](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc)
+需要额外部署前置的特殊滤镜，我做了一个封装器以简化使用，参见[Wiki的K7sfunc分页](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc)  
+
+>[!Note]
+>K7sfunc简化的主体是脚本编写部分，它仍然需要不少查阅文档的操作才能愉快玩耍VS滤镜。  
+>因此在它的基础上，我还进一步做了mpv脚本，让一般的mpv用户以熟悉的和最简单的方式来体验VS滤镜的个别功能。参见[《K7F ZEN 禅》](https://github.com/hooke007/MPV_lazy/discussions/574)
+
