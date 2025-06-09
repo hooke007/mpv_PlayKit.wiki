@@ -11,6 +11,8 @@
 用户着色器常见关联的纹理工作排序：（完整内容参见[《着色器处理阶段》](https://hooke007.github.io/official_misc/VO_shader_stages.html)）  
 <kbd>LUMA</kbd> ➡️ <kbd>CHROMA</kbd> ➡️ <kbd>NATIVE</kbd> ➡️ <kbd>MAINPRESUB</kbd> 或 <kbd>MAIN</kbd> ➡️ <kbd>POSTKERNEL</kbd> ➡️ <kbd>SCALED</kbd> ➡️ <kbd>OUTPUT</kbd>  
 不同着色器的如果首个块HOOK的纹理不同，它们会严格按照纹理位置依次工作，不因参数`--glsl-shaders`指定的顺序而改变；如果二者的首个块HOOK的纹理相同，这通常可以通过前述的参数影响实际的工作流程。  
+>[!Caution]
+>>最好遵守HOOK顺序正确排列着色器顺序，否则仍然可能造成着色器读取的纹理信息的混乱而产生一些意外的变化。
 3. 有的着色器脚本内含有代码段落 `//!PARAM XXX` ，这表示这个着色器支持在运行时变更内部参数实现不同的效果。具体的操作及文件参数列表可参见[《着色器的运行时可调节参数一览》](https://github.com/hooke007/MPV_lazy/discussions/410)  
 4. 有的着色器脚本内的块里有触发条件 `//!WHEN XXX` ，这表示这段HOOK块只在满足所设置的条件时才会触发工作。  
 可以通过stats统计信息的第二页查看当前实际工作的块数量，通过工作的块数量可以了解你所指定的着色器是否 未激活/局部/完整激活。
