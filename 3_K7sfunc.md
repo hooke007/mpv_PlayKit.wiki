@@ -979,6 +979,11 @@ DEBAND_STD(input=?, bd_range=15, bdy_rth=48, bdc_rth=48, grainy=48, grainc=48, s
 > 所需依赖：[Bwdif](https://vsdb.top/plugins/bwdif)
 
 ```python
+DEINT_LQ(input=?, deint_m=1, tff=True, vs_t=?)
+```
+
+```python
+# 开发版
 DEINT_LQ(input=?, iden=True, tff=True, vs_t=?)
 ```
 
