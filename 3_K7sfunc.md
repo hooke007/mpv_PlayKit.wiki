@@ -101,7 +101,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的正式版本 0.8.3 （开发版本 0.8.3 ）**  
+**对应的正式版本 0.8.3 （开发版本 0.8.4 ）**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -979,14 +979,16 @@ DEBAND_STD(input=?, bd_range=15, bdy_rth=48, bdc_rth=48, grainy=48, grainc=48, s
 > 所需依赖：[Bwdif](https://vsdb.top/plugins/bwdif)
 
 ```python
-DEINT_LQ(input=?, deint_m=1, tff=True, vs_t=?)
+DEINT_LQ(input=?, iden=True, tff=True, vs_t=?)
 ```
 
-简易反交错。输出帧率为双倍
+简易反交错。
 
 ||||
 |:---|:---|:---|
 | <kbd>deint_m</kbd> | `1`\|`2` | 去隔行的执行核心，分别对应 bob bwdif |
+| <kbd>deint_m</kbd> |  | 开发板已移除此参数 |
+| <kbd>iden</kbd> | `True`\|`False` | 是否输出双倍帧率 |
 | <kbd>tff</kbd> | `True`\|`False` | 是否顶场优先 |
 
 ***
