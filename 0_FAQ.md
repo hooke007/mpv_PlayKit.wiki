@@ -1,5 +1,5 @@
 常见问题解答  
-ver.20250606
+ver.20250610
 
 >如无特别说明，以下的每个问答都是基于Windows单平台的情况。
 
@@ -8,6 +8,17 @@ ver.20250606
 懒人包即 mpv-lazy ，相当于新手包，但由于mpv的复杂特性它其实并没法让你做到懒，只能增加初始易用度，略微减少学习成本。使用前务必完整阅读[《新快速说明》](https://github.com/hooke007/MPV_lazy/discussions/194)  
 如果你想打好mpv的使用基础，那我依然推荐阅读[《win10/11 mpv播放器通用教程》](https://hooke007.github.io/unofficial/mpv_start.html)。  
 这个项目的名字叫 MPV_lazy ，两者并不相同，只是当初起名没想那么多很随意的产物。mpv-lazy 只内置了少数 MPV_lazy 的组件。
+
+## 如何修改设置/快捷键
+
+假如还未阅读过前述的两个说明，这里做个简短概括。  
+一般情况下，可修改主设置目录中的 `mpv.conf` 和 `input.conf` 文件。可以参考[《Wiki的portable_config分页》](https://github.com/hooke007/MPV_lazy/wiki/2_portable_config)和仓库的目录结构。  
+主设置目录在[不同系统上不同](https://mpv.io/manual/master/#files)，本仓库是以Windows的便携式设置为基础。  
+主快捷键文件也可以改变，懒人包当前使用的是自定义的 `input_uosc.conf` 文件。
+
+### 如何安装扩展功能
+
+一般情况下，脚本安装到 `scripts` 目录中。其它诸如字体，着色器等也可以参考上述的《Wiki的portable_config分页》。
 
 ## 高性能模式
 
