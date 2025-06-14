@@ -34,11 +34,15 @@
 
 ### ACNet
 
+仅适合2D动画的超分降噪算法
+
 |||||
 |-|-|-|-|
-| ACNet_HDN_RT | <kbd>LUMA</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| ACNet_HDN_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 
 ### adaptive_sharpen
+
+锐化算法
 
 |||||
 |-|-|-|-|
@@ -47,10 +51,14 @@
 
 ### AiUpscale
 
+基于FSRCNNX架构的超分算法
+
 全系为 <kbd>LUMA</kbd> ；全系为放大固定倍率 2x 3x 4x ；触发的起始倍率分别为1.2 2.2 3.2  
 变体`_LineArt`为2D动画特调，变体`_Photo`适合实景
 
 ### AMD_CAS
+
+锐化算法
 
 |||||
 |-|-|-|-|
@@ -60,6 +68,8 @@
 | AMD_CAS_scaled_rgb_RT | <kbd>MAIN</kbd> | 锐化+放大 | 触发的起始倍率 1.0 |
 
 ### AMD_FSR
+
+上采样+锐化算法
 
 |||||
 |-|-|-|-|
@@ -73,12 +83,16 @@
 
 ### Ani
 
+基于ARTCNN架构的仅适合2D动画的超分算法
+
 |||||
 |-|-|-|-|
-| Ani4Kv2_ArtCNN_C4F32_i2 | <kbd>LUMA</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| Ani4Kv2_ArtCNN_C4F32_i2 | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | AniSD_ArtCNN_C4F32_i4 | <kbd>LUMA</kbd> | 放大2倍（仅适合低清2D动画） | 触发的起始倍率 1.2 |
 
 ### Anime4K
+
+仅适合2D动画的超分算法
 
 变体质量由低到高排序（性能需求相反）`_US` `_S` `_M` `_L` `_VL` `_UL` `_UUL`  
 变体 `_AA` `_Soft` 带自抗锯齿效果  
@@ -87,24 +101,26 @@
 |||||
 |-|-|-|-|
 | Anime4K_3DGraphics_Upscale_x2_US | <kbd>MAIN</kbd> | 放大（仅适合3D游戏） |
-| Anime4K_AIO_optQ | <kbd>MAIN</kbd> | 锐化+放大2/4倍（仅适合2D动画） | “放大”触发的起始倍率 1.2 |
-| Anime4K_AutoDownscalePre_x2 | <kbd>MAIN</kbd> | 特殊，仅用于两次放大之间 |
-| Anime4K_AutoDownscalePre_x4 | <kbd>MAIN</kbd> | 特殊，仅用于两次放大之间 |
-| Anime4K_Clamp_Highlights | <kbd>MAIN</kbd> | 抗振铃（仅适合2D动画） |
-| Anime4K_Darken | <kbd>MAIN</kbd> | 加深线条颜色（仅适合2D动画） |
-| Anime4K_Deblur | <kbd>MAIN</kbd> | 去模糊（仅适合2D动画） |
-| Anime4K_Denoise_Bilateral | <kbd>MAIN</kbd> | 降噪（仅适合2D动画） |
-| Anime4K_Restore | <kbd>MAIN</kbd> | 伪影修复、锐化（仅适合2D动画） |
-| Anime4K_Thin | <kbd>MAIN</kbd> | 收细线条（仅适合2D动画） |
-| Anime4K_Upscale | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
-| Anime4K_Upscale_Deblur | <kbd>MAIN</kbd> | 放大2倍+去模糊（仅适合2D动画） | 触发的起始倍率 1.2 |
-| Anime4K_Upscale_Deblur_Original_x2 | <kbd>MAIN</kbd> | 放大2倍+去模糊（仅适合2D动画） |
-| Anime4K_Upscale_Denoise | <kbd>MAIN</kbd> | 放大2倍+降噪（仅适合2D动画） | 触发的起始倍率 1.2 |
-| Anime4K_Upscale | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
-| Anime4K_Upscale_DTD_x2 | <kbd>MAIN</kbd> | 放大2倍+Darken-Thin-Deblur（仅适合2D动画） | 触发的起始倍率 1.2 |
-| Anime4K_Upscale_Original_x2 | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） |
+| Anime4K_AIO_optQ | <kbd>MAIN</kbd> | 锐化+放大2/4倍 | “放大”触发的起始倍率 1.2 |
+| Anime4K_AutoDownscalePre_x2 | <kbd>MAIN</kbd> | 特殊，仅用于两次放大之间（通用） |
+| Anime4K_AutoDownscalePre_x4 | <kbd>MAIN</kbd> | 特殊，仅用于两次放大之间（通用） |
+| Anime4K_Clamp_Highlights | <kbd>MAIN</kbd> | 抗振铃 |
+| Anime4K_Darken | <kbd>MAIN</kbd> | 加深线条颜色 |
+| Anime4K_Deblur | <kbd>MAIN</kbd> | 去模糊 |
+| Anime4K_Denoise_Bilateral | <kbd>MAIN</kbd> | 降噪 |
+| Anime4K_Restore | <kbd>MAIN</kbd> | 伪影修复、锐化 |
+| Anime4K_Thin | <kbd>MAIN</kbd> | 收细线条 |
+| Anime4K_Upscale | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| Anime4K_Upscale_Deblur | <kbd>MAIN</kbd> | 放大2倍+去模糊 | 触发的起始倍率 1.2 |
+| Anime4K_Upscale_Deblur_Original_x2 | <kbd>MAIN</kbd> | 放大2倍+去模糊 |
+| Anime4K_Upscale_Denoise | <kbd>MAIN</kbd> | 放大2倍+降噪 | 触发的起始倍率 1.2 |
+| Anime4K_Upscale | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| Anime4K_Upscale_DTD_x2 | <kbd>MAIN</kbd> | 放大2倍+Darken-Thin-Deblur | 触发的起始倍率 1.2 |
+| Anime4K_Upscale_Original_x2 | <kbd>MAIN</kbd> | 放大2倍 |
 
 ### ArtCNN
+
+仅适合2D动画的超分算法
 
 变体 `_DS` 表示带降噪  
 变体质量由低到高排序（性能需求相反） `_C4F8` `_C4F16` `_C4F32`  
@@ -112,12 +128,14 @@
 
 |||||
 |-|-|-|-|
-| ArtCNN_C4F16 | <kbd>LUMA</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| ArtCNN_C4F16 | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | ArtCNN_Legacy_C4F16_DS_YCbCr | <kbd>CHROMA</kbd> | 色度还原 |
-| ArtCNN_Legacy_C4F16_RGB | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| ArtCNN_Legacy_C4F16_RGB | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | ArtCNN_Legacy_C4F32_Chroma | <kbd>CHROMA</kbd> | 色度还原 |
 
 ### Bilateral
+
+色度还原算法
 
 |||||
 |-|-|-|-|
@@ -127,11 +145,15 @@
 
 ### CfL_Prediction
 
+色度还原算法
+
 |||||
 |-|-|-|-|
 | CfL_Prediction_Lite | <kbd>CHROMA</kbd> | 色度还原 |
 
 ### color
+
+色彩处理工具
 
 |||||
 |-|-|-|-|
@@ -145,15 +167,19 @@
 
 ### CuNNy
 
+仅适合2D动漫的超分算法
+
 变体质量由低到高排序（性能需求相反） `_veryfast` `_faster` `_fast` `_2x12` `_3x12` `_4x12` `_4x16` `_4x24` `_4x32` `_8x32`  
 变体 `_DS` 表示带降噪  
 变体 `_SOFT` 带自抗锯齿效果  
 
 |||||
 |-|-|-|-|
-| CuNNy_2x12_DS | <kbd>LUMA</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| CuNNy_2x12_DS | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 
 ### eq
+
+调色板
 
 |||||
 |-|-|-|-|
@@ -161,6 +187,8 @@
 | eq_yiq_RT | <kbd>MAIN</kbd> | 调色 |
 
 ### FSRCNNX
+
+超分算法
 
 变体质量由低到高排序（性能需求相反） `_8_0_4_1` `_16_0_4_1` `_56_16_4_1`  
 
@@ -172,6 +200,8 @@
 
 ### guided
 
+降噪算法
+
 变体质量由低到高排序（性能需求相反） `_s` `_fast` `无`  
 
 |||||
@@ -179,6 +209,8 @@
 | guided | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 降噪 |
 
 ### nlmeans
+
+降噪算法
 
 变体质量由低到高排序（性能需求相反） `_s` `_fast` `无`  
 变体 `_dx` 为 d3d11 后端特调以避免卡死问题  
@@ -189,6 +221,8 @@
 
 ### nnedi3
 
+超分算法
+
 变体质量由低到高排序（性能需求相反） `_nns16` `_nns32` `_nns64` `_nns128` `_nns256`  
 变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数  
 
@@ -198,6 +232,8 @@
 
 ### NVScaler
 
+上采样+锐化算法
+
 |||||
 |-|-|-|-|
 | NVScaler_RT | <kbd>LUMA</kbd> | 放大 | 触发的起始倍率 1.0 |
@@ -206,6 +242,8 @@
 | NVSharpen_rgb_RT | <kbd>OUTPUT</kbd> | 锐化 |
 
 ### ravu
+
+超分算法
 
 变体质量由低到高排序（性能需求相反） `_r2` `_r3` `_r4`  
 变体中涉及放大固定倍率 2x 3x 4x 的关联触发的起始倍率分别为 1.2 2.2 3.2  
@@ -223,6 +261,8 @@
 
 ### SSim
 
+mpv原生scale优化
+
 >[!Caution]
 >>这类着色器不太兼容其它用户着色器，仅匹配mpv的内部着色器。
 
@@ -232,6 +272,8 @@
 | SSimSuperRes_RT | <kbd>POSTKERNEL</kbd> | 放大优化 |  特殊，仅适合和`--scale`一起使用 |
 
 ### superxbr
+
+特化上采样
 
 >[!Important]
 >>这类着色器专项处理像素化风格，非常规用途。
@@ -244,6 +286,8 @@
 
 ### unsharp
 
+锐化
+
 |||||
 |-|-|-|-|
 | unsharp_RT | <kbd>SCALED</kbd> | 锐化/模糊 |
@@ -251,6 +295,8 @@
 | unsharpMask_RT | <kbd>MAIN</kbd> | 锐化/模糊 |
 
 ### ETC
+
+未分类
 
 |||||
 |-|-|-|-|
