@@ -304,6 +304,7 @@ mpv原生scale优化
 | fast_gaussian_blur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | faux_hdr_RT | <kbd>MAIN</kbd> | 调色 |
 | flip_RT | <kbd>MAINPRESUB</kbd> | 翻转 |
+| gaussianBlur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | gray_rgb_RT | <kbd>MAINPRESUB</kbd> | 灰度化 |
 | hdeband | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 去色带 |
 | LumaSharpen_RT | <kbd>LUMA</kbd> | 锐化 |
