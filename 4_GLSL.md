@@ -241,6 +241,15 @@
 | NVSharpen_RT | <kbd>LUMA</kbd> | 锐化 |
 | NVSharpen_rgb_RT | <kbd>OUTPUT</kbd> | 锐化 |
 
+### plane
+
+通道/平面相关工具
+
+|||||
+|-|-|-|-|
+| plane_block_RT | <kbd>LUMA</kbd> 或 <kbd>LUMA</kbd> | 屏蔽通道 |
+| plane_block_ob_RT | <kbd>NATIVE</kbd> 或 <kbd>MAINPRESUB</kbd> | 屏蔽通道+四宫格对比 |
+
 ### ravu
 
 超分算法
@@ -309,10 +318,10 @@ mpv原生scale优化
 | hdeband | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 去色带 |
 | LumaSharpen_RT | <kbd>LUMA</kbd> | 锐化 |
 | minblur_usm | <kbd>LUMA</kbd> | 锐化 |
+| mirror_RT | <kbd>OUTPUT</kbd> | 局部镜像 |
 | NLS_RT | <kbd>MAINPRESUB</kbd> | 特殊，用于非线性拉伸 |
 | pan_RT | <kbd>MAINPRESUB</kbd> | 画面平移 |
 | PixelClipper_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
-| plane_block_RT | <kbd>LUMA</kbd> | 屏蔽通道 |
 | TsubaUP | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | zoom_RT | <kbd>MAINPRESUB</kbd> | 画面变焦 |
 
