@@ -248,7 +248,8 @@
 |||||
 |-|-|-|-|
 | plane_block_RT | <kbd>LUMA</kbd> 或 <kbd>CHROMA</kbd> | 屏蔽通道 |
-| plane_block_ob_RT | <kbd>NATIVE</kbd> 或 <kbd>MAINPRESUB</kbd> | 屏蔽通道+四宫格对比 |
+| plane_split_RT | <kbd>NATIVE</kbd> 或 <kbd>MAINPRESUB</kbd> | 屏蔽通道+四宫格对比 |
+| plane_splitV2_RT | <kbd>SCALED</kbd> 或 <kbd>OUTPUT</kbd> | 屏蔽通道+四宫格对比 |
 
 ### ravu
 
