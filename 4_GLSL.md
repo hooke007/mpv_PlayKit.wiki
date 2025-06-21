@@ -215,7 +215,7 @@
 |||||
 |-|-|-|-|
 | FGCine_freebdl_RT | <kbd>MAINPRESUB</kbd> | 适合真人电影 |
-| Krell_pinkgirl_RT | <kbd>MAINPRESUB</kbd> | 粉红糖水风格 |
+| Krell_pinkgirl_RT | <kbd>MAINPRESUB</kbd> | 粉红糖水风格 | SDR |
 
 ### nlmeans
 
