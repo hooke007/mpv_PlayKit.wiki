@@ -208,6 +208,15 @@
 |-|-|-|-|
 | guided | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 降噪 |
 
+### ^LUT
+
+> 非族。仅表示把所有调色用的类lut归于此条目下。
+
+|||||
+|-|-|-|-|
+| FGCine_freebdl_RT | <kbd>MAINPRESUB</kbd> | 适合真人电影 |
+| Krell_pinkgirl_RT | <kbd>MAINPRESUB</kbd> | 粉红糖水风格 |
+
 ### nlmeans
 
 降噪算法
