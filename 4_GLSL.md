@@ -214,8 +214,8 @@
 
 |||||
 |-|-|-|-|
-| FGCine_freebdl_RT | <kbd>MAINPRESUB</kbd> | 适合真人电影 |
-| Krell_pinkgirl_RT | <kbd>MAINPRESUB</kbd> | 粉红糖水风格 | SDR |
+| FGCine_freebdl_RT | <kbd>MAINPRESUB</kbd> | 适合真人电影 | SDR/HDR2SDR |
+| Krell_pinkgirl_RT | <kbd>MAINPRESUB</kbd> | 粉红糖水风格 | SDR/HDR2SDR |
 
 ### nlmeans
 
