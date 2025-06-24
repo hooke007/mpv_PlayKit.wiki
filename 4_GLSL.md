@@ -332,6 +332,7 @@ mpv原生scale优化
 | NLS_RT | <kbd>MAINPRESUB</kbd> | 特殊，用于非线性拉伸 |
 | pan_RT | <kbd>MAINPRESUB</kbd> | 画面平移 |
 | PixelClipper_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
+| rotate_RT | <kbd>MAINPRESUB</kbd> | 画面旋转 |
 | TsubaUP | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | zoom_RT | <kbd>MAINPRESUB</kbd> | 画面变焦 |
 
