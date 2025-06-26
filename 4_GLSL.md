@@ -327,6 +327,7 @@ mpv原生scale优化
 | gaussianBlur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | gray_rgb_RT | <kbd>MAINPRESUB</kbd> | 灰度化 |
 | hdeband | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 去色带 |
+| letterbox_RT | <kbd>OUTPUT</kbd> | 锐化 |
 | LumaSharpen_RT | <kbd>LUMA</kbd> | 锐化 |
 | minblur_usm | <kbd>LUMA</kbd> | 锐化 |
 | mirror_RT | <kbd>OUTPUT</kbd> | 局部镜像 |
