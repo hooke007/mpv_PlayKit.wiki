@@ -320,6 +320,7 @@ mpv原生scale优化
 |||||
 |-|-|-|-|
 | deband_exFast_RT | <kbd>LUMA</kbd> | 去色带 |
+| dehaasn | <kbd>LUMA</kbd> | 预缩小亮度和色度平面 | 仅限在片源尺寸远大于输出尺寸时使用 |
 | fast_gaussian_blur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | faux_hdr_RT | <kbd>MAIN</kbd> | 调色 |
 | flip_RT | <kbd>MAINPRESUB</kbd> | 翻转 |
