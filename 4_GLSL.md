@@ -321,6 +321,7 @@ mpv原生scale优化
 |-|-|-|-|
 | deband_exFast_RT | <kbd>LUMA</kbd> | 去色带 |
 | dehaasn | <kbd>LUMA</kbd> | 预缩小亮度和色度平面 | 仅限在片源尺寸远大于输出尺寸时使用 |
+| deint_swa | <kbd>NATIVE</kbd> | 反交错/去隔行 |
 | fast_gaussian_blur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | faux_hdr_RT | <kbd>MAIN</kbd> | 调色 |
 | flip_RT | <kbd>MAINPRESUB</kbd> | 翻转 |
@@ -331,7 +332,7 @@ mpv原生scale优化
 | LumaSharpen_RT | <kbd>LUMA</kbd> | 锐化 |
 | minblur_usm | <kbd>LUMA</kbd> | 锐化 |
 | mirror_RT | <kbd>OUTPUT</kbd> | 局部镜像 |
-| NLS_RT | <kbd>MAINPRESUB</kbd> | 特殊，用于非线性拉伸 |
+| NLS_RT | <kbd>MAINPRESUB</kbd> | 特殊，用于非线性拉伸 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
 | pan_RT | <kbd>MAINPRESUB</kbd> | 画面平移 |
 | PixelClipper_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
 | rotate_RT | <kbd>MAINPRESUB</kbd> | 画面旋转 |
