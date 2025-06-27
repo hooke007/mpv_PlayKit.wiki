@@ -248,7 +248,7 @@
 | NVScaler_RT | <kbd>LUMA</kbd> | 放大 | 触发的起始倍率 1.0 |
 | NVScaler_rgb_RT | <kbd>OUTPUT</kbd> | 放大 | 触发的起始倍率 1.0 |
 | NVSharpen_RT | <kbd>LUMA</kbd> | 锐化 |
-| NVSharpen_rgb_RT | <kbd>OUTPUT</kbd> | 锐化 |
+| NVSharpen_rgb_RT | <kbd>SCALED</kbd> | 锐化 |
 
 ### plane
 
@@ -310,7 +310,7 @@ mpv原生scale优化
 |||||
 |-|-|-|-|
 | unsharp_RT | <kbd>SCALED</kbd> | 锐化/模糊 |
-| unsharp_masking_RT | <kbd>MAIN</kbd> | 锐化/模糊 |
+| unsharp_masking_RT | <kbd>SCALED</kbd> | 锐化/模糊 |
 | unsharpMask_RT | <kbd>MAIN</kbd> | 锐化/模糊 |
 
 ### ETC
