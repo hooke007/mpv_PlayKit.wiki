@@ -227,6 +227,15 @@
 | FGCine_freebdl_RT | <kbd>MAINPRESUB</kbd> 或 <kbd>OUTPUT</kbd> | 适合真人电影 | SDR/HDR2SDR |
 | Krell_pinkgirl_RT | <kbd>MAINPRESUB</kbd> 或 <kbd>OUTPUT</kbd> | 粉红糖水风格 | SDR/HDR2SDR |
 
+### mirror
+
+镜像
+
+|||||
+|-|-|-|-|
+| mirror_RT | <kbd>OUTPUT</kbd> | 局部镜像 |
+| mirror_sp_RT | <kbd>MAIN</kbd> | 竖屏视频的特殊镜像 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
+
 ### nlmeans
 
 降噪算法
@@ -341,7 +350,6 @@ mpv原生scale优化
 | gray_rgb_RT | <kbd>MAINPRESUB</kbd> | 灰度化 |
 | hdeband | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 去色带 |
 | letterbox_RT | <kbd>OUTPUT</kbd> | 屏蔽每边的自定义像素 |
-| mirror_RT | <kbd>OUTPUT</kbd> | 局部镜像 |
 | NLS_RT | <kbd>MAINPRESUB</kbd> | 特殊，用于非线性拉伸 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
 | pan_RT | <kbd>MAINPRESUB</kbd> | 画面平移 |
 | PixelClipper_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
