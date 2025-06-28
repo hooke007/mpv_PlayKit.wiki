@@ -179,13 +179,13 @@
 
 ### deint_swa
 
-反交错/去隔行
+单帧反交错/去隔行
 
 |||||
 |-|-|-|-|
-| deint_swa | <kbd>NATIVE</kbd> |
-| deint_swa_luma | <kbd>LUMA</kbd> |
-| deint_swa_RT | <kbd>SCALED</kbd> |
+| deint_swa | <kbd>NATIVE</kbd> | 反交错 |
+| deint_swa_luma | <kbd>LUMA</kbd> | 反交错 |
+| deint_swa_RT | <kbd>SCALED</kbd> | 反交错 |
 
 ### eq
 
