@@ -313,13 +313,15 @@ mpv原生scale优化
 | superxbr_rgb | <kbd>MAIN</kbd> | 放大2倍 |
 | superxbr_yuv | <kbd>NATIVE</kbd> | 放大2倍 |
 
-### unsharp
+### ^usm
 
-锐化
+>非族。仅表示所有基于USM计算的锐化/模糊类
 
 |||||
 |-|-|-|-|
+| minblur_usm | <kbd>LUMA</kbd> | 锐化 |
 | unsharp_RT | <kbd>SCALED</kbd> | 锐化/模糊 |
+| sharpen_complexV2_RT | <kbd>SCALED</kbd> | unsharp_RT 的锐化部分的改进版本 |
 | unsharp_masking_RT | <kbd>SCALED</kbd> | 锐化/模糊 |
 | unsharpMask_RT | <kbd>MAIN</kbd> | 锐化/模糊 |
 
@@ -339,7 +341,6 @@ mpv原生scale优化
 | hdeband | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 去色带 |
 | letterbox_RT | <kbd>OUTPUT</kbd> | 屏蔽每边的自定义像素 |
 | LumaSharpen_RT | <kbd>LUMA</kbd> | 锐化 |
-| minblur_usm | <kbd>LUMA</kbd> | 锐化 |
 | mirror_RT | <kbd>OUTPUT</kbd> | 局部镜像 |
 | NLS_RT | <kbd>MAINPRESUB</kbd> | 特殊，用于非线性拉伸 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
 | pan_RT | <kbd>MAINPRESUB</kbd> | 画面平移 |
