@@ -177,6 +177,16 @@
 |-|-|-|-|
 | CuNNy_2x12_DS | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 
+### deint_swa
+
+反交错/去隔行
+
+|||||
+|-|-|-|-|
+| deint_swa | <kbd>NATIVE</kbd> |
+| deint_swa_luma | <kbd>LUMA</kbd> |
+| deint_swa_RT | <kbd>SCALED</kbd> |
+
 ### eq
 
 调色板
@@ -321,7 +331,6 @@ mpv原生scale优化
 |-|-|-|-|
 | deband_exFast_RT | <kbd>LUMA</kbd> | 去色带 |
 | dehaasn | <kbd>LUMA</kbd> | 预缩小亮度和色度平面 | 仅限在片源尺寸远大于输出尺寸时使用 |
-| deint_swa | <kbd>NATIVE</kbd> | 反交错/去隔行 |
 | fast_gaussian_blur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | faux_hdr_RT | <kbd>MAIN</kbd> | 调色 |
 | flip_RT | <kbd>MAINPRESUB</kbd> | 翻转 |
