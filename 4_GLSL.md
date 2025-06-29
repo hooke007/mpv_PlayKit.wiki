@@ -278,6 +278,8 @@
 | plane_block_RT | <kbd>LUMA</kbd> 或 <kbd>CHROMA</kbd> | 屏蔽通道 |
 | plane_split_RT | <kbd>NATIVE</kbd> 或 <kbd>MAINPRESUB</kbd> | 屏蔽通道+四宫格对比 |
 | plane_splitV2_RT | <kbd>SCALED</kbd> 或 <kbd>OUTPUT</kbd> | 屏蔽通道+四宫格对比 |
+| plane_shift_yuv_RT | <kbd>NATIVE</kbd> | YUV平面偏移 |
+| plane_shift_rgb_RT | <kbd>MAINPRESUB</kbd> | RGB平面偏移 |
 
 ### ravu
 
