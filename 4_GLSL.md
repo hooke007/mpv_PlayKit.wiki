@@ -29,6 +29,7 @@
 | `_2x` `_x2` | 放大倍率 |
 | `_CMP` | 该着色器的类型为计算着色器 |
 | `_vk` | 须要在mpv中指定图形后端`vulkan` |
+| `_FX` | 带动态效果 |
 
 ***
 
@@ -300,6 +301,15 @@
 | ravu_zoom_ar_r2 | <kbd>LUMA</kbd> | 放大 | 触发的起始倍率 1.0 |
 | ravu_zoom_r2_chroma | <kbd>CHROMA</kbd> | 色度还原 |
 
+### rotate
+
+旋转
+
+|||||
+|-|-|-|-|
+| rotate_RT | <kbd>MAINPRESUB</kbd> | 画面旋转 |
+| rotateR_FX_RT | <kbd>OUTPUT</kbd> | 旋转动效 |
+
 ### SSim
 
 mpv原生scale优化
@@ -357,6 +367,5 @@ mpv原生scale优化
 | NLS_RT | <kbd>MAINPRESUB</kbd> | 特殊，用于非线性拉伸 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
 | pan_RT | <kbd>MAINPRESUB</kbd> | 画面平移 |
 | PixelClipper_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
-| rotate_RT | <kbd>MAINPRESUB</kbd> | 画面旋转 |
 | TsubaUP | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | zoom_RT | <kbd>MAINPRESUB</kbd> | 画面变焦 |
