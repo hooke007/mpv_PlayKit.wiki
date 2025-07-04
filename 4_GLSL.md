@@ -1,7 +1,7 @@
 # 用户着色器
 
 >[!Important]
->> 旧版文档 [《第三方用户着色器》](https://hooke007.github.io/unofficial/mpv_shaders.html) 大部分内容已过时/存在错误。如有冲突的描述，以下文为准。  
+>> 旧版文档 [<s>《第三方用户着色器》</s>](https://hooke007.github.io/unofficial/mpv_shaders.html) 大部分内容已过时/存在错误。如有冲突的描述，以下文为准。  
 >
 > 本章为用户着色器的基础说明和各族类的适用范围简介；  
 > 带参数着色器的使用文档见 [**《着色器的运行时可调节参数一览》**](https://github.com/hooke007/MPV_lazy/discussions/410)
@@ -11,7 +11,7 @@
 1. 当你在使用 [`--glsl-shaders="xxxx"`](https://mpv.io/manual/master/#options-glsl-shaders) 的时候，mpv读取你指定的着色器脚本文件（无扩展名限制）。  
 着色器脚本文件通常由多个HOOK块代码构成，每一块HOOK你可以理解成一个“小着色器”，每个“小着色器”前后“串联”协同工作组成这个完整的着色器文件。  
 2. 你可以打开一个着色器脚本文件，了解它的首个块指向的纹理 `//!HOOK XXX` ，这通常决定了整个着色器在渲染流水线中的起始插入或工作的位置。  
-用户着色器常见关联的纹理工作排序：（完整内容参见[《着色器处理阶段》](https://hooke007.github.io/official_misc/VO_shader_stages.html)）  
+用户着色器常见关联的纹理工作排序：（完整内容可稍后进一步阅读 [《vo_gpu的着色器处理阶段》](https://hooke007.github.io/official_misc/VO_shader_stages.html)）  
 <kbd>LUMA</kbd> ➡️ <kbd>CHROMA</kbd> ➡️ <kbd>NATIVE</kbd> ➡️ <kbd>MAINPRESUB</kbd> 或 <kbd>MAIN</kbd> ➡️ <kbd>POSTKERNEL</kbd> ➡️ <kbd>SCALED</kbd> ➡️ <kbd>OUTPUT</kbd>  
 不同着色器的如果首个块HOOK的纹理不同，它们会严格按照纹理位置依次工作，不因参数`--glsl-shaders`指定的顺序而改变；如果二者的首个块HOOK的纹理相同，这通常可以通过前述的参数影响实际的工作流程。  
 >[!Caution]
