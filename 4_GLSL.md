@@ -8,7 +8,7 @@
 
 ## 必要说明
 
-1. 当你在使用 [`--glsl-shaders="xxxx"`](https://mpv.io/manual/master/#options-glsl-shaders) 的时候，mpv读取你指定的着色器脚本文件（无扩展名限制）。  
+1. 当你在使用 [`--glsl-shaders="~~/shaders/xxxx.glsl"`](https://mpv.io/manual/master/#options-glsl-shaders) 的时候，mpv读取你指定的着色器脚本文件（无扩展名限制）。  
 着色器脚本文件通常由多个HOOK块代码构成，每一块HOOK你可以理解成一个“小着色器”，每个“小着色器”前后“串联”协同工作组成这个完整的着色器文件。  
 2. 你可以打开一个着色器脚本文件，了解它的首个块指向的纹理 `//!HOOK XXX` ，这通常决定了整个着色器在渲染流水线中的起始插入或工作的位置。  
 用户着色器常见关联的纹理工作排序：（完整内容可稍后进一步阅读 [《vo_gpu的着色器处理阶段》](https://hooke007.github.io/official_misc/VO_shader_stages.html)）  
