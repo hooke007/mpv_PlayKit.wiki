@@ -3,7 +3,8 @@
 >[!Important]
 >> 旧版文档 [《第三方用户着色器》](https://hooke007.github.io/unofficial/mpv_shaders.html) 大部分内容已过时/存在错误。如有冲突的描述，以下文为准。  
 >
-> 各个着色器参数文档见 [**《着色器的运行时可调节参数一览》**](https://github.com/hooke007/MPV_lazy/discussions/410)
+> 本章为用户着色器的基础说明和各族类的适用范围简介；  
+> 带参数着色器的使用文档见 [**《着色器的运行时可调节参数一览》**](https://github.com/hooke007/MPV_lazy/discussions/410)
 
 ## 必要说明
 
