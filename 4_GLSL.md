@@ -354,6 +354,7 @@ mpv原生scale优化
 
 |||||
 |-|-|-|-|
+| darkside_RT | <kbd>OUTPUT</kbd> | 晕影化 |
 | deband_exFast_RT | <kbd>LUMA</kbd> | 去色带 |
 | dehaasn | <kbd>LUMA</kbd> | 预缩小亮度和色度平面 | 仅限在片源尺寸远大于输出尺寸时使用 |
 | DPID_lite_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | 也许不如 `--dscale=bicubic --correct-downscaling=no` |
