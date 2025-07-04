@@ -1,7 +1,7 @@
 # 指令交互
 
 >[!Important]
->>旧版文档 [《快捷键自定义与控制台》](https://hooke007.github.io/unofficial/mpv_input.html) 的部分内容已过时/存在错误。如有冲突的描述，以下文为准。
+>>旧版文档 [<s>《快捷键自定义与控制台》</s>](https://hooke007.github.io/unofficial/mpv_input.html) 的部分内容已过时/存在错误。如有冲突的描述，以下文为准。
 
 mpv有个强大的内置脚本，在旧版本中是个叫做console的单脚本，在0.40.0版本中已被拆解成了三个脚本共同完成旧版的console的职能。  
 （讲述历史不是这篇的主题，为了简化理解，下文的“控制台”或"console"都是指代这群脚本的功能）
