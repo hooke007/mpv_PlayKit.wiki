@@ -241,6 +241,7 @@
 |-|-|-|-|
 | mirror_RT | <kbd>OUTPUT</kbd> | 局部镜像 |
 | mirror_sp_RT | <kbd>MAIN</kbd> | 竖屏视频的特殊镜像 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
+| mirror_fill_sp_RT | <kbd>MAIN</kbd> | 竖屏视频的背景镜像填充 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
 
 ### nlmeans
 
