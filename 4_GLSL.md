@@ -163,6 +163,7 @@
 |-|-|-|-|
 | color_alt_luma | <kbd>LUMA</kbd> | 反转亮度 |
 | color_alt_rgb | <kbd>MAINPRESUB</kbd> | 反色 |
+| color_BlindAid_RT | <kbd>OUTPUT</kbd> | 色觉辅助 |
 | colorlevel_expand | <kbd>MAINPRESUB</kbd> | 动态范围扩展（有限转全范围） |
 | colorlevel_expand_chroma | <kbd>CHROMA</kbd> | 动态范围扩展（有限转全范围） |
 | colorlevel_expand_luma | <kbd>LUMA</kbd> | 动态范围扩展（有限转全范围） |
