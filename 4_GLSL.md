@@ -147,6 +147,15 @@
 | JointBilateral_RT | <kbd>CHROMA</kbd> | 色度还原 |
 | KrigBilateral | <kbd>CHROMA</kbd> | 色度还原 |
 
+### box
+
+裁切与填充
+
+|||||
+|-|-|-|-|
+| box_crop_RT | <kbd>OUTPUT</kbd> | 屏蔽每边的自定义像素 |
+| box_pad_ada | <kbd>MAIN</kbd> | 自适应填充黑边 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
+
 ### CfL_Prediction
 
 色度还原算法
@@ -370,7 +379,6 @@ mpv原生scale优化
 | gaussianBlur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | gray_rgb_RT | <kbd>MAINPRESUB</kbd> | 灰度化 |
 | hdeband | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 去色带 |
-| letterbox_RT | <kbd>OUTPUT</kbd> | 屏蔽每边的自定义像素 |
 | NLS_RT | <kbd>MAINPRESUB</kbd> | 特殊，用于非线性拉伸 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
 | pan_RT | <kbd>MAINPRESUB</kbd> | 画面平移 |
 | PixelClipper_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
