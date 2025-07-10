@@ -147,14 +147,18 @@
 | JointBilateral_RT | <kbd>CHROMA</kbd> | 色度还原 |
 | KrigBilateral | <kbd>CHROMA</kbd> | 色度还原 |
 
-### box
+### ^Canvas
 
-裁切与填充
+> 非族。仅表示部分画布类工具的集合。
 
 |||||
 |-|-|-|-|
-| box_crop_RT | <kbd>OUTPUT</kbd> | 屏蔽每边的自定义像素 |
+| box_crop_RT | <kbd>OUTPUT</kbd> | 裁切每边的自定义像素 |
 | box_pad_ada | <kbd>MAIN</kbd> | 自适应填充黑边 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
+| flip_RT | <kbd>MAINPRESUB</kbd> | 翻转 |
+| NLS_RT | <kbd>MAINPRESUB</kbd> | 特殊，用于非线性拉伸 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
+| pan_RT | <kbd>MAINPRESUB</kbd> | 画面平移 |
+| zoom_RT | <kbd>MAINPRESUB</kbd> | 画面变焦 |
 
 ### CfL_Prediction
 
@@ -375,12 +379,7 @@ mpv原生scale优化
 | DPID_lite_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | 也许不如 `--dscale=bicubic --correct-downscaling=no` |
 | fast_gaussian_blur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | faux_hdr_RT | <kbd>MAIN</kbd> | 调色 |
-| flip_RT | <kbd>MAINPRESUB</kbd> | 翻转 |
 | gaussianBlur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
-| gray_rgb_RT | <kbd>MAINPRESUB</kbd> | 灰度化 |
 | hdeband | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 去色带 |
-| NLS_RT | <kbd>MAINPRESUB</kbd> | 特殊，用于非线性拉伸 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
-| pan_RT | <kbd>MAINPRESUB</kbd> | 画面平移 |
 | PixelClipper_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
 | TsubaUP | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
-| zoom_RT | <kbd>MAINPRESUB</kbd> | 画面变焦 |
