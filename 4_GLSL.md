@@ -380,6 +380,7 @@ mpv原生scale优化
 | fast_gaussian_blur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | faux_hdr_RT | <kbd>MAIN</kbd> | 调色 |
 | gaussianBlur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
+| harmony_RT | <kbd>OUTPUT</kbd> | 和谐指定区域 |
 | hdeband | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 去色带 |
 | PixelClipper_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
 | TsubaUP | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
