@@ -270,11 +270,13 @@
 降噪算法
 
 变体质量由低到高排序（性能需求相反） `_s` `_fast` `无`  
+变体 `_temporal` 利用了前帧参考  
 变体 `_dx` 为 d3d11 后端特调以避免卡死问题  
 
 |||||
 |-|-|-|-|
 | nlmeans | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> | 降噪 |
+| nlmeans_luma_RT | <kbd>LUMA</kbd> | 降噪 |
 
 ### nnedi3
 
