@@ -277,6 +277,8 @@
 |-|-|-|-|
 | nlmeans | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> | 降噪 |
 | nlmeans_luma_RT | <kbd>LUMA</kbd> | 降噪 |
+| | | |
+| knlm_lite_RT | <kbd>LUMA</kbd> | 降噪 | 非变体，轻量化实现 |
 
 ### nnedi3
 
