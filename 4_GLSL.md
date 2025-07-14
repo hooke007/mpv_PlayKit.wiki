@@ -212,6 +212,7 @@
 |||||
 |-|-|-|-|
 | eq_classic_RT | <kbd>MAIN</kbd> | 仿单色胶片质感 |
+| eq_ntsc_RT | <kbd>MAIN</kbd> | 仿NTSC电视色彩 |
 | eq_rgb_RT | <kbd>MAIN</kbd> | 任意偏移RGB值 |
 | eq_yiq_RT | <kbd>MAIN</kbd> | 任意偏移RGB值 |
 
