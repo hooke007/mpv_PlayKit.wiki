@@ -197,6 +197,16 @@
 |-|-|-|-|
 | CuNNy_2x12_DS | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 
+### ^Deband
+
+> 非族。仅表示把所有去色带算法归于此条目下。
+
+|||||
+|-|-|-|-|
+| hdeband | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 源去色带 |
+| hdeband_rgb_RT | <kbd>MAIN</kbd> | 后处理去色带 |
+| kgradfun_RT | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 源去色带 |
+
 ### deint_swa
 
 单帧反交错/去隔行
@@ -240,15 +250,6 @@
 |||||
 |-|-|-|-|
 | guided | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 降噪 |
-
-### hdeband
-
-去色带算法
-
-|||||
-|-|-|-|-|
-| hdeband | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 源去色带 |
-| hdeband_rgb_RT | <kbd>MAIN</kbd> | 后处理去色带 |
 
 ### ^LUT
 
@@ -390,7 +391,6 @@ mpv原生scale优化
 |||||
 |-|-|-|-|
 | darkside_RT | <kbd>OUTPUT</kbd> | 晕影化 |
-| deband_exFast_RT | <kbd>LUMA</kbd> | 去色带 |
 | dehaasn | <kbd>LUMA</kbd> | 预缩小亮度和色度平面 | 仅限在片源尺寸远大于输出尺寸时使用 |
 | denoise_gaussian_RT | <kbd>MAIN</kbd> | 高斯模糊式降噪 |
 | DPID_lite_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | 也许不如 `--dscale=bicubic --correct-downscaling=no` |
