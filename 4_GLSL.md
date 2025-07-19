@@ -399,5 +399,6 @@ mpv原生scale优化
 | faux_hdr_RT | <kbd>MAIN</kbd> | 调色 |
 | gaussianBlur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | harmony_RT | <kbd>OUTPUT</kbd> | 和谐指定区域 |
+| harmony_3LP_RT | <kbd>OUTPUT</kbd> | 和谐一至三块区域 |
 | PixelClipper_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
 | TsubaUP | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
