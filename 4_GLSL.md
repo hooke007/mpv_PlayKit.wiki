@@ -159,6 +159,8 @@
 | keystone_adjust_RT | <kbd>OUTPUT</kbd> | 梯形校正 |
 | NLS_RT | <kbd>MAINPRESUB</kbd> | 特殊，用于非线性拉伸 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
 | pan_RT | <kbd>MAINPRESUB</kbd> | 画面平移 |
+| rotate_RT | <kbd>MAINPRESUB</kbd> | 画面旋转 |
+| rotateR_FX_RT | <kbd>OUTPUT</kbd> | 旋转动效 | 在音频播放场景下，需要辅助的脚本命令 |
 | zoom_RT | <kbd>MAINPRESUB</kbd> | 画面变焦 |
 
 ### CfL_Prediction
@@ -337,15 +339,6 @@
 | ravu_3x_r2_yuv | <kbd>NATIVE</kbd> | 放大3倍 | 触发的起始倍率 2.2 |
 | ravu_zoom_ar_r2 | <kbd>LUMA</kbd> | 放大 | 触发的起始倍率 1.0 |
 | ravu_zoom_r2_chroma | <kbd>CHROMA</kbd> | 色度还原 |
-
-### rotate
-
-旋转
-
-|||||
-|-|-|-|-|
-| rotate_RT | <kbd>MAINPRESUB</kbd> | 画面旋转 |
-| rotateR_FX_RT | <kbd>OUTPUT</kbd> | 旋转动效 |
 
 ### SSim
 
