@@ -322,6 +322,16 @@
 | plane_shift_yuv_RT | <kbd>NATIVE</kbd> | YUV平面偏移 |
 | plane_shift_rgb_RT | <kbd>MAINPRESUB</kbd> | RGB平面偏移 |
 
+### QCOM_SGSR
+
+上采样+锐化
+
+|||||
+|-|-|-|-|
+| QCOM_SGSR_RT | <kbd>MAIN</kbd> | 上采样+锐化 |
+| QCOM_SGSR_luma_RT | <kbd>LUMA</kbd> | 上采样+锐化 |
+| kSGEDS_RT | <kbd>SCALED</kbd> | 锐化 |
+
 ### ravu
 
 超分算法
