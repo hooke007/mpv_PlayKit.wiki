@@ -227,6 +227,8 @@
 |||||
 |-|-|-|-|
 | eq_classic_RT | <kbd>MAIN</kbd> | 仿单色胶片质感 |
+| eq_HDRR_faux_RT | <kbd>MAIN</kbd> | 类HDRR（伪hdr） |
+| eq_HDRR_kfaux_RT | <kbd>LUMA</kbd> | 类HDRR（伪hdr） |
 | eq_ntsc_RT | <kbd>MAIN</kbd> | 仿NTSC电视色彩 |
 | eq_rgb_RT | <kbd>MAIN</kbd> | 任意偏移RGB值 |
 | eq_temperature_RT | <kbd>MAIN</kbd> | 色温增益 |
@@ -399,7 +401,6 @@ mpv原生scale优化
 | denoise_gaussian_RT | <kbd>MAIN</kbd> | 高斯模糊式降噪 |
 | DPID_lite_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | 也许不如 `--dscale=bicubic --correct-downscaling=no` |
 | fast_gaussian_blur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
-| faux_hdr_RT | <kbd>MAIN</kbd> | 调色 |
 | gaussianBlur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | harmony_RT | <kbd>OUTPUT</kbd> | 和谐指定区域 |
 | harmony_3LP_RT | <kbd>OUTPUT</kbd> | 和谐一至三块区域 |
