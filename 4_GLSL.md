@@ -226,6 +226,7 @@
 
 |||||
 |-|-|-|-|
+| eq_clarity_RT | <kbd>MAIN</kbd> | 局部对比度调节 |
 | eq_classic_RT | <kbd>MAIN</kbd> | 仿单色胶片质感 |
 | eq_HDRR_faux_RT | <kbd>MAIN</kbd> | 类HDRR（伪hdr） |
 | eq_HDRR_kfaux_RT | <kbd>LUMA</kbd> | 类HDRR（伪hdr） |
