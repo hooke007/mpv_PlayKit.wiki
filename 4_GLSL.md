@@ -402,7 +402,7 @@ mpv原生scale优化
 | denoise_gaussian_RT | <kbd>MAIN</kbd> | 高斯模糊式降噪 |
 | DPID_lite_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | 也许不如 `--dscale=bicubic --correct-downscaling=no` |
 | fast_gaussian_blur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
-| FineSharp_RT | <kbd>NATIVE</kbd> | 基于亮度的锐化 | 对片源的挑剔性高，要求较高的纯净度和密集纹理处不太锐利 |
+| FineSharp_RT | <kbd>LUMA</kbd> | 基于亮度的锐化 | 对片源的挑剔性高，要求较高的纯净度和密集纹理处不太锐利 |
 | gaussianBlur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | harmony_RT | <kbd>OUTPUT</kbd> | 和谐指定区域 |
 | harmony_3LP_RT | <kbd>OUTPUT</kbd> | 和谐一至三块区域 |
