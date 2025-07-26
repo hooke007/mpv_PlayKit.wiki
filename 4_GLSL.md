@@ -32,6 +32,7 @@
 |-|-|
 | `_RT` | 可运行时调节内部参数 |
 | `_2x` `_x2` | 放大倍率（数字为宽高的放大系数） |
+| `_lite` `_Lite` | 轻量版 |
 | `_CMP` | 该着色器的类型为计算着色器 |
 | `_vk` | 须要在mpv中指定图形后端`vulkan` |
 | `_FX` | 带动态效果 |
@@ -171,7 +172,8 @@
 
 |||||
 |-|-|-|-|
-| CfL_Prediction_Lite | <kbd>CHROMA</kbd> | 色度还原 |
+| CfL_Prediction_RT | <kbd>CHROMA</kbd> | 色度还原 |
+| CfL_Prediction_Lite | <kbd>CHROMA</kbd> | |
 
 ### color
 
