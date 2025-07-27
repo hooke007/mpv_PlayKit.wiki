@@ -337,7 +337,8 @@
 |||||
 |-|-|-|-|
 | QCOM_SGSR_RT | <kbd>MAIN</kbd> | 上采样+锐化 |
-| QCOM_SGSR_luma_RT | <kbd>LUMA</kbd> | 上采样+锐化 | agyild版 |
+| QCOM_SGSR_luma_RT | <kbd>LUMA</kbd> | 上采样+锐化（luma平面） | agyild版 |
+| QCOM_SGEDS_ms_RT | <kbd>POSTKERNEL</kbd> | 给 `--scale` 附加锐化 | 单边变形时可能无效 |
 | kSGEDS_RT | <kbd>SCALED</kbd> | 锐化 |
 
 ### ravu
