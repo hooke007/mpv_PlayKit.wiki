@@ -47,14 +47,15 @@
 |-|-|-|-|
 | ACNet_HDN_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 
-### adaptive_sharpen
+### Adaptive_sharpen
 
 锐化算法
 
 |||||
 |-|-|-|-|
-| adaptive_sharpen_luma_RT | <kbd>LUMA</kbd> | 锐化 |
-| adaptive_sharpen_RT | <kbd>SCALED</kbd> | 锐化 |
+| Adaptive_sharpen_RT | <kbd>SCALED</kbd> | 锐化 |
+| Adaptive_sharpen_lite_luma_RT | <kbd>LUMA</kbd> | 锐化（luma平面） | igv版 |
+| Adaptive_sharpen_lite_RT | <kbd>SCALED</kbd> | 锐化 | igv版 |
 
 ### AiUpscale
 
@@ -336,7 +337,7 @@
 |||||
 |-|-|-|-|
 | QCOM_SGSR_RT | <kbd>MAIN</kbd> | 上采样+锐化 |
-| QCOM_SGSR_luma_RT | <kbd>LUMA</kbd> | 上采样+锐化 |
+| QCOM_SGSR_luma_RT | <kbd>LUMA</kbd> | 上采样+锐化 | agyild版 |
 | kSGEDS_RT | <kbd>SCALED</kbd> | 锐化 |
 
 ### ravu
