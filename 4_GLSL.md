@@ -401,6 +401,7 @@ mpv原生scale优化
 
 |||||
 |-|-|-|-|
+| aWarpSharp2_RT | <kbd>LUMA</kbd> | 线条粗细调节 | 主要设计用于动漫的线条边缘，可能达成变相的锐化效果 |
 | darkside_RT | <kbd>OUTPUT</kbd> | 晕影化 |
 | dehaasn | <kbd>LUMA</kbd> | 预缩小亮度和色度平面 | 仅限在片源尺寸远大于输出尺寸时使用 |
 | denoise_gaussian_RT | <kbd>MAIN</kbd> | 高斯模糊式降噪 |
