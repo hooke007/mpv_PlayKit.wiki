@@ -395,13 +395,21 @@ mpv原生scale优化
 | unsharp_masking_RT | <kbd>SCALED</kbd> | 锐化/模糊 |
 | unsharpMask_RT | <kbd>MAIN</kbd> | 锐化/模糊 |
 
-### ETC
+### WarpSharp
 
-未分类
+线条粗细调节
 
 |||||
 |-|-|-|-|
-| aWarpSharp2_RT | <kbd>LUMA</kbd> | 线条粗细调节 | 主要设计用于动漫的线条边缘，可能达成变相的锐化效果 |
+| aWarpSharp2_RT | <kbd>LUMA</kbd> | 主要设计用于动漫的线条边缘，可达成变相的锐化效果 |
+| kwarpline_RT | <kbd>LUMA</kbd> | 主要设计用于动漫的线条边缘，可达成变相的锐化效果 |
+
+### ^ETC
+
+>非族。未分类合集
+
+|||||
+|-|-|-|-|
 | darkside_RT | <kbd>OUTPUT</kbd> | 晕影化 |
 | dehaasn | <kbd>LUMA</kbd> | 预缩小亮度和色度平面 | 仅限在片源尺寸远大于输出尺寸时使用 |
 | denoise_gaussian_RT | <kbd>MAIN</kbd> | 高斯模糊式降噪 |
@@ -411,6 +419,5 @@ mpv原生scale优化
 | gaussianBlur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | harmony_RT | <kbd>OUTPUT</kbd> | 和谐指定区域 |
 | harmony_3LP_RT | <kbd>OUTPUT</kbd> | 和谐一至三块区域 |
-| kwarpline_RT | <kbd>LUMA</kbd> | 线条粗细调节 | 主要设计用于动漫的线条边缘，可能达成变相的锐化效果 |
 | PixelClipper_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
 | TsubaUP | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
