@@ -225,6 +225,17 @@
 | deint_swa_luma | <kbd>LUMA</kbd> | 反交错 |
 | deint_swa_RT | <kbd>SCALED</kbd> | 反交错 |
 
+### DPID
+
+Rapid, Detail-Preserving Image Downscaling  
+降采样算法  
+> 也许不如 `--dscale=bicubic --correct-downscaling=no` 简单粗暴
+
+|||||
+|-|-|-|-|
+| DPID_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | |
+| DPID_lite_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | magpie版 |
+
 ### eq
 
 调色板
@@ -415,7 +426,6 @@ mpv原生scale优化
 | darkside_RT | <kbd>OUTPUT</kbd> | 晕影化 |
 | dehaasn | <kbd>LUMA</kbd> | 预缩小亮度和色度平面 | 仅限在片源尺寸远大于输出尺寸时使用 |
 | denoise_gaussian_RT | <kbd>MAIN</kbd> | 高斯模糊式降噪 |
-| DPID_lite_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | 也许不如 `--dscale=bicubic --correct-downscaling=no` |
 | fast_gaussian_blur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | FineSharp_RT | <kbd>LUMA</kbd> | 基于亮度的锐化 | 对片源的挑剔性高，要求较高的纯净度和密集纹理处不太锐利 |
 | gaussianBlur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
