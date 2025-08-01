@@ -101,7 +101,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的正式版本 0.8.3 （开发版本 0.8.4 ）**  
+**对应的正式版本 0.8.3 （开发版本 0.8.8 ）**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -1130,17 +1130,23 @@ STAB_HQ(input=?, vs_t=?)
 ```python
 UAI_NV_DML(input=?, clamp=False, model_pth="", fp16_qnt=True, gpu=0, gpu_t=2, vs_t=?)
 ```
+```python
+# 开发版
+UAI_NV_DML(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, gpu=0, gpu_t=2, vs_t=?)
+```
 
 基于dx12显卡加速的使用自定义的ONNX模型（仅支持放大类）
 
 ||||
 |:---|:---|:---|
 | <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
+| （开发版）<kbd>crc</kbd> | `True`\|`False` | 是否执行色彩恢复补偿 |
 | <kbd>model_pth</kbd> | 字符串 | 模型路径 |
 | <kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用混合fp16量化以提速 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 
+<kbd>crc</kbd> 仅适用于有明显错误偏色的模型，因为色彩变化可能就是模型设计的一部分。  
 <kbd>model_pth</kbd> 所用的模型仅支持部分onnx格式，可在下方链接中找到个人收集的兼容的第三方模型。  
 既支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`  
 也支持读取外部绝对路径，示例 `r"X:/xxx/yourmodel.onnx"`  
@@ -1159,18 +1165,24 @@ UAI_NV_DML(input=?, clamp=False, model_pth="", fp16_qnt=True, gpu=0, gpu_t=2, vs
 ```python
 UAI_MIGX(input=?, clamp=False, model_pth="", fp16_qnt=True, exh_tune=False, gpu=0, gpu_t=2, vs_t=?)
 ```
+```python
+# 开发版
+UAI_MIGX(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, exh_tune=False, gpu=0, gpu_t=2, vs_t=?)
+```
 
 基于RDNA显卡加速的使用自定义的ONNX模型（仅支持放大类）
 
 ||||
 |:---|:---|:---|
 | <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
+| （开发版）<kbd>crc</kbd> | `True`\|`False` | 是否执行色彩恢复补偿 |
 | <kbd>model_pth</kbd> | 字符串 | 模型路径 |
 | <kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用混合fp16量化以提速 |
 | <kbd>exh_tune</kbd> | `True`\|`False` | 穷举优化法 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 
+<kbd>crc</kbd> 仅适用于有明显错误偏色的模型，因为色彩变化可能就是模型设计的一部分。  
 <kbd>model_pth</kbd> 所用的模型仅支持部分onnx格式，可在下方链接中找到个人收集的兼容的第三方模型。  
 既支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`  
 也支持读取外部绝对路径，示例 `r"X:/xxx/yourmodel.onnx"`  
@@ -1189,12 +1201,16 @@ UAI_MIGX(input=?, clamp=False, model_pth="", fp16_qnt=True, exh_tune=False, gpu=
 ```python
 UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], int8_qnt=False, fp16_qnt=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
 ```
+```python
+UAI_NV_TRT(input=?, clamp=False, crc=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], int8_qnt=False, fp16_qnt=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
+```
 
 使用自定义的ONNX模型（仅支持放大类）
 
 ||||
 |:---|:---|:---|
 | <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
+| （开发版）<kbd>crc</kbd> | `True`\|`False` | 是否执行色彩恢复补偿 |
 | <kbd>model_pth</kbd> | 字符串 | 模型路径（支持fp16/fp32接口的模型） |
 | <kbd>opt_lv</kbd> | `0`\|`1`\|`2`\|`3`\|`4`\|`5` | 构建优化等级。等级越低引擎的生成越快，但可能需要占用更多的性能开销。等级过高可能无法正常生成引擎 |
 | <kbd>cuda_opt</kbd> | 整数组（仅限0或1） | 是否启用Cuda的相关优化，例如 `[1, 1, 1]` 即对应全部启用 cuda_graph cudnn cublas 。如果要加速引擎生成，则应全部禁用 |
@@ -1207,6 +1223,7 @@ UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], int
 | <kbd>res_max</kbd> | 整数组 | 模型的最大支持的分辨率，示例 `[1920, 1080]` |
 | <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
 
+<kbd>crc</kbd> 仅适用于有明显错误偏色的模型，因为色彩变化可能就是模型设计的一部分。  
 <kbd>model_pth</kbd> 所用的模型仅支持部分onnx格式，可在下方链接中找到个人收集的兼容的第三方模型。  
 既支持读取在同内建模型路径的模型，示例 `"test/yourmodel.onnx"`  
 也支持读取外部绝对路径，示例 `r"X:/xxx/yourmodel.onnx"`  
