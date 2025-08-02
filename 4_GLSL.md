@@ -423,6 +423,7 @@ mpv原生scale优化
 
 |||||
 |-|-|-|-|
+| AXAA | <kbd>MAIN</kbd> | 抗锯齿 |
 | darkside_RT | <kbd>OUTPUT</kbd> | 晕影化 |
 | dehaasn | <kbd>LUMA</kbd> | 预缩小亮度和色度平面 | 仅限在片源尺寸远大于输出尺寸时使用 |
 | denoise_gaussian_RT | <kbd>MAIN</kbd> | 高斯模糊式降噪 |
