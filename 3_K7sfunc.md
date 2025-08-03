@@ -101,7 +101,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的正式版本 0.8.3 （开发版本 0.8.8 ）**  
+**对应的正式版本 0.8.3 （开发版本 0.8.9 ）**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -200,17 +200,27 @@ FPS_CTRL(input=?, fps_in=23.976, fps_max=32.0, fps_out=None, fps_ret=False, vs_t
 
 > 所需依赖：[Anime4KCPP](https://vsdb.top/plugins/anime4kcpp)
 
+> （开发版）所需依赖：[Anime4KCPP v3](https://vsdb.top/plugins/anime4kcpp)
+
 ```python
 ACNET_STD(input=?, nr=1, nr_lv=1, gpu=0, gpu_m=1, vs_t=?)
 ```
+```python
+# 开发版
+ACNET_STD(input=?, model=1, model_var=0, turbo=False, gpu=0, gpu_m=1, vs_t=?)
+```
 
-使用acnet算法固定放大两倍，附带降噪（只适合Anime风格）。  
-追求速度应使用着色器版本，例如 [ACNet_HDN_L1.glsl](https://github.com/hooke007/MPV_lazy/blob/main/portable_config/shaders/ACNet_HDN_L1.glsl)
+使用acnet算法固定放大两倍（只适合Anime风格）。  
 
 ||||
 |:---|:---|:---|
 | <kbd>nr</kbd> | `0`\|`1` | 是否降噪， `0` 为禁用 |
 | <kbd>nr_lv</kbd> | `1`\|`2`\|`3` | 降噪强度 |
+| <kbd>nr</kbd> | | （开发版已移除） |
+| <kbd>nr_lv</kbd> | |（开发版已移除） |
+| （开发版参数）<kbd>model</kbd> | `1`\|`2`\|`3` | 使用的模型，分别对应 `acnet-gan` `acnet-hdn` `arnet-hdn` |
+| （开发版参数）<kbd>model_var</kbd> | `0`\| `1`\|`2`\|`3` | 模型的变体（仅对2号模型有效，表示为降噪强度），分别对应 `acnet-hdn0` `acnet-hdn1` `acnet-hdn2` `acnet-hdn3` |
+| （开发版参数）<kbd>turbo</kbd> | `True`\|`False` | 是否使用内部提速技巧 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_m</kbd> | `1`\|`2` | 选择其中一种显卡加速模式，分别对应 OpenCL Cuda |
 
