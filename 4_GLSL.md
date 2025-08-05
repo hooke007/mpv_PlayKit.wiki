@@ -375,7 +375,7 @@ Rapid, Detail-Preserving Image Downscaling
 mpv原生scale优化
 
 >[!Caution]
->>这类着色器不太兼容其它用户着色器，仅匹配mpv的内部着色器。
+>>这类着色器不太匹配其它用户着色器，仅完美匹配mpv的内部着色器。
 
 |||||
 |-|-|-|-|
