@@ -101,7 +101,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的正式版本 0.8.3 （开发版本 0.8.9 ）**  
+**对应的正式版本 0.8.9 （开发版本 0.8.x ）**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -198,15 +198,9 @@ FPS_CTRL(input=?, fps_in=23.976, fps_max=32.0, fps_out=None, fps_ret=False, vs_t
 
 ### ACNET_STD
 
-> 所需依赖：[Anime4KCPP](https://vsdb.top/plugins/anime4kcpp)
-
-> （开发版）所需依赖：[Anime4KCPP v3](https://vsdb.top/plugins/anime4kcpp)
+> 所需依赖：[Anime4KCPP v3](https://vsdb.top/plugins/anime4kcpp)
 
 ```python
-ACNET_STD(input=?, nr=1, nr_lv=1, gpu=0, gpu_m=1, vs_t=?)
-```
-```python
-# 开发版
 ACNET_STD(input=?, model=1, model_var=0, turbo=False, gpu=0, gpu_m=1, vs_t=?)
 ```
 
@@ -214,13 +208,9 @@ ACNET_STD(input=?, model=1, model_var=0, turbo=False, gpu=0, gpu_m=1, vs_t=?)
 
 ||||
 |:---|:---|:---|
-| <kbd>nr</kbd> | `0`\|`1` | 是否降噪， `0` 为禁用 |
-| <kbd>nr_lv</kbd> | `1`\|`2`\|`3` | 降噪强度 |
-| <kbd>nr</kbd> | | （开发版已移除） |
-| <kbd>nr_lv</kbd> | |（开发版已移除） |
-| （开发版参数）<kbd>model</kbd> | `1`\|`2`\|`3` | 使用的模型，分别对应 `acnet-gan` `acnet-hdn` `arnet-hdn` |
-| （开发版参数）<kbd>model_var</kbd> | `0`\| `1`\|`2`\|`3` | 模型的变体（仅对2号模型有效，表示为降噪强度），分别对应 `acnet-hdn0` `acnet-hdn1` `acnet-hdn2` `acnet-hdn3` |
-| （开发版参数）<kbd>turbo</kbd> | `True`\|`False` | 是否使用内部提速技巧 |
+| <kbd>model</kbd> | `1`\|`2`\|`3` | 使用的模型，分别对应 `acnet-gan` `acnet-hdn` `arnet-hdn` |
+| <kbd>model_var</kbd> | `0`\| `1`\|`2`\|`3` | 模型的变体（仅对2号模型有效，表示为降噪强度），分别对应 `acnet-hdn0` `acnet-hdn1` `acnet-hdn2` `acnet-hdn3` |
+| <kbd>turbo</kbd> | `True`\|`False` | 是否使用内部提速技巧 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_m</kbd> | `1`\|`2` | 选择其中一种显卡加速模式，分别对应 OpenCL Cuda |
 
@@ -989,11 +979,6 @@ DEBAND_STD(input=?, bd_range=15, bdy_rth=48, bdc_rth=48, grainy=48, grainc=48, s
 > 所需依赖：[Bwdif](https://vsdb.top/plugins/bwdif)
 
 ```python
-DEINT_LQ(input=?, deint_m=1, tff=True, vs_t=?)
-```
-
-```python
-# 开发版
 DEINT_LQ(input=?, iden=True, tff=True, vs_t=?)
 ```
 
@@ -1001,8 +986,6 @@ DEINT_LQ(input=?, iden=True, tff=True, vs_t=?)
 
 ||||
 |:---|:---|:---|
-| <kbd>deint_m</kbd> | `1`\|`2` | 去隔行的执行核心，分别对应 bob bwdif |
-| <kbd>deint_m</kbd> |  | 开发板已移除此参数 |
 | <kbd>iden</kbd> | `True`\|`False` | 是否输出双倍帧率 |
 | <kbd>tff</kbd> | `True`\|`False` | 是否顶场优先 |
 
@@ -1138,10 +1121,6 @@ STAB_HQ(input=?, vs_t=?)
 > plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
-UAI_NV_DML(input=?, clamp=False, model_pth="", fp16_qnt=True, gpu=0, gpu_t=2, vs_t=?)
-```
-```python
-# 开发版
 UAI_NV_DML(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, gpu=0, gpu_t=2, vs_t=?)
 ```
 
@@ -1150,7 +1129,7 @@ UAI_NV_DML(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, gpu=0, 
 ||||
 |:---|:---|:---|
 | <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
-| （开发版）<kbd>crc</kbd> | `True`\|`False` | 是否执行色彩恢复补偿 |
+| <kbd>crc</kbd> | `True`\|`False` | 是否执行色彩恢复补偿 |
 | <kbd>model_pth</kbd> | 字符串 | 模型路径 |
 | <kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用混合fp16量化以提速 |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
@@ -1173,10 +1152,6 @@ UAI_NV_DML(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, gpu=0, 
 > plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
-UAI_MIGX(input=?, clamp=False, model_pth="", fp16_qnt=True, exh_tune=False, gpu=0, gpu_t=2, vs_t=?)
-```
-```python
-# 开发版
 UAI_MIGX(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, exh_tune=False, gpu=0, gpu_t=2, vs_t=?)
 ```
 
@@ -1185,7 +1160,7 @@ UAI_MIGX(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, exh_tune=
 ||||
 |:---|:---|:---|
 | <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
-| （开发版）<kbd>crc</kbd> | `True`\|`False` | 是否执行色彩恢复补偿 |
+| <kbd>crc</kbd> | `True`\|`False` | 是否执行色彩恢复补偿 |
 | <kbd>model_pth</kbd> | 字符串 | 模型路径 |
 | <kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用混合fp16量化以提速 |
 | <kbd>exh_tune</kbd> | `True`\|`False` | 穷举优化法 |
@@ -1209,9 +1184,6 @@ UAI_MIGX(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, exh_tune=
 > plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
 
 ```python
-UAI_NV_TRT(input=?, clamp=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], int8_qnt=False, fp16_qnt=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
-```
-```python
 UAI_NV_TRT(input=?, clamp=False, crc=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], int8_qnt=False, fp16_qnt=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
 ```
 
@@ -1220,7 +1192,7 @@ UAI_NV_TRT(input=?, clamp=False, crc=False, model_pth="", opt_lv=3, cuda_opt=[0,
 ||||
 |:---|:---|:---|
 | <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
-| （开发版）<kbd>crc</kbd> | `True`\|`False` | 是否执行色彩恢复补偿 |
+| <kbd>crc</kbd> | `True`\|`False` | 是否执行色彩恢复补偿 |
 | <kbd>model_pth</kbd> | 字符串 | 模型路径（支持fp16/fp32接口的模型） |
 | <kbd>opt_lv</kbd> | `0`\|`1`\|`2`\|`3`\|`4`\|`5` | 构建优化等级。等级越低引擎的生成越快，但可能需要占用更多的性能开销。等级过高可能无法正常生成引擎 |
 | <kbd>cuda_opt</kbd> | 整数组（仅限0或1） | 是否启用Cuda的相关优化，例如 `[1, 1, 1]` 即对应全部启用 cuda_graph cudnn cublas 。如果要加速引擎生成，则应全部禁用 |
