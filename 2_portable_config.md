@@ -79,7 +79,7 @@ fontconfig在win的体验比较糟糕不如原生的DirectWrite，不推荐使�
 | |
 | auto_sub_fonts_dir.lua | 动态切换字幕字体目录 | _脚本内_ | 功能重合 auto_load_fonts |
 | contextmenu_plus.lua | 上下文菜单辅助构建 | _脚本设置文件_ | 部分功能重合 uosc |
-| input_plus.lua | 快捷指令增强 | _脚本内_ | 部分功能重合 uosc |
+| input_plus.lua | 快捷指令增强 | [#615](https://github.com/hooke007/MPV_lazy/discussions/615) | 部分功能重合 uosc |
 | playlist_osd.lua | 高级OSD播放列表 | _脚本内及设置文件_ | 部分功能重合 uosc |
 | save_global_props.lua | 保存并恢复属性值 | _脚本内及设置文件_ |
 | stats.lua | 统计数据（汉化） | _脚本内_ | 完全冲突 stats{内部脚本} |
