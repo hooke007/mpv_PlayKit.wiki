@@ -428,6 +428,7 @@ mpv原生scale优化
 | dehaasn | <kbd>LUMA</kbd> | 预缩小亮度和色度平面 | 仅限在片源尺寸远大于输出尺寸时使用 |
 | denoise_gaussian_RT | <kbd>MAIN</kbd> | 高斯模糊式降噪 |
 | fast_gaussian_blur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
+| FAAA_RT | <kbd>MAIN</kbd> | 抗锯齿 |
 | FineSharp_RT | <kbd>LUMA</kbd> | 基于亮度的锐化 | 对片源的挑剔性高，要求较高的纯净度和密集纹理处不太锐利 |
 | gaussianBlur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | harmony_RT | <kbd>OUTPUT</kbd> | 和谐指定区域 |
