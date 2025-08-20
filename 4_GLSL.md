@@ -45,9 +45,11 @@
 
 |||||
 |-|-|-|-|
-| AXAA | <kbd>MAIN</kbd> | 后处理抗锯齿 |
+| AXAA | <kbd>MAIN</kbd> | 后处理抗锯齿 | FXAA改版 |
 | AXAA_md | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 | 需要 `--correct-downscaling=no` |
-| FAAA_RT | <kbd>MAIN</kbd> | 后处理抗锯齿 |
+| DLAA_RT | <kbd>MAIN</kbd> | 后处理抗锯齿 | _和英伟达没关系_ |
+| DLAA_md_RT | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 | 需要 `--correct-downscaling=no` |
+| FAAA_RT | <kbd>MAIN</kbd> | 后处理抗锯齿 | FXAA改版 |
 | FAAA_md_RT | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 | 需要 `--correct-downscaling=no` |
 
 ### ACNet
