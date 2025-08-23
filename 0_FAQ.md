@@ -1,13 +1,19 @@
 常见问题解答  
-ver.20250610
+ver.20250823
 
 >如无特别说明，以下的每个问答都是基于Windows单平台的情况。
 
+## 单独下载或更新主程序
+
+>真的有人不知道哪里下载 `mpv.exe`
+
+https://mpv.io/installation/
+
 ## 懒人包是什么
 
-懒人包即 mpv-lazy ，相当于新手包，但由于mpv的复杂特性它其实并没法让你做到懒，只能增加初始易用度，略微减少学习成本。使用前务必完整阅读[《新快速说明》](https://github.com/hooke007/MPV_lazy/discussions/194)  
+懒人包即 mpv-lazy ，相当于新手包（这不代表极低的使用门槛），由于mpv的复杂特性它其实也并没法让你做到极致的懒，只能增加初始易用度，略微减少学习成本。使用前务必完整阅读[《新快速说明》](https://github.com/hooke007/MPV_lazy/discussions/194)  
 如果你想打好mpv的使用基础，那我依然推荐阅读[《win10/11 mpv播放器通用教程》](https://hooke007.github.io/unofficial/mpv_start.html)。  
-这个项目的名字叫 MPV_lazy ，两者并不相同，只是当初起名没想那么多很随意的产物。mpv-lazy 只内置了少数 MPV_lazy 的组件。
+这个项目的名字叫 MPV_lazy ，两者并不相同，只是当初起名没想那么多很随意的产物。mpv-lazy 只内置了一部分 MPV_lazy 的组件。
 
 ## 如何修改设置/快捷键
 
