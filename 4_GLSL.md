@@ -51,6 +51,8 @@
 | DLAA_md_RT | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 | 需要 `--correct-downscaling=no` |
 | FAAA_RT | <kbd>MAIN</kbd> | 后处理抗锯齿 | FXAA改版 |
 | FAAA_md_RT | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 | 需要 `--correct-downscaling=no` |
+| Intel_CMAA2_lite | <kbd>MAIN</kbd> | 后处理抗锯齿 | Magpie版 |
+| Intel_CMAA2_lite_md | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 | 需要 `--correct-downscaling=no` |
 
 ### ACNet
 
@@ -247,7 +249,7 @@ Rapid, Detail-Preserving Image Downscaling
 |||||
 |-|-|-|-|
 | DPID_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | |
-| DPID_lite_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | magpie版 |
+| DPID_lite_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | Magpie版 |
 
 ### eq
 
