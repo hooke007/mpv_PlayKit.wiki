@@ -182,6 +182,11 @@
 | rotateR_FX_RT | <kbd>OUTPUT</kbd> | 旋转动效 | 在音频播放场景下，需要辅助的脚本命令 |
 | zoom_RT | <kbd>MAINPRESUB</kbd> | 画面变焦 |
 
+|||||
+|-|-|-|-|
+| MandelbrotSet_lite_FX_RT | <kbd>OUTPUT</kbd> | 曼德博集合动效 | 在音频播放场景下，需要辅助的脚本命令 |
+| MandelbrotSet_p3d_FX_RT | <kbd>OUTPUT</kbd> | 曼德博集合动效 | 在音频播放场景下，需要辅助的脚本命令 |
+
 ### CfL_Prediction
 
 色度还原算法
