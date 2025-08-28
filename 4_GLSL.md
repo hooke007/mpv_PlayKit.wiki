@@ -355,7 +355,7 @@ Rapid, Detail-Preserving Image Downscaling
 
 |||||
 |-|-|-|-|
-| hqx_lite_RT | <kbd>MAIN</kbd> | 放大用户指定的倍率 |
+| hqx_lite_RT | <kbd>MAIN</kbd> | 放大用户指定的倍率 | 限制的最大输入分辨率为2048x2048 |
 | superxbr | <kbd>LUMA</kbd> | 放大2倍 |
 | superxbr_rgb | <kbd>MAIN</kbd> | 放大2倍 |
 | superxbr_yuv | <kbd>NATIVE</kbd> | 放大2倍 |
