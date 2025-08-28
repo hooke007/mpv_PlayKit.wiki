@@ -349,6 +349,17 @@ Rapid, Detail-Preserving Image Downscaling
 | NVSharpen_RT | <kbd>LUMA</kbd> | 锐化 |
 | NVSharpen_rgb_RT | <kbd>SCALED</kbd> | 锐化 |
 
+### ^Pixel-art
+
+>非族。仅表示把所有像素艺术的处理算法归于此条目下。
+
+|||||
+|-|-|-|-|
+| hqx_lite_RT | <kbd>MAIN</kbd> | 放大用户指定的倍率 |
+| superxbr | <kbd>LUMA</kbd> | 放大2倍 |
+| superxbr_rgb | <kbd>MAIN</kbd> | 放大2倍 |
+| superxbr_yuv | <kbd>NATIVE</kbd> | 放大2倍 |
+
 ### plane
 
 通道/平面相关工具
@@ -401,19 +412,6 @@ mpv原生scale优化
 |-|-|-|-|
 | SSimDownscaler_RT | <kbd>POSTKERNEL</kbd> | 缩小优化 | 特殊，仅适合和`--dscale`一起使用 |
 | SSimSuperRes_RT | <kbd>POSTKERNEL</kbd> | 放大优化 |  特殊，仅适合和`--scale`一起使用 |
-
-### superxbr
-
-特化上采样
-
->[!Important]
->>这类着色器专项处理像素化风格，非常规用途。
-
-|||||
-|-|-|-|-|
-| superxbr | <kbd>LUMA</kbd> | 放大2倍 |
-| superxbr_rgb | <kbd>MAIN</kbd> | 放大2倍 |
-| superxbr_yuv | <kbd>NATIVE</kbd> | 放大2倍 |
 
 ### ^USM
 
