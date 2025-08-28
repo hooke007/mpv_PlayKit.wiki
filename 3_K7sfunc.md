@@ -392,7 +392,7 @@ WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, vs_t=?)
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 
->[!NOTE]
+>[!NOTE]  
 >使用 vsAMD/vsNV 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_1.waifu-models.7z`  
 >解压相关文件到指定路径中，示例 `.../mpv-lazy/vs-plugins/models/waifu2x/upconv_7_anime_style_art_rgb/noise0_scale2.0x_model.onnx`
 
@@ -427,7 +427,7 @@ WAIFU_NV(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, st_eng=False, w
 
 在禁用 <kbd>lt_hd</kbd> 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。  
 
->[!NOTE]
+>[!NOTE]  
 >使用 vsNV 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_1.waifu-models.7z`  
 >解压相关文件到指定路径中，示例 `.../mpv-lazy/vs-plugins/models/waifu2x/upconv_7_anime_style_art_rgb/noise0_scale2.0x_model.onnx`
 
@@ -516,6 +516,11 @@ MVT_MQ(input=?, fps_in=23.976, fps_out=59.940, qty_lv=1, block=True, blksize=8, 
 
 ### RIFE_STD
 
+>[!CAUTION]
+>对Windows用户已过时，换用 [RIFE_DML](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc#rife_dml)
+
+<details>
+
 > 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [RIFE(fork)](https://github.com/styler00dollar/VapourSynth-RIFE-ncnn-Vulkan) + [VMAF](https://vsdb.top/plugins/vmaf)
 
 ```python
@@ -537,6 +542,12 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 
 性能需求 —— 模型4.26heavy > 4.26 > 2.25lite > 4.6 ，ensemble版模型 > 常规版。4.25 4.26系列 没有ensemble版模型
+
+>[!NOTE]  
+>使用 vsNV 包的用户：此功能所需的核心组件及所有模型均不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.x_x_x.rife_std-core_models.7z`  
+>解压相关文件到指定路径中，示例 `.../mpv-lazy/vs-plugins/librife_windows_x86-64.dll`
+
+</details>
 
 ***
 
