@@ -264,6 +264,7 @@ Rapid, Detail-Preserving Image Downscaling
 |-|-|-|-|
 | eq_clarity_RT | <kbd>MAIN</kbd> | 局部对比度调节 |
 | eq_classic_RT | <kbd>MAIN</kbd> | 仿单色胶片质感 |
+| eq_ColorBlindSim_RT | <kbd>SCALLED</kbd> | 色盲模拟 |
 | eq_HDRR_faux_RT | <kbd>MAIN</kbd> | 类HDRR（伪hdr） |
 | eq_HDRR_kfaux_RT | <kbd>LUMA</kbd> | 类HDRR（伪hdr） |
 | eq_ntsc_RT | <kbd>MAIN</kbd> | 仿NTSC电视色彩 |
