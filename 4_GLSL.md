@@ -357,6 +357,9 @@ Rapid, Detail-Preserving Image Downscaling
 |||||
 |-|-|-|-|
 | hqx_lite_RT | <kbd>MAIN</kbd> | 放大用户指定的倍率 | 限制的最大输出分辨率为8192x8192 |
+| hqx_x2 | <kbd>MAIN</kbd> | 放大2倍 | 限制的最大输出分辨率为8192x8192 |
+| hqx_x3 | <kbd>MAIN</kbd> | 放大3倍 | 限制的最大输出分辨率为8192x8192 |
+| hqx_x4 | <kbd>MAIN</kbd> | 放大4倍 | 限制的最大输出分辨率为8192x8192 |
 | superxbr | <kbd>LUMA</kbd> | 放大2倍 |
 | superxbr_rgb | <kbd>MAIN</kbd> | 放大2倍 |
 | superxbr_yuv | <kbd>NATIVE</kbd> | 放大2倍 |
