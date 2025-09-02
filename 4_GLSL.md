@@ -352,7 +352,7 @@ Rapid, Detail-Preserving Image Downscaling
 
 ### ^Pixel-art
 
->非族。仅表示把所有像素艺术的处理算法归于此条目下。
+>非族。仅表示把部分像素艺术的处理算法归于此条目下。
 
 |||||
 |-|-|-|-|
