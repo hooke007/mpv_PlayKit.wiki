@@ -11,14 +11,14 @@ https://mpv.io/installation/
 
 ## 懒人包是什么
 
-懒人包即 mpv-lazy ，相当于新手包（这不代表极低的使用门槛），由于mpv的复杂特性它其实也并没法让你做到极致的懒，只能增加初始易用度，略微减少学习成本。使用前务必完整阅读[《新快速说明》](https://github.com/hooke007/MPV_lazy/discussions/194)  
+懒人包即 mpv-lazy ，相当于新手包（这不代表极低的使用门槛），由于mpv的复杂特性它其实也并没法让你做到极致的懒，只能增加初始易用度，略微减少学习成本。使用前务必完整阅读[《新快速说明》](https://github.com/hooke007/mpv_PlayKit/discussions/194)  
 如果你想打好mpv的使用基础，那我依然推荐阅读[《win10/11 mpv播放器通用教程》](https://hooke007.github.io/unofficial/mpv_start.html)。  
-这个项目的名字叫 MPV_lazy ，两者并不相同，只是当初起名没想那么多很随意的产物。mpv-lazy 只内置了一部分 MPV_lazy 的组件。
+这个项目的旧名叫 <s>MPV_lazy</s> ，两者并不相同，只是当初起名没想那么多很随意的产物。mpv-lazy 只内置了一部分 mpv_PlayKit 的组件。
 
 ## 如何修改设置/快捷键
 
 假如还未阅读过前述的两个说明，这里做个简短概括。  
-一般情况下，可修改主设置目录中的 `mpv.conf` 和 `input.conf` 文件。可以参考[《Wiki的portable_config分页》](https://github.com/hooke007/MPV_lazy/wiki/2_portable_config)和仓库的目录结构。  
+一般情况下，可修改主设置目录中的 `mpv.conf` 和 `input.conf` 文件。可以参考[《Wiki的portable_config分页》](https://github.com/hooke007/mpv_PlayKit/wiki/2_portable_config)和仓库的目录结构。  
 主设置目录在[不同系统上不同](https://mpv.io/manual/master/#files)，本仓库是以Windows的便携式设置为基础。  
 主快捷键文件也可以改变，懒人包当前使用的是自定义的 `input_uosc.conf` 文件。
 
@@ -58,7 +58,7 @@ demuxer-max-back-bytes = 1048MiB   # 也可以给个较高的前缓存量防止m
 >2.以管理员模式运行`umpv-install.bat`即把此模式设为默认。  
 >如需兼容其它也使用`--input-ipc-server`的脚本或程序，可修改`umpv.conf`内的启动参数  
 
-其它方式见关联讨论：[《（伪）单实例模式》](https://github.com/hooke007/MPV_lazy/discussions/543)
+其它方式见关联讨论：[《（伪）单实例模式》](https://github.com/hooke007/mpv_PlayKit/discussions/543)
 
 ## 特定单个文件的设置
 
@@ -85,7 +85,7 @@ demuxer-max-back-bytes = 1048MiB   # 也可以给个较高的前缓存量防止m
 >[!IMPORTANT]
 >此界面的元素和对应的操作按钮功能都可能随版本更新而不断变化，以官方说明为准 https://mpv.io/manual/master/#the-interface  
 
-mpv-lazy 当前使用uosc作为第三方的界面，详见 [#186](https://github.com/hooke007/MPV_lazy/discussions/186)
+mpv-lazy 当前使用uosc作为第三方的界面，详见 [#186](https://github.com/hooke007/mpv_PlayKit/discussions/186)
 
 ## 高分屏的界面元素过小
 
@@ -134,7 +134,7 @@ mpv的初始快捷键 <kbd>左键</kbd><kbd>右键</kbd> 或 原始osc时间轴�
 
 可以简单的类比成directshow架构播放器里的“视频渲染器”选项。  
 `--vo=gpu`是当下几乎完美的选择，`gpu-next`的定位是继任者但尚未完善。  
-gpu-next 新增了很多功能（例如杜比视界的基本播放），一些gpu原有的功能表现也不完全一致，参见 [#39](https://github.com/hooke007/MPV_lazy/discussions/39)
+gpu-next 新增了很多功能（例如杜比视界的基本播放），一些gpu原有的功能表现也不完全一致，参见 [#39](https://github.com/hooke007/mpv_PlayKit/discussions/39)
 
 >[!IMPORTANT]
 >_以下内容除非特别注明，都默认是在描述--vo=gpu下的特性。_
@@ -289,12 +289,12 @@ hdr-scene-threshold-high = 10
 
 ## HDR转SDR色调映射时的画面亮度过低
 
-可能是hdr片源制作上的缺陷或过度不匹配。详见 [#586](https://github.com/hooke007/MPV_lazy/discussions/586)
+可能是hdr片源制作上的缺陷或过度不匹配。详见 [#586](https://github.com/hooke007/mpv_PlayKit/discussions/586)
 
 ## 杜比视界偏色
 
 `--vo=gpu` 不支持dovi的正常渲染，改用 `--vo=gpu-next` 。  
-_但是 gpu-next 存在大量功能差异，参见 [#39](https://github.com/hooke007/MPV_lazy/discussions/39)_
+_但是 gpu-next 存在大量功能差异，参见 [#39](https://github.com/hooke007/mpv_PlayKit/discussions/39)_
 
 >[!IMPORTANT]
 >此处仅表示转换为一般SDR播放。如需模拟HDR直出，参见下文的 **“杜比视界模拟HDR直出”**。  
@@ -405,7 +405,7 @@ sub-ass-use-video-data = aspect-ratio
 ```
 >[!WARNING]
 >这会使部分字幕的边框阴影加粗，如果很在意这个缺陷，建议转 input.conf 制作运行时切换的方案。  
->此示例及产生的副作用参见 [#310](https://github.com/hooke007/MPV_lazy/discussions/310#discussion-5192039)
+>此示例及产生的副作用参见 [#310](https://github.com/hooke007/mpv_PlayKit/discussions/310#discussion-5192039)
 
 >[!NOTE]
 >>旧版本mpv使用该参数替代 `sub-ass-vsfilter-blur-compat=no`
@@ -413,7 +413,7 @@ sub-ass-use-video-data = aspect-ratio
 #### - 仅宽度被拉伸
 
 另一种情况发生在源视频为非常规比例，而字幕制作时并不匹配。  
-<img width=400 src="https://github.com/hooke007/MPV_lazy/assets/41094733/b2be2e71-c3d8-47c2-826f-20b43d44d8c5"> ... <img width=400 src="https://github.com/hooke007/MPV_lazy/assets/41094733/ca337b99-5954-49b1-a5cc-de1ae3f60c93">
+<img width=400 src="https://github.com/hooke007/mpv_PlayKit/assets/41094733/b2be2e71-c3d8-47c2-826f-20b43d44d8c5"> ... <img width=400 src="https://github.com/hooke007/mpv_PlayKit/assets/41094733/ca337b99-5954-49b1-a5cc-de1ae3f60c93">
 
 建议用 input.conf 快捷键方案临时禁用
 ```ini
@@ -559,7 +559,7 @@ _`--save-position-on-quit=yes`并非你想象的保存播放器的状态，它�
 [`--cscale`](https://mpv.io/manual/master/#options-cscale)
 
 一般视频看不出来？正常，首先人眼对亮度平面的敏感度远高于色度平面；其次，因为你没有特殊的母源作为参考。  
-[chroma-444.png](https://github.com/hooke007/MPV_lazy/blob/obs/Temp/IMG/chroma-444.png) 当基准， [chroma-420.jpg](https://github.com/hooke007/MPV_lazy/blob/obs/Temp/IMG/chroma-420.jpg) 是经过预处理的色度半采样成品，分别打开多个mpv空窗口，分别拖入进行对比。
+[chroma-444.png](https://github.com/hooke007/mpv_PlayKit/blob/obs/Temp/IMG/chroma-444.png) 当基准， [chroma-420.jpg](https://github.com/hooke007/mpv_PlayKit/blob/obs/Temp/IMG/chroma-420.jpg) 是经过预处理的色度半采样成品，分别打开多个mpv空窗口，分别拖入进行对比。
 
 按以下流程操作：  
 - 在 **mpv.conf** 中设置 `image-display-duration=inf` 防止1秒读图后自动关闭
@@ -568,11 +568,11 @@ _`--save-position-on-quit=yes`并非你想象的保存播放器的状态，它�
   <key> cycle-values cscale "bilinear" "spline36" "sinc" "lanczos" "jinc" "bicubic" "catmull_rom"
   ```  
   不嫌烦的话，也可以在运行时调出控制台console，输入例如 `set cscale ewa_lanczos` 的命令手动切换某个算法  
-（当然也别忘了和高质量的色度升频着色器 [KrigBilateral](https://github.com/hooke007/MPV_lazy/blob/main/portable_config/shaders/KrigBilateral.glsl) 作对比）
+（当然也别忘了和高质量的色度升频着色器 [KrigBilateral](https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/shaders/KrigBilateral.glsl) 作对比）
 
 我的简单测试结果 —— 从左上到右下分别是：无损源，bilinear，catmull_rom，KrigBilateral  
 在这个案例下KrigBilateral几乎完美的还原了损失的色彩，但在实际影片中的绝大多数场景下，除了nearest外几乎很难感知差异（会产生色度锯齿）。所以建议在资源有限的情况下不要浪费性能在--cscale上  
-<img width=800 src="https://github.com/hooke007/MPV_lazy/blob/obs/Temp/IMG/chroma-diff.png">
+<img width=800 src="https://github.com/hooke007/mpv_PlayKit/blob/obs/Temp/IMG/chroma-diff.png">
 
 >[!TIP]
 >这是极端特例，图中字母笔画只有1像素宽度，这是形成如此巨大反差的最大因素；  
@@ -596,7 +596,7 @@ graph LR
 
 调用顺序的改变也影响效果的改变，在不影响结果的前提下，可以合并同类滤镜减少性能损耗。  
 >例如 `--vf=vapoursynth="test1.vpy",vapoursynth="test2.vpy"` 即如果你需要调用两次vs滤镜的不同脚本，建议手动合并两脚本实现只调用一次该滤镜 `--vf=vapoursynth="test3.vpy"` 。  
-这也是 k7sfunc 产生的初衷，详情参见对于文档 [《vpy的设计与优化思路》](https://github.com/hooke007/MPV_lazy/discussions/313)
+这也是 k7sfunc 产生的初衷，详情参见对于文档 [《vpy的设计与优化思路》](https://github.com/hooke007/mpv_PlayKit/discussions/313)
 
 对shader来讲，这是个十分复杂的子流程（参见 [《着色器处理阶段》](https://hooke007.github.io/official_misc/VO_shader_stages.html)）  
 内置着色器（例如最常见的 `--scale` ）它的应用顺序是始终固定的。  

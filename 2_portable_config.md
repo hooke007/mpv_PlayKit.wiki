@@ -2,7 +2,7 @@
 
 _点击段标题右侧的emoji可跳转到对应的文件夹_
 
-### 主设置目录 [🔗](https://github.com/hooke007/MPV_lazy/tree/main/portable_config)
+### 主设置目录 [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config)
 
 > **mpv-lazy/portable_config**  
 > **这是win环境下使用mpv的最高优先级设置文件夹**
@@ -27,9 +27,9 @@ _点击段标题右侧的emoji可跳转到对应的文件夹_
 | script-opts.conf | 管理脚本选项（非必要、我的个人指定） |
 
 追加关联文档：
-- [《窗口系列参数 补充内容》](https://github.com/hooke007/MPV_lazy/discussions/69)
-- [《profiles 补充内容》](https://github.com/hooke007/MPV_lazy/discussions/42)
-- [《实用向的滤镜》](https://github.com/hooke007/MPV_lazy/discussions/120)
+- [《窗口系列参数 补充内容》](https://github.com/hooke007/mpv_PlayKit/discussions/69)
+- [《profiles 补充内容》](https://github.com/hooke007/mpv_PlayKit/discussions/42)
+- [《实用向的滤镜》](https://github.com/hooke007/mpv_PlayKit/discussions/120)
 
 #### 快捷键管理
 
@@ -37,7 +37,7 @@ _点击段标题右侧的emoji可跳转到对应的文件夹_
 不使用原始设定的理由是：第三方脚本扩展了原始的 input 语法，使用额外的文件以示区分。
 
 追加关联文档：
-- [《动态切换快捷键方案》](https://github.com/hooke007/MPV_lazy/discussions/415)
+- [《动态切换快捷键方案》](https://github.com/hooke007/mpv_PlayKit/discussions/415)
 
 #### FONTCONFIG
 
@@ -47,7 +47,7 @@ fontconfig在win的体验比较糟糕不如原生的DirectWrite，不推荐使�
 
 #### 使用主设置文件管理脚本选项
 
-阅读 [《集中化管理mpv的脚本选项》](https://github.com/hooke007/MPV_lazy/discussions/126) 了解详情
+阅读 [《集中化管理mpv的脚本选项》](https://github.com/hooke007/mpv_PlayKit/discussions/126) 了解详情
 
 ***
 
@@ -66,35 +66,35 @@ fontconfig在win的体验比较糟糕不如原生的DirectWrite，不推荐使�
 
 ***
 
-### 外置脚本路径 [🔗](https://github.com/hooke007/MPV_lazy/tree/main/portable_config/scripts)
+### 外置脚本路径 [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/scripts)
 
 > **mpv-lazy/portable_config/scripts**  
 > **该文件夹下存放伴随mpv自启动的脚本**
 
 | 脚本名 | 功能 | 说明 | 备注 |
 | --- | --- | --- | --- |
-| uosc（组） | OSC界面 多功能版 | [#186](https://github.com/hooke007/MPV_lazy/discussions/186) | 完全冲突 osc{内部脚本}<br>部分功能重合 input_plus ; playlist_osd ; contextmenu_plus |
+| uosc（组） | OSC界面 多功能版 | [#186](https://github.com/hooke007/mpv_PlayKit/discussions/186) | 完全冲突 osc{内部脚本}<br>部分功能重合 input_plus ; playlist_osd ; contextmenu_plus |
 | |
-| auto_load_fonts.js | fontconfig | [#189](https://github.com/hooke007/MPV_lazy/discussions/189) | 功能重合 auto_sub_fonts_dir |
+| auto_load_fonts.js | fontconfig | [#189](https://github.com/hooke007/mpv_PlayKit/discussions/189) | 功能重合 auto_sub_fonts_dir |
 | |
 | auto_sub_fonts_dir.lua | 动态切换字幕字体目录 | _脚本内_ | 功能重合 auto_load_fonts |
 | contextmenu_plus.lua | 上下文菜单辅助构建 | _脚本设置文件_ | 部分功能重合 uosc |
 | cover_art_fallback.lua | 无封面的音频自动使用备用图片作为封面 | _脚本内_ |
-| input_plus.lua | 快捷指令增强 | [#615](https://github.com/hooke007/MPV_lazy/discussions/615) | 部分功能重合 uosc |
+| input_plus.lua | 快捷指令增强 | [#615](https://github.com/hooke007/mpv_PlayKit/discussions/615) | 部分功能重合 uosc |
 | playlist_osd.lua | 高级OSD播放列表 | _脚本内及设置文件_ | 部分功能重合 uosc |
 | save_global_props.lua | 保存并恢复属性值 | _脚本内及设置文件_ |
 | stats.lua | 统计数据（汉化） | _脚本内_ | 完全冲突 stats{内部脚本} |
 | thumbfast.lua | 缩略图引擎（新版） | _脚本内及设置文件_ |
 
-所有脚本均无预绑定的静态键位，查看 [input.conf](https://github.com/hooke007/MPV_lazy/blob/main/portable_config/input.conf)  的"LUA脚本"部分示例参考  
-playlist_osd.lua存在动态绑定键位，查看对应配置文件 [playlist_osd.conf](https://github.com/hooke007/MPV_lazy/blob/main/portable_config/script-opts/playlist_osd.conf) 的相关部分
+所有脚本均无预绑定的静态键位，查看 [input.conf](https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/input.conf)  的"LUA脚本"部分示例参考  
+playlist_osd.lua存在动态绑定键位，查看对应配置文件 [playlist_osd.conf](https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/script-opts/playlist_osd.conf) 的相关部分
 
 除了以下特例，大部分脚本皆可独立使用：  
 - **thumbfast** 必须依附其中一个 **OSC界面** 使用  
 
 ***
 
-### 脚本的设置文件路径 [🔗](https://github.com/hooke007/MPV_lazy/tree/main/portable_config/script-opts)
+### 脚本的设置文件路径 [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/script-opts)
 
 > **mpv-lazy/portable_config/script-opts**  
 > **该文件夹下存放对应mpv脚本的脚本设置文件**
@@ -120,11 +120,11 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 不嫌烦和乱的话完全没有问题，只有在脚本所需更改的选项数量极少的情况下，我才会使用。  
 [#options-script-opts](https://mpv.io/manual/master/#options-script-opts)_
 
-演示：[《集中化管理mpv的脚本选项》](https://github.com/hooke007/MPV_lazy/discussions/126)
+演示：[《集中化管理mpv的脚本选项》](https://github.com/hooke007/mpv_PlayKit/discussions/126)
 
 ***
 
-### 着色器路径 [🔗](https://github.com/hooke007/MPV_lazy/tree/main/portable_config/shaders)
+### 着色器路径 [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders)
 
 > **mpv-lazy/portable_config/shaders**  
 > **该文件夹下存放第三方着色器**  
@@ -132,14 +132,14 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 
 大量着色器已作修改，与上游存在差异  
 【已过时】<s>详细的中文介绍：[《mpv-lazy 第三方着色器》](https://hooke007.github.io/unofficial/mpv_shaders.html)</s>  
-每项着色器的作用请阅读： https://github.com/hooke007/MPV_lazy/wiki/4_GLSL
+每项着色器的作用请阅读： https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL
 
 追加关联文档：
-- [《可调节式的着色器》](https://github.com/hooke007/MPV_lazy/discussions/410)
+- [《可调节式的着色器》](https://github.com/hooke007/mpv_PlayKit/discussions/410)
 
 ***
 
-### VS脚本路径 [🔗](https://github.com/hooke007/MPV_lazy/tree/main/portable_config/vs)
+### VS脚本路径 [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/vs)
 
 > **mpv-lazy/portable_config/vs**  
 > **该文件夹下存放Vapoursynth脚本**  
@@ -147,7 +147,7 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 
 打开脚本文件查看并编辑 “**用户选项**” 的参数以适配机器。
 
-**🔺[K7sfunc](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc) 是下列脚本的基础依赖！！！**  
+**🔺[K7sfunc](https://github.com/hooke007/mpv_PlayKit/wiki/3_K7sfunc) 是下列脚本的基础依赖！！！**  
 **🔺查询k7f对应的相关模块文档以获取所需的 外部依赖**
 
 | vpy示例脚本 | 应用场景 | 涉及的需外部依赖的k7f模块 |
@@ -170,17 +170,17 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 | SR_ARTCNN_NV | luma平面超分辨率（开销巨大） | ARTCNN_NV |
 
 关联文档：
-- [《使用自定义的超分辨率AI模型》](https://github.com/hooke007/MPV_lazy/discussions/329)
-- [《使用svp补帧相关》](https://github.com/hooke007/MPV_lazy/discussions/114)
-- [《RIFE 实时补帧》](https://github.com/hooke007/MPV_lazy/discussions/123)
+- [《使用自定义的超分辨率AI模型》](https://github.com/hooke007/mpv_PlayKit/discussions/329)
+- [《使用svp补帧相关》](https://github.com/hooke007/mpv_PlayKit/discussions/114)
+- [《RIFE 实时补帧》](https://github.com/hooke007/mpv_PlayKit/discussions/123)
 
 追加关联文档：
-- [《在mpv中使用VapourSynth滤镜》](https://github.com/hooke007/MPV_lazy/discussions/66)
-- [《vpy的设计与优化思路》](https://github.com/hooke007/MPV_lazy/discussions/313)
+- [《在mpv中使用VapourSynth滤镜》](https://github.com/hooke007/mpv_PlayKit/discussions/66)
+- [《vpy的设计与优化思路》](https://github.com/hooke007/mpv_PlayKit/discussions/313)
 
 ***
 
-### 调色与色彩特征文件路径 [🔗](https://github.com/hooke007/MPV_lazy/tree/main/portable_config/luts)
+### 调色与色彩特征文件路径 [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/luts)
 
 > **mpv-lazy/portable_config/luts**  
 > **该文件夹下存放luts文件**  
@@ -202,11 +202,11 @@ _扩展名为cube结尾的是调色预设文件，icc/icm结尾的是色彩特�
 [`--target-lut=<file>`](https://mpv.io/manual/master/#options-target-lut)  
 `--vf=lut3d=file=<file>`
 
-或者也可转换成着色器使用，示例： https://github.com/hooke007/MPV_lazy/wiki/4_GLSL#lut
+或者也可转换成着色器使用，示例： https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL#lut
 
 ***
 
-### 缓存汇总目录 [🔗](https://github.com/hooke007/MPV_lazy/tree/main/portable_config/_cache)
+### 缓存汇总目录 [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/_cache)
 
 > **mpv-lazy/portable_config/_cache**  
 > **该文件夹下汇总各类缓存文件**  

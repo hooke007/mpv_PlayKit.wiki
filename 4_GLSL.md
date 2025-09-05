@@ -4,7 +4,7 @@
 >> 旧版文档 [<s>《第三方用户着色器》</s>](https://hooke007.github.io/unofficial/mpv_shaders.html) 大部分内容已过时/存在错误。如有冲突的描述，以下文为准。  
 >
 > 本章为用户着色器的基础说明和各族类的适用范围简介；  
-> 带参数着色器的使用文档见 [**《着色器的运行时可调节参数一览》**](https://github.com/hooke007/MPV_lazy/discussions/410)
+> 带参数着色器的使用文档见 [**《着色器的运行时可调节参数一览》**](https://github.com/hooke007/mpv_PlayKit/discussions/410)
 
 ## 必要说明
 
@@ -25,7 +25,7 @@
 >[!Tip]
 >>本仓库的所有着色器进行了统一的内部描述格式化，大多数做了一定程度的修改（可能与原开发者的版本表现/质量不一致），有的着色器是制作自用。  
 >>旧版文档中列出了大部分的来源，此处不再赘述。  
->>另有一些推荐的定向用途的着色器未收录，可参见 [《未整合的着色器列表》](https://github.com/hooke007/MPV_lazy/discussions/596)。
+>>另有一些推荐的定向用途的着色器未收录，可参见 [《未整合的着色器列表》](https://github.com/hooke007/mpv_PlayKit/discussions/596)。
 
 本仓库的通用变体命名解释：
 |||

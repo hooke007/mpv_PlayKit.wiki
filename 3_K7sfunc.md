@@ -11,15 +11,15 @@
 - 可用模块
 
 大致分为六个组：“格式控制” “超分”(SR) “运动补偿”(MEMC) “去块降噪”(DBLK&NR) “其它”(ETC) “混合”(MIX)。  
-每组可用的具体模块说明跳转后方的 👉 [**详细介绍**](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc#2-%E6%A8%A1%E5%9D%97%E8%AF%B4%E6%98%8E)。
+每组可用的具体模块说明跳转后方的 👉 [**详细介绍**](https://github.com/hooke007/mpv_PlayKit/wiki/3_K7sfunc#2-%E6%A8%A1%E5%9D%97%E8%AF%B4%E6%98%8E)。
 
 ## 1. 使用引导
 
-(1) 安装前置环境 Python + VapourSynth ，<s>此步骤的教程可参考 [mpv通用教程(#vapoursynth)](https://hooke007.github.io/unofficial/mpv_start.html#vapoursynth) / [mpv通用教程补充](https://github.com/hooke007/MPV_lazy/discussions/66) / [从零部署](https://gist.github.com/hooke007/e502688c60ef1c5f9ef507cf4db25b34)</s>  
+(1) 安装前置环境 Python + VapourSynth ，<s>此步骤的教程可参考 [mpv通用教程(#vapoursynth)](https://hooke007.github.io/unofficial/mpv_start.html#vapoursynth) / [mpv通用教程补充](https://github.com/hooke007/mpv_PlayKit/discussions/66) / [从零部署](https://gist.github.com/hooke007/e502688c60ef1c5f9ef507cf4db25b34)</s>  
 从此处下载快速部署包后解压至mpv.exe的路径 https://github.com/hooke007/dotfiles/releases/tag/mpv_addones  
 _（使用 mpv-lazy 可跳过此步）_
 
-(2) [k7sfunc.py](https://github.com/hooke007/MPV_lazy/blob/main/k7sfunc.py) 为常规的python脚本，下载后放入python path即可被自动读取。（以mpv-lazy的预设方式，放在 `python.exe` 同路径下即可）  
+(2) [k7sfunc.py](https://github.com/hooke007/mpv_PlayKit/blob/main/k7sfunc.py) 为常规的python脚本，下载后放入python path即可被自动读取。（以mpv-lazy的预设方式，放在 `python.exe` 同路径下即可）  
 执行完此步骤即视为“安装完毕”。  
 _（使用 mpv-lazy 可跳过此步）_
 
@@ -95,9 +95,9 @@ step03.set_output()                                                        # 行
 >clip.set_output()
 >```
 
-扩展阅读 [《vpy的设计与优化思路》](https://github.com/hooke007/MPV_lazy/discussions/313)
+扩展阅读 [《vpy的设计与优化思路》](https://github.com/hooke007/mpv_PlayKit/discussions/313)
 
-更多示例（如果你不具备相关知识或不熟悉上文，则不建议）参考 [仓库内的vpy脚本](https://github.com/hooke007/MPV_lazy/tree/main/portable_config/vs)  
+更多示例（如果你不具备相关知识或不熟悉上文，则不建议）参考 [仓库内的vpy脚本](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/vs)  
 
 # 2. 模块说明
 
@@ -278,7 +278,7 @@ EDI_US_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
 ```
 
 用nnedi3算法固定放大两倍。  
-追求速度应使用着色器版本，例如 [nnedi3_nns128_win8x4.glsl](https://github.com/hooke007/MPV_lazy/blob/main/portable_config/shaders/nnedi3_nns128_win8x4.glsl)
+追求速度应使用着色器版本，例如 [nnedi3_nns128_win8x4.glsl](https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/shaders/nnedi3_nns128_win8x4.glsl)
 
 ||||
 |:---|:---|:---|
@@ -293,7 +293,7 @@ EDI_US_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
 ### ESRGAN_DML
 
 >[!CAUTION]
->已过时，换用 [UAI_DML](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc#uai_dml)
+>已过时，换用 [UAI_DML](https://github.com/hooke007/mpv_PlayKit/wiki/3_K7sfunc#uai_dml)
 
 <details>
 
@@ -322,7 +322,7 @@ ESRGAN_DML(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, vs_t=?)
 ### ESRGAN_NV
 
 >[!CAUTION]
->已过时，换用 [UAI_NV_TRT](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc#uai_nv_trt)
+>已过时，换用 [UAI_NV_TRT](https://github.com/hooke007/mpv_PlayKit/wiki/3_K7sfunc#uai_nv_trt)
 
 <details>
 
@@ -372,7 +372,7 @@ NGU_HQ(input=?, vs_t=?)
 ### WAIFU_DML
 
 >[!CAUTION]
->已过时，换用 [UAI_DML](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc#uai_dml)
+>已过时，换用 [UAI_DML](https://github.com/hooke007/mpv_PlayKit/wiki/3_K7sfunc#uai_dml)
 
 <details>
 
@@ -403,7 +403,7 @@ WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, vs_t=?)
 ### WAIFU_NV
 
 >[!CAUTION]
->已过时，换用 [UAI_NV_TRT](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc#uai_nv_trt)
+>已过时，换用 [UAI_NV_TRT](https://github.com/hooke007/mpv_PlayKit/wiki/3_K7sfunc#uai_nv_trt)
 
 <details>
 
@@ -517,7 +517,7 @@ MVT_MQ(input=?, fps_in=23.976, fps_out=59.940, qty_lv=1, block=True, blksize=8, 
 ### RIFE_STD
 
 >[!CAUTION]
->对Windows用户已过时，换用 [RIFE_DML](https://github.com/hooke007/MPV_lazy/wiki/3_K7sfunc#rife_dml)
+>对Windows用户已过时，换用 [RIFE_DML](https://github.com/hooke007/mpv_PlayKit/wiki/3_K7sfunc#rife_dml)
 
 <details>
 
@@ -610,7 +610,7 @@ RIFE_NV(input=?, model=46, int8_qnt=False, turbo=True, fps_in=23.976, fps_num=2,
 
 ### SVP_LQ
 
-> 所需依赖：[SVPflow1](https://github.com/hooke007/MPV_lazy/discussions/114) + [SVPflow2](https://github.com/hooke007/MPV_lazy/discussions/114)
+> 所需依赖：[SVPflow1](https://github.com/hooke007/mpv_PlayKit/discussions/114) + [SVPflow2](https://github.com/hooke007/mpv_PlayKit/discussions/114)
 
 ```python
 SVP_LQ(input=?, fps_in=23.976, fps_num=2, cpu=0, gpu=0, vs_t=?)
@@ -632,7 +632,7 @@ SVP_LQ(input=?, fps_in=23.976, fps_num=2, cpu=0, gpu=0, vs_t=?)
 
 ### SVP_STD
 
-> 所需依赖：[SVPflow1](https://github.com/hooke007/MPV_lazy/discussions/114) + [SVPflow2](https://github.com/hooke007/MPV_lazy/discussions/114)
+> 所需依赖：[SVPflow1](https://github.com/hooke007/mpv_PlayKit/discussions/114) + [SVPflow2](https://github.com/hooke007/mpv_PlayKit/discussions/114)
 
 ```python
 SVP_STD(input=?, fps_in=23.976, fps_out=59.940, cpu=0, gpu=0, vs_t=?)
@@ -654,7 +654,7 @@ SVP_STD(input=?, fps_in=23.976, fps_out=59.940, cpu=0, gpu=0, vs_t=?)
 
 ### SVP_HQ
 
-> 所需依赖：[SVPflow1](https://github.com/hooke007/MPV_lazy/discussions/114) + [SVPflow2](https://github.com/hooke007/MPV_lazy/discussions/114)
+> 所需依赖：[SVPflow1](https://github.com/hooke007/mpv_PlayKit/discussions/114) + [SVPflow2](https://github.com/hooke007/mpv_PlayKit/discussions/114)
 
 ```python
 SVP_HQ(input=?, fps_in=23.976, fps_dp=59.940, cpu=0, gpu=0, vs_t=?)
@@ -676,7 +676,7 @@ SVP_HQ(input=?, fps_in=23.976, fps_dp=59.940, cpu=0, gpu=0, vs_t=?)
 
 ### SVP_PRO
 
-> 所需依赖：[SVPflow1](https://github.com/hooke007/MPV_lazy/discussions/114) + [SVPflow2](https://github.com/hooke007/MPV_lazy/discussions/114)
+> 所需依赖：[SVPflow1](https://github.com/hooke007/mpv_PlayKit/discussions/114) + [SVPflow2](https://github.com/hooke007/mpv_PlayKit/discussions/114)
 
 ```python
 SVP_PRO(input=?, fps_in=23.976, fps_num=2, fps_den=1, abs=False, cpu=0, nvof=False, gpu=0, vs_t=?)
@@ -887,7 +887,7 @@ NLM_STD(input=?, blur_m=2, nlm_m=1, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0,
 ```
 
 用NL-means算法降噪。  
-追求速度应使用着色器版本，例如 [nlmeans.glsl](https://github.com/hooke007/MPV_lazy/blob/main/portable_config/shaders/nlmeans.glsl)
+追求速度应使用着色器版本，例如 [nlmeans.glsl](https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/shaders/nlmeans.glsl)
 
 ||||
 |:---|:---|:---|
@@ -910,7 +910,7 @@ NLM_NV(input=?, blur_m=2, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0, gp
 ```
 
 用NL-means算法降噪。  
-追求速度应使用着色器版本，例如 [nlmeans.glsl](https://github.com/hooke007/MPV_lazy/blob/main/portable_config/shaders/nlmeans.glsl)
+追求速度应使用着色器版本，例如 [nlmeans.glsl](https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/shaders/nlmeans.glsl)
 
 ||||
 |:---|:---|:---|

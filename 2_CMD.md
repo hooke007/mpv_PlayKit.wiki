@@ -18,14 +18,14 @@ mpv有个强大的内置脚本，在旧版本中是个叫做console的单脚本�
 #示例：
        Ctrl+q   cycle fullscreen   # 循环切换全屏
 ```
-按键的写法有点小讲究，mpv手册里记录在章节[《input-conf-syntax》](https://mpv.io/manual/master/#input-conf-syntax)，或者快速查看仓库的按键名示例 [input.conf](https://github.com/hooke007/MPV_lazy/blob/main/portable_config/input.conf)。
+按键的写法有点小讲究，mpv手册里记录在章节[《input-conf-syntax》](https://mpv.io/manual/master/#input-conf-syntax)，或者快速查看仓库的按键名示例 [input.conf](https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/input.conf)。
 
 >[!Caution]
 >此篇只讲述mpv标准语法以简化理解，个别第三方脚本会扩展 `input.conf` 的语法来满足脚本功能上的实现需求。
 
 ## 【命令】
 
-mpv手册中所记录的大部分命令在章节[《list-of-input-commands》](https://mpv.io/manual/master/#list-of-input-commands)，或者快速查看仓库的常用简易命令示例 [input_easy.conf](https://github.com/hooke007/MPV_lazy/blob/main/portable_config/input_easy.conf)。下面也挑选了几类有代表性的命令做讲解。
+mpv手册中所记录的大部分命令在章节[《list-of-input-commands》](https://mpv.io/manual/master/#list-of-input-commands)，或者快速查看仓库的常用简易命令示例 [input_easy.conf](https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/input_easy.conf)。下面也挑选了几类有代表性的命令做讲解。
 
 ### 1. 选项与属性
 
@@ -44,11 +44,11 @@ cycle-values hwdec yes no
 
 mpv的Lua脚本提供了两个接口 —— [脚本绑定](https://mpv.io/manual/master/#command-interface-script-binding)与[脚本消息](https://mpv.io/manual/master/#command-interface-script-message[-]]])，脚本开发者可通过这两个接口实现自定义的扩展命令。以下为简易示例：
 ```ini
-## https://github.com/hooke007/MPV_lazy/blob/main/portable_config/scripts/thumbfast.lua 的缩略图开关
+## https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/scripts/thumbfast.lua 的缩略图开关
 script-binding thumbfast/thumb_toggle
 script-binding thumb_toggle
 
-## https://github.com/hooke007/MPV_lazy/blob/main/portable_config/scripts/save_global_props.lua 的清除缓存记录
+## https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/scripts/save_global_props.lua 的清除缓存记录
 script-message-to save_global_props clean_data
 script-message clean_data
 ```
@@ -74,7 +74,7 @@ vf clr ""
 ```
 除了常用的 `set` `append` `toggle` 外，还有更多的操作符类型可参考[《object-settings-list-options》](https://mpv.io/manual/master/#object-settings-list-options)
 
->以上示例中涉及的滤镜的作用可查阅[《实用向的滤镜》](https://github.com/hooke007/MPV_lazy/discussions/120)
+>以上示例中涉及的滤镜的作用可查阅[《实用向的滤镜》](https://github.com/hooke007/mpv_PlayKit/discussions/120)
 
 _更完整的使用记录见mpv手册中的章节[《filter-commands》](https://mpv.io/manual/master/#filter-commands)。_
 
@@ -100,5 +100,5 @@ change-list glsl-shaders toggle "~~/shaders/plane_block_RT.glsl"
 除了常用的 `set` `append` `toggle` 外，还有更多的操作符类型可参考[《string-list-and-path-list-options》](https://mpv.io/manual/master/#string-list-and-path-list-options)  
 其中涉及指定多个项目的情况，不同着色器路径之间的分隔符取决于系统（Windows为`;`，unix为`:`），使用的符号不匹配系统会导致无法正常读取着色器文件。
 
->以上示例中涉及的着色器的作用可查阅[GLSL](https://github.com/hooke007/MPV_lazy/wiki/4_GLSL)
+>以上示例中涉及的着色器的作用可查阅[GLSL](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL)
 
