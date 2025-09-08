@@ -125,8 +125,8 @@
 |-|-|-|-|
 | Anime4K_3DGraphics_Upscale_x2_US | <kbd>MAIN</kbd> | 放大（仅适合3D游戏） |
 | Anime4K_AIO_optQ | <kbd>MAIN</kbd> | 锐化+放大2/4倍 | “放大”触发的起始倍率 1.2 |
-| Anime4K_AutoDownscalePre_x2 | <kbd>MAIN</kbd> | 特殊，仅用于两次放大之间（通用） |
-| Anime4K_AutoDownscalePre_x4 | <kbd>MAIN</kbd> | 特殊，仅用于两次放大之间（通用） |
+| Anime4K_AutoDownscalePre_x2 | <kbd>MAIN</kbd> | 特殊，仅用于两次整数倍放大之间（通用） |
+| Anime4K_AutoDownscalePre_x4 | <kbd>MAIN</kbd> | 特殊，仅用于两次整数倍放大之间（通用） |
 | Anime4K_Clamp_Highlights | <kbd>MAIN</kbd> | 抗振铃 |
 | Anime4K_Darken | <kbd>MAIN</kbd> | 加深线条颜色 |
 | Anime4K_Deblur | <kbd>MAIN</kbd> | 去模糊 |
@@ -234,6 +234,16 @@
 | hdeband | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 源去色带 |
 | hdeband_rgb_RT | <kbd>MAIN</kbd> | 后处理去色带 |
 | kgradfun_RT | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 源去色带 |
+
+### dehaasn
+
+> 某核心开发者说这类算法没有意义。因此该系列叫“反哈斯”
+
+|||||
+|-|-|-|-|
+| dehaasn | <kbd>LUMA</kbd> 或 <kbd>CHROMA</kbd> | 预缩小亮度和色度平面 | 仅限在片源尺寸远大于输出尺寸时使用 |
+| dehaasn_ads_luma_RT | <kbd>LUMA</kbd> | 特殊，仅用于两次整数倍放大之间（通用） |
+| dehaasn_ads_rgb_RT | <kbd>MAIN</kbd> | 特殊，仅用于两次整数倍放大之间（通用） |
 
 ### deint_swa
 
@@ -446,7 +456,6 @@ mpv原生scale优化
 |||||
 |-|-|-|-|
 | darkside_RT | <kbd>OUTPUT</kbd> | 晕影化 |
-| dehaasn | <kbd>LUMA</kbd> | 预缩小亮度和色度平面 | 仅限在片源尺寸远大于输出尺寸时使用 |
 | denoise_gaussian_RT | <kbd>MAIN</kbd> | 高斯模糊式降噪 |
 | fast_gaussian_blur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | FineSharp_RT | <kbd>LUMA</kbd> | 基于亮度的锐化 | 对片源的挑剔性高，要求较高的纯净度和密集纹理处不太锐利 |
