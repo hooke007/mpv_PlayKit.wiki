@@ -101,7 +101,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的正式版本 0.8.9 （开发版本 0.8.x ）**  
+**对应的正式版本 0.8.9 （开发版本 0.8.13 ）**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -1129,7 +1129,7 @@ STAB_HQ(input=?, vs_t=?)
 
 > 所需依赖：  
 > pip3: `onnx`  
-> plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
+> plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin) + [vszip](https://github.com/dnjulek/vapoursynth-zip)
 
 ```python
 UAI_NV_DML(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, gpu=0, gpu_t=2, vs_t=?)
@@ -1160,7 +1160,7 @@ UAI_NV_DML(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, gpu=0, 
 
 > 所需依赖：  
 > pip3: `onnx`  
-> plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
+> plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin) + [vszip](https://github.com/dnjulek/vapoursynth-zip)
 
 ```python
 UAI_MIGX(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, exh_tune=False, gpu=0, gpu_t=2, vs_t=?)
@@ -1192,7 +1192,7 @@ UAI_MIGX(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, exh_tune=
 
 > 所需依赖：  
 > scripts: [vsmlrt(fork)](https://github.com/hooke007/K7sfunc/tree/main/vs-scripts)  
-> plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin)
+> plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin) + [vszip](https://github.com/dnjulek/vapoursynth-zip)
 
 ```python
 UAI_NV_TRT(input=?, clamp=False, crc=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], int8_qnt=False, fp16_qnt=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
