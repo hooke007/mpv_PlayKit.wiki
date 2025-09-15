@@ -184,6 +184,7 @@
 
 |||||
 |-|-|-|-|
+| ASCII_art | <kbd>MAIN</kbd> | 伪ASCII艺术化渲染 |
 | MandelbrotSet_lite_FX_RT | <kbd>OUTPUT</kbd> | 曼德博集合动效 | 在音频播放场景下，需要辅助的脚本命令 |
 | MandelbrotSet_p3d_FX_RT | <kbd>OUTPUT</kbd> | 曼德博集合动效 | 在音频播放场景下，需要辅助的脚本命令 |
 
