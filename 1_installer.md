@@ -2,9 +2,13 @@
 
 _该文件夹 `installer` 应放于 mpv.exe 所在路径_
 
-- mpv-install.bat  
+- <s>mpv-install.bat  
  mpv-uninstall.bat  
- 注册与反注册批处理脚本。
+ （已过时，建议改用官方版）第三方的注册与反注册批处理脚本。</s>
+
+- mpv-register.bat  
+ mpv-unregister.bat  
+ 第一方的注册与反注册批处理脚本。
 
 - umpv-install.bat  
  umpv-uninstall.bat  
