@@ -458,6 +458,7 @@ mpv原生scale优化
 |||||
 |-|-|-|-|
 | darkside_RT | <kbd>OUTPUT</kbd> | 晕影化 |
+| DCCI_RT | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | denoise_gaussian_RT | <kbd>MAIN</kbd> | 高斯模糊式降噪 |
 | fast_gaussian_blur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | FineSharp_RT | <kbd>LUMA</kbd> | 基于亮度的锐化 | 对片源的挑剔性高，要求较高的纯净度和密集纹理处不太锐利 |
