@@ -468,5 +468,6 @@ mpv原生scale优化
 | harmony_3LP_RT | <kbd>OUTPUT</kbd> | 和谐一至三块区域 |
 | kantiring_ms_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
 | kBFDN_RT | <kbd>LUMA</kbd> | 亮度平面的双边滤波降噪 |
+| kCCD_RT | <kbd>MAIN</kbd> | 摄像机色彩降噪 |
 | PixelClipper_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
 | TsubaUP | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
