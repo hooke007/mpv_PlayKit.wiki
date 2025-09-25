@@ -6,7 +6,7 @@
 mpv有个强大的内置脚本，在旧版本中是个叫做console的单脚本，在0.40.0版本中已被拆解成了三个脚本共同完成旧版的console的职能。  
 （讲述历史不是这篇的主题，为了简化理解，下文的“控制台”或"console"都是指代这群脚本的功能）
 
-<img height=150 src=https://github.com/user-attachments/assets/9638eef1-4283-4846-b50a-56bf06e35566>
+<img height=200 src=https://github.com/user-attachments/assets/9638eef1-4283-4846-b50a-56bf06e35566>
 
 在默认配置下，快捷键 <kbd>`</kbd> 打开控制台， <kbd>ENTER</kbd> 执行你所输入的命令， <kbd>ESC</kbd> 关闭控制台，在控制台打开的时候，其它的可用按键可参考mpv手册的章节[《free-form-text-mode-keybindings》](https://mpv.io/manual/master/#free-form-text-mode-keybindings)。   
 
