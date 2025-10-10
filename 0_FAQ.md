@@ -289,7 +289,7 @@ hdr-scene-threshold-high = 10
 
 ## HDR转SDR色调映射时的画面亮度过低
 
-可能是hdr片源制作上的缺陷或过度不匹配。详见 [#586](https://github.com/hooke007/mpv_PlayKit/discussions/586)
+可能是hdr片源制作上的缺陷或过度不匹配。尝试 `--hdr-reference-white=100` ，详见 [#586](https://github.com/hooke007/mpv_PlayKit/discussions/586)
 
 ## 杜比视界偏色
 
