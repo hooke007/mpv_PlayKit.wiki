@@ -372,7 +372,8 @@ Rapid, Detail-Preserving Image Downscaling
 | hqx_x2 | <kbd>MAIN</kbd> | 放大2倍 | 限制的最大输出分辨率为8192x8192 |
 | hqx_x3 | <kbd>MAIN</kbd> | 放大3倍 | 限制的最大输出分辨率为8192x8192 |
 | hqx_x4 | <kbd>MAIN</kbd> | 放大4倍 | 限制的最大输出分辨率为8192x8192 |
-| pixellate_RT | <kbd>MAIN</kbd> | 上采样 | 双职能（马赛克化） |
+| OmniScale_RT | <kbd>MAIN</kbd> | 上采样 | 触发的起始倍率 1.0 |
+| pixellate_RT | <kbd>MAIN</kbd> | 上采样 | 双职能（也可实现马赛克化） |
 | superxbr | <kbd>LUMA</kbd> | 放大2倍 |
 | superxbr_rgb | <kbd>MAIN</kbd> | 放大2倍 |
 | superxbr_yuv | <kbd>NATIVE</kbd> | 放大2倍 |
