@@ -312,8 +312,10 @@ Rapid, Detail-Preserving Image Downscaling
 
 |||||
 |-|-|-|-|
-| FGCine_freebdl_RT | <kbd>MAINPRESUB</kbd> 或 <kbd>OUTPUT</kbd> | 适合真人电影 | SDR/HDR2SDR |
-| Krell_pinkgirl_RT | <kbd>MAINPRESUB</kbd> 或 <kbd>OUTPUT</kbd> | 粉红糖水风格 | SDR/HDR2SDR |
+| FGCine_freebdl_RT | <kbd>MAIN</kbd> | 适合真人电影 | |
+| FGCine_freebdl_fin_RT | <kbd>OUTPUT</kbd> | | 支持HDR |
+| Krell_pinkgirl_RT | <kbd>MAIN</kbd> | 粉红糖水风格 | |
+| Krell_pinkgirl_fin_RT | <kbd>OUTPUT</kbd> | | 支持HDR |
 
 ### mirror
 
