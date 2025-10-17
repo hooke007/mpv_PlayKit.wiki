@@ -439,6 +439,8 @@ mpv原生scale优化
 
 |||||
 |-|-|-|-|
+| GEGL_unsharp_mask_RT | <kbd>MAIN</kbd> | 锐化 |
+| GEGL_unsharp_mask_luma_RT | <kbd>LUMA</kbd> | 锐化亮度平面 |
 | LumaSharpen_RT | <kbd>LUMA</kbd> | 锐化亮度平面 |
 | minblur_usm | <kbd>LUMA</kbd> | 锐化亮度平面 |
 | unsharp_RT | <kbd>SCALED</kbd> | 锐化/模糊 |
