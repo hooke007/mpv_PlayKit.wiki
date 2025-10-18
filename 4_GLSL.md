@@ -439,14 +439,13 @@ mpv原生scale优化
 
 |||||
 |-|-|-|-|
-| GEGL_unsharp_mask_RT | <kbd>MAIN</kbd> | 锐化 |
-| GEGL_unsharp_mask_luma_RT | <kbd>LUMA</kbd> | 锐化亮度平面 |
+| GEGL_unsharp_mask_RT | <kbd>MAIN</kbd> | 锐化/模糊 |
+| GEGL_unsharp_mask_luma_RT | <kbd>LUMA</kbd> | 锐化/模糊亮度平面 |
 | LumaSharpen_RT | <kbd>LUMA</kbd> | 锐化亮度平面 |
 | minblur_usm | <kbd>LUMA</kbd> | 锐化亮度平面 |
 | unsharp_RT | <kbd>SCALED</kbd> | 锐化/模糊 |
 | sharpen_complexV2_RT | <kbd>SCALED</kbd> | unsharp_RT 的锐化部分的改进版本 |
 | unsharp_masking_RT | <kbd>SCALED</kbd> | 锐化/模糊 |
-| unsharpMask_RT | <kbd>MAIN</kbd> | 锐化/模糊 |
 
 ### WarpSharp
 
@@ -468,7 +467,6 @@ mpv原生scale优化
 | denoise_gaussian_RT | <kbd>MAIN</kbd> | 高斯模糊式降噪 |
 | fast_gaussian_blur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | FineSharp_RT | <kbd>LUMA</kbd> | 基于亮度的锐化 | 对片源的挑剔性高，要求较高的纯净度和密集纹理处不太锐利 |
-| gaussianBlur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | harmony_RT | <kbd>OUTPUT</kbd> | 和谐指定区域 |
 | harmony_3LP_RT | <kbd>OUTPUT</kbd> | 和谐一至三块区域 |
 | kantiring_ms_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
