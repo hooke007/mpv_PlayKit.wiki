@@ -101,7 +101,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的正式版本 0.8.9 （开发版本 0.8.13 ）**  
+**对应的正式版本 0.9.0**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -290,67 +290,6 @@ EDI_US_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
 
 ***
 
-### ESRGAN_DML
-
->[!CAUTION]
->已过时，换用 [UAI_DML](https://github.com/hooke007/mpv_PlayKit/wiki/3_K7sfunc#uai_dml)
-
-<details>
-
-> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
-
-```python
-ESRGAN_DML(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, vs_t=?)
-```
-
-用 Real-ESRGAN 固定放大两/四倍（只适合Anime风格）。
-
-||||
-|:---|:---|:---|
-| <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
-| <kbd>model</kbd> | `0`\|`2`\|`5005`\|`5006`\|`5007`\|`5008`\|`5009`\|`5010` | 使用的模型，详见下方解释 |
-| <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡，0为排序一号 |
-| <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过4） |
-
-模型代号中的 `0` 为realesr-animevideoxs， `2` 为realesr-animevideov3， `5005` - `5007` 分别为janaiv2的最快和最好质量型号（`5008` - `5010` 分别为janaiv3-hd的最快和最好质量型号）  
-模型 RealESRGANv2-animevideo-xsx2 原生放大2倍， realesr-animevideov3 模型原生放大4倍， animejanaiV2/3 模型原生放大2倍
-
-</details>
-
-***
-
-### ESRGAN_NV
-
->[!CAUTION]
->已过时，换用 [UAI_NV_TRT](https://github.com/hooke007/mpv_PlayKit/wiki/3_K7sfunc#uai_nv_trt)
-
-<details>
-
-> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
-
-```python
-ESRGAN_NV(input=?, lt_hd=False, model=5005, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
-```
-
-用 Real-ESRGAN 固定放大两/4倍（只适合Anime风格）。
-
-||||
-|:---|:---|:---|
-| <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
-| <kbd>model</kbd> | `0`\|`2`\|`5005`\|`5006`\|`5007`\|`5008`\|`5009`\|`5010` | 使用的模型，详见下方解释 |
-| <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
-| <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
-| <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（384²→DCI2K） |
-| <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
-
-在禁用 <kbd>lt_hd</kbd> 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。  
-模型代号中的 `0` 为realesr-animevideoxs， `2` 为realesr-animevideov3， `5005` - `5007` 分别为janaiv2的最快和最好质量型号（`5008` - `5010` 分别为janaiv3-hd的最快和最好质量型号）  
-模型 RealESRGANv2-animevideo-xsx2 原生放大2倍， realesr-animevideov3 模型原生放大4倍， animejanaiV2/3 模型原生放大2倍
-
-</details>
-
-***
-
 ### NGU_HQ
 
 > 所需依赖：[DualSynth-madVR](https://github.com/Jaded-Encoding-Thaumaturgy/DualSynth-madVR) + [madVR(beta/test)](https://www.videohelp.com/software/madVR)
@@ -366,72 +305,6 @@ NGU_HQ(input=?, vs_t=?)
 >[!NOTE]
 >使用 vsAMD/vsNV 包的用户：此功能所需的madVR组件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_4_3.mad.b204.7z`  
 >解压相关文件到指定路径中，示例 `.../mpv-lazy/vs-plugins/madVR/madVR64.ax`
-
-***
-
-### WAIFU_DML
-
->[!CAUTION]
->已过时，换用 [UAI_DML](https://github.com/hooke007/mpv_PlayKit/wiki/3_K7sfunc#uai_dml)
-
-<details>
-
-> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
-
-```python
-WAIFU_DML(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, vs_t=?)
-```
-
-用 waifu2x 固定放大两倍（只适合Anime风格）。
-
-||||
-|:---|:---|:---|
-| <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
-| <kbd>model</kbd> | `3`\|`5`\|`6` | 使用的模型， `3` 为upconv_7_anime_style_art_rgb， `5` 为upresnet10， `6` 为cunet |
-| <kbd>nr_lv</kbd> | `-1`\|`0`\|`1`\|`2`\|`3` | 降噪强度， `-1` 为不降噪 |
-| <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
-| <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
-
->[!NOTE]  
->使用 vsAMD/vsNV 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_1.waifu-models.7z`  
->解压相关文件到指定路径中，示例 `.../mpv-lazy/vs-plugins/models/waifu2x/upconv_7_anime_style_art_rgb/noise0_scale2.0x_model.onnx`
-
-</details>
-
-***
-
-### WAIFU_NV
-
->[!CAUTION]
->已过时，换用 [UAI_NV_TRT](https://github.com/hooke007/mpv_PlayKit/wiki/3_K7sfunc#uai_nv_trt)
-
-<details>
-
-> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
-
-```python
-WAIFU_NV(input=?, lt_hd=False, model=3, nr_lv=1, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
-```
-
-用 waifu2x 固定放大两倍（只适合Anime风格）。
-
-||||
-|:---|:---|:---|
-| <kbd>lt_hd</kbd> | `True`\|`False` | 是否对超过HD分辨率（720P）的源进行处理 |
-| <kbd>model</kbd> | `3`\|`5`\|`6` | 使用的模型， `3` 为upconv_7_anime_style_art_rgb， `5` 为upresnet10， `6` 为cunet |
-| <kbd>nr_lv</kbd> | `-1`\|`0`\|`1`\|`2`\|`3` | 降噪强度， `-1` 为不降噪 |
-| <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
-| <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
-| <kbd>st_eng</kbd> | `True`\|`False` | 是否使用静态引擎（需要对不同分辨率的源各进行预处理）；动态引擎自适应不同分辨率（384²→DCI2K） |
-| <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
-
-在禁用 <kbd>lt_hd</kbd> 的情况下，使用动态引擎时的首选优化分辨率为1280x720，启用该选项后，优化分辨率则为1920x1080。  
-
->[!NOTE]  
->使用 vsNV 包的用户：此功能所需的模型文件不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.0_2_1.waifu-models.7z`  
->解压相关文件到指定路径中，示例 `.../mpv-lazy/vs-plugins/models/waifu2x/upconv_7_anime_style_art_rgb/noise0_scale2.0x_model.onnx`
-
-</details>
 
 ***
 
@@ -455,40 +328,6 @@ MVT_LQ(input=?, fps_in=23.976, fps_out=59.940, recal=True, block=True, vs_t=?)
 | <kbd>fps_out</kbd> | 浮点 | 指定输出帧率 |
 | <kbd>recal</kbd> | `True`\|`False` | 是否使用二次分析 |
 | <kbd>block</kbd> | `True`\|`False` | 是否使用Block（速度快）模式 |
-
-***
-
-### MVT_STD
-
-> 所需依赖：[MVTools](https://vsdb.top/plugins/mv)
-
-```python
-MVT_STD(input=?, fps_in=23.976, fps_out=59.940, vs_t=?)
-```
-
-补帧至任意帧率（不支持VFR）。
-
-||||
-|:---|:---|:---|
-| <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
-| <kbd>fps_out</kbd> | 浮点 | 指定输出帧率 |
-
-***
-
-### MVT_POT
-
-> 所需依赖：[MVTools](https://vsdb.top/plugins/mv)
-
-```python
-MVT_POT(input=?, fps_in=23.976, fps_out=59.940, vs_t=?)
-```
-
-用mvtools的block或flow模式补帧至任意帧率（不支持VFR；移植自Potplayer）。
-
-||||
-|:---|:---|:---|
-| <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
-| <kbd>fps_out</kbd> | 浮点 | 指定输出帧率 |
 
 ***
 
@@ -617,28 +456,6 @@ SVP_LQ(input=?, fps_in=23.976, fps_num=2, cpu=0, gpu=0, vs_t=?)
 ```
 
 用svpflow算法（修改自mvtools的flow模式）补帧至固定整数倍。
-
-||||
-|:---|:---|:---|
-| <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
-| <kbd>fps_num</kbd> | `2`\|`3`\|`4` | 补帧倍率 |
-| <kbd>cpu</kbd> | `0`\|`1` | 是否只使用CPU， `0` 为启用显卡加速 |
-| <kbd>gpu</kbd> | `0`\|`11`\|`12`\|`21` | 指定显卡， `0` 为排序一号 |
-
->[!NOTE]
->使用 vsAMD/vsNV 包的用户：此功能所需的SVP组件不被附带在包中
-
-***
-
-### SVP_STD
-
-> 所需依赖：[SVPflow1](https://github.com/hooke007/mpv_PlayKit/discussions/114) + [SVPflow2](https://github.com/hooke007/mpv_PlayKit/discussions/114)
-
-```python
-SVP_STD(input=?, fps_in=23.976, fps_out=59.940, cpu=0, gpu=0, vs_t=?)
-```
-
-用svpflow算法（修改自mvtools的flow模式）补帧至任意帧率（不支持VFR）。
 
 ||||
 |:---|:---|:---|
