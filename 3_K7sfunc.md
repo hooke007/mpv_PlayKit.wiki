@@ -101,7 +101,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的正式版本 0.9.0**  
+**对应的正式版本 0.9.0 （开发版 0.9.7）**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -218,7 +218,8 @@ ACNET_STD(input=?, model=1, model_var=0, turbo=False, gpu=0, gpu_m=1, vs_t=?)
 
 ### ARTCNN_NV
 
-> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+> 所需依赖：  
+> plugins: [akarin](https://vsdb.top/plugins/akarin) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
 ARTCNN_NV(input=?, lt_hd=False, model=8, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
@@ -242,7 +243,8 @@ ARTCNN_NV(input=?, lt_hd=False, model=8, gpu=0, gpu_t=2, st_eng=False, ws_size=0
 
 ### CUGAN_NV
 
-> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+> 所需依赖：  
+> plugins: [akarin](https://vsdb.top/plugins/akarin) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
 CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, sharp_lv=1.0, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
@@ -393,7 +395,7 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 ### RIFE_DML
 
 > 所需依赖：  
-> pip3: `numpy` `onnx`  
+> pip3: `onnx`  
 > plugins: [akarin](https://vsdb.top/plugins/akarin) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
@@ -420,7 +422,7 @@ RIFE_DML(input=?, model=46, turbo=True, fps_in=23.976, fps_num=2, fps_den=1, sc_
 ### RIFE_NV
 
 > 所需依赖：  
-> pip3: `numpy` `onnx`  
+> pip3: `onnx`  
 > scripts: [vsmlrt(fork)](https://github.com/hooke007/K7sfunc/tree/main/vs-scripts)  
 > plugins: [akarin](https://vsdb.top/plugins/akarin) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
@@ -522,7 +524,8 @@ SVP_PRO(input=?, fps_in=23.976, fps_num=2, fps_den=1, abs=False, cpu=0, nvof=Fal
 
 ### DPIR_DBLK_NV
 
-> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+> 所需依赖：  
+> plugins: [akarin](https://vsdb.top/plugins/akarin) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
 DPIR_DBLK_NV(input=?, lt_hd=False, model=2, nr_lv=50.0, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
@@ -647,7 +650,8 @@ DFTTest算法降噪
 
 ### DPIR_NR_NV
 
-> 所需依赖：[vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+> 所需依赖：  
+> plugins: [akarin](https://vsdb.top/plugins/akarin) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
 DPIR_NR_NV(input=?, lt_hd=False, model=0, nr_lv=5.0, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
@@ -956,7 +960,7 @@ UAI_NV_DML(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, gpu=0, 
 
 ||||
 |:---|:---|:---|
-| <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
+| （开发版已移除此参数）<br><kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
 | <kbd>crc</kbd> | `True`\|`False` | 是否执行色彩恢复补偿 |
 | <kbd>model_pth</kbd> | 字符串 | 模型路径 |
 | <kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用混合fp16量化以提速 |
@@ -987,7 +991,7 @@ UAI_MIGX(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, exh_tune=
 
 ||||
 |:---|:---|:---|
-| <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
+| （开发版已移除此参数）<br><kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
 | <kbd>crc</kbd> | `True`\|`False` | 是否执行色彩恢复补偿 |
 | <kbd>model_pth</kbd> | 字符串 | 模型路径 |
 | <kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用混合fp16量化以提速 |
@@ -1019,7 +1023,7 @@ UAI_NV_TRT(input=?, clamp=False, crc=False, model_pth="", opt_lv=3, cuda_opt=[0,
 
 ||||
 |:---|:---|:---|
-| <kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
+| （开发版已移除此参数）<br><kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
 | <kbd>crc</kbd> | `True`\|`False` | 是否执行色彩恢复补偿 |
 | <kbd>model_pth</kbd> | 字符串 | 模型路径（支持fp16/fp32接口的模型） |
 | <kbd>opt_lv</kbd> | `0`\|`1`\|`2`\|`3`\|`4`\|`5` | 构建优化等级。等级越低引擎的生成越快，但可能需要占用更多的性能开销。等级过高可能无法正常生成引擎 |
