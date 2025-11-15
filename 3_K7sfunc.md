@@ -101,15 +101,14 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的正式版本 0.9.0 （开发版 0.9.7）**  
+**对应的正式版本 0.9.0 （开发版 0.10.11）**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
 
 - 各模块的头部代码块表示的是该模块内各个参数的默认值。表格内第二列为各个参数的可用值。
 
-- **各模块的参数 `input` 都是必填项**，它的值是由你定义的待处理的片段，其它见各自的介绍。示例即默认值。  
-_各模块的末尾参数 `vs_t` 是特殊项，表示该模块使用的vs线程数量（如无特殊需求就不要设置它），其值通常默认自动处理且最大不超过16，你可以手动指定到其它的固定值。_
+- **各模块的参数 `input` 都是必填项**，它的值是由你定义的待处理的片段，其它见各自的介绍。示例即默认值。
 
 对大部分模块来说，使用它们的前提是都需要下载模块对应的依赖脚本/插件/其它组件。（注意依赖链接的说明里可能会进一步要求你安装更多前置/附属依赖）
 
@@ -122,10 +121,10 @@ _各模块的末尾参数 `vs_t` 是特殊项，表示该模块使用的vs线程
 ### FMT_CHANGE
 
 ```python
-FMT_CHANGE(input=?, fmtc=False, algo=1, param_a=0.0, param_b=0.0, w_out=0, h_out=0, fmt_pix=-1, dither=0, vs_t=?)
+FMT_CHANGE(input=?, fmtc=False, algo=1, param_a=0.0, param_b=0.0, w_out=0, h_out=0, fmt_pix=-1, dither=0)
 ```
 
-（备用）格式转换
+格式转换
 
 ||||
 |:---|:---|:---|
@@ -143,7 +142,7 @@ FMT_CHANGE(input=?, fmtc=False, algo=1, param_a=0.0, param_b=0.0, w_out=0, h_out
 ### FMT_CTRL
 
 ```python
-FMT_CTRL(input=?, h_max=0, h_ret=False, spl_b=1/3, spl_c=1/3, fmt_pix=0, vs_t=?)
+FMT_CTRL(input=?, h_max=0, h_ret=False, spl_b=1/3, spl_c=1/3, fmt_pix=0)
 ```
 
 用于检测或限制尺寸、像素格式。
@@ -163,7 +162,7 @@ P.S. 简易的使用 `FMT_CTRL(input=?)` 来限制或转换输入源在YUV10位�
 ### FPS_CHANGE
 
 ```python
-FPS_CHANGE(input=?, fps_in=24.0, fps_out=60.0, vs_t=?)
+FPS_CHANGE(input=?, fps_in=24.0, fps_out=60.0)
 ```
 
 用于转换帧率（不支持VFR）。
@@ -178,7 +177,7 @@ FPS_CHANGE(input=?, fps_in=24.0, fps_out=60.0, vs_t=?)
 ### FPS_CTRL
 
 ```python
-FPS_CTRL(input=?, fps_in=23.976, fps_max=32.0, fps_out=None, fps_ret=False, vs_t=?)
+FPS_CTRL(input=?, fps_in=23.976, fps_max=32.0, fps_out=None, fps_ret=False)
 ```
 
 用于检测或限制帧率。
@@ -201,7 +200,7 @@ FPS_CTRL(input=?, fps_in=23.976, fps_max=32.0, fps_out=None, fps_ret=False, vs_t
 > 所需依赖：[Anime4KCPP v3](https://vsdb.top/plugins/anime4kcpp)
 
 ```python
-ACNET_STD(input=?, model=1, model_var=0, turbo=False, gpu=0, gpu_m=1, vs_t=?)
+ACNET_STD(input=?, model=1, model_var=0, turbo=False, gpu=0, gpu_m=1)
 ```
 
 使用acnet算法固定放大两倍（只适合Anime风格）。  
@@ -222,7 +221,7 @@ ACNET_STD(input=?, model=1, model_var=0, turbo=False, gpu=0, gpu_m=1, vs_t=?)
 > plugins: [akarin](https://vsdb.top/plugins/akarin) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-ARTCNN_NV(input=?, lt_hd=False, model=8, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+ARTCNN_NV(input=?, lt_hd=False, model=8, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
 ```
 
 用 ArtCNN 固定放大2倍（只适合Anime风格）。
@@ -247,7 +246,7 @@ ARTCNN_NV(input=?, lt_hd=False, model=8, gpu=0, gpu_t=2, st_eng=False, ws_size=0
 > plugins: [akarin](https://vsdb.top/plugins/akarin) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, sharp_lv=1.0, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, sharp_lv=1.0, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
 ```
 
 用 Real-CUGAN (pro) 固定放大两倍，附带降噪（只适合Anime风格）。
@@ -276,7 +275,7 @@ CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, sharp_lv=1.0, gpu=0, gpu_t=2, st_eng=Fa
 > 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [mvsfunc(legcy)](https://github.com/hooke007/K7sfunc/tree/main/vs-scripts) + [nnedi3_resample](https://github.com/hooke007/K7sfunc/tree/main/vs-scripts) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [znedi3](https://vsdb.top/plugins/znedi3)
 
 ```python
-EDI_US_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
+EDI_US_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1)
 ```
 
 用nnedi3算法固定放大两倍。  
@@ -297,7 +296,7 @@ EDI_US_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1, vs_t=?)
 > 所需依赖：[DualSynth-madVR](https://github.com/Jaded-Encoding-Thaumaturgy/DualSynth-madVR) + [madVR(beta/test)](https://www.videohelp.com/software/madVR)
 
 ```python
-NGU_HQ(input=?, vs_t=?)
+NGU_HQ(input=?)
 ```
 
 使用madVR的NGU-AA(high)算法放大两倍（实验性）
@@ -319,7 +318,7 @@ NGU_HQ(input=?, vs_t=?)
 > 所需依赖：[MVTools](https://vsdb.top/plugins/mv)
 
 ```python
-MVT_LQ(input=?, fps_in=23.976, fps_out=59.940, recal=True, block=True, vs_t=?)
+MVT_LQ(input=?, fps_in=23.976, fps_out=59.940, recal=True, block=True)
 ```
 
 补帧至任意帧率（不支持VFR）。
@@ -338,7 +337,7 @@ MVT_LQ(input=?, fps_in=23.976, fps_out=59.940, recal=True, block=True, vs_t=?)
 > 所需依赖：[MVTools](https://vsdb.top/plugins/mv)
 
 ```python
-MVT_MQ(input=?, fps_in=23.976, fps_out=59.940, qty_lv=1, block=True, blksize=8, thscd1=360, thscd2=80, vs_t=?)
+MVT_MQ(input=?, fps_in=23.976, fps_out=59.940, qty_lv=1, block=True, blksize=8, thscd1=360, thscd2=80)
 ```
 
 用mvtools的block或flow模式补帧至任意帧率（不支持VFR；修改自xvs）。
@@ -365,7 +364,7 @@ MVT_MQ(input=?, fps_in=23.976, fps_out=59.940, qty_lv=1, block=True, blksize=8, 
 > 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [RIFE(fork)](https://github.com/styler00dollar/VapourSynth-RIFE-ncnn-Vulkan) + [VMAF](https://vsdb.top/plugins/vmaf)
 
 ```python
-RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=True, stat_th=60.0, gpu=0, gpu_t=2, vs_t=?)
+RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=True, stat_th=60.0, gpu=0, gpu_t=2)
 ```
 
 用 rife v4+ 补帧至任意倍率。
@@ -399,7 +398,7 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 > plugins: [akarin](https://vsdb.top/plugins/akarin) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-RIFE_DML(input=?, model=46, turbo=True, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, vs_t=?)
+RIFE_DML(input=?, model=46, turbo=True, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2)
 ```
 
 用 rife v4+ 补帧至固定数倍。
@@ -427,7 +426,7 @@ RIFE_DML(input=?, model=46, turbo=True, fps_in=23.976, fps_num=2, fps_den=1, sc_
 > plugins: [akarin](https://vsdb.top/plugins/akarin) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-RIFE_NV(input=?, model=46, int8_qnt=False, turbo=True, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, ws_size=0, vs_t=?)
+RIFE_NV(input=?, model=46, int8_qnt=False, turbo=True, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, ws_size=0)
 ```
 
 用 rife v4+ 补帧至固定数倍。
@@ -454,7 +453,7 @@ RIFE_NV(input=?, model=46, int8_qnt=False, turbo=True, fps_in=23.976, fps_num=2,
 > 所需依赖：[SVPflow1](https://github.com/hooke007/mpv_PlayKit/discussions/114) + [SVPflow2](https://github.com/hooke007/mpv_PlayKit/discussions/114)
 
 ```python
-SVP_LQ(input=?, fps_in=23.976, fps_num=2, cpu=0, gpu=0, vs_t=?)
+SVP_LQ(input=?, fps_in=23.976, fps_num=2, cpu=0, gpu=0)
 ```
 
 用svpflow算法（修改自mvtools的flow模式）补帧至固定整数倍。
@@ -476,7 +475,7 @@ SVP_LQ(input=?, fps_in=23.976, fps_num=2, cpu=0, gpu=0, vs_t=?)
 > 所需依赖：[SVPflow1](https://github.com/hooke007/mpv_PlayKit/discussions/114) + [SVPflow2](https://github.com/hooke007/mpv_PlayKit/discussions/114)
 
 ```python
-SVP_HQ(input=?, fps_in=23.976, fps_dp=59.940, cpu=0, gpu=0, vs_t=?)
+SVP_HQ(input=?, fps_in=23.976, fps_dp=59.940, cpu=0, gpu=0)
 ```
 
 用svpflow算法（修改自mvtools的flow模式）补帧至60（不支持VFR；移植自 [natural-harmonia-gropius](https://github.com/natural-harmonia-gropius) 的旧脚本）。
@@ -498,7 +497,7 @@ SVP_HQ(input=?, fps_in=23.976, fps_dp=59.940, cpu=0, gpu=0, vs_t=?)
 > 所需依赖：[SVPflow1](https://github.com/hooke007/mpv_PlayKit/discussions/114) + [SVPflow2](https://github.com/hooke007/mpv_PlayKit/discussions/114)
 
 ```python
-SVP_PRO(input=?, fps_in=23.976, fps_num=2, fps_den=1, abs=False, cpu=0, nvof=False, gpu=0, vs_t=?)
+SVP_PRO(input=?, fps_in=23.976, fps_num=2, fps_den=1, abs=False, cpu=0, nvof=False, gpu=0)
 ```
 
 用svpflow算法（修改自mvtools的flow模式）补帧（修改自 [BlackMickey](https://github.com/BlackMickey) 的方案）。
@@ -528,7 +527,7 @@ SVP_PRO(input=?, fps_in=23.976, fps_num=2, fps_den=1, abs=False, cpu=0, nvof=Fal
 > plugins: [akarin](https://vsdb.top/plugins/akarin) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-DPIR_DBLK_NV(input=?, lt_hd=False, model=2, nr_lv=50.0, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+DPIR_DBLK_NV(input=?, lt_hd=False, model=2, nr_lv=50.0, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
 ```
 
 用 DPIR2021 算法去块。
@@ -557,7 +556,7 @@ DPIR_DBLK_NV(input=?, lt_hd=False, model=2, nr_lv=50.0, gpu=0, gpu_t=2, st_eng=F
 > 所需依赖：[BilateralGPU_RTC](https://vsdb.top/plugins/bilateralgpu_rtc)
 
 ```python
-BILA_NV(input=?, nr_spat=[3.0, 0.0, 0.0], nr_csp=[0.02, 0.0, 0.0], gpu=0, gpu_t=4, vs_t=?)
+BILA_NV(input=?, nr_spat=[3.0, 0.0, 0.0], nr_csp=[0.02, 0.0, 0.0], gpu=0, gpu_t=4)
 ```
 
 用双边滤波算法降噪。
@@ -576,7 +575,7 @@ BILA_NV(input=?, nr_spat=[3.0, 0.0, 0.0], nr_csp=[0.02, 0.0, 0.0], gpu=0, gpu_t=
 > 所需依赖：[BM3DCUDA_RTC](https://vsdb.top/plugins/bm3dcuda_rtc)
 
 ```python
-BM3D_NV(input=?, nr_lv=[5,1,1], bs_ref=8, bs_out=7, gpu=0, vs_t=?)
+BM3D_NV(input=?, nr_lv=[5,0,0], bs_ref=8, bs_out=7, gpu=0)
 ```
 
 用bm3d算法降噪。
@@ -595,7 +594,7 @@ BM3D_NV(input=?, nr_lv=[5,1,1], bs_ref=8, bs_out=7, gpu=0, vs_t=?)
 > 所需依赖：[akarin](https://vsdb.top/plugins/akarin)
 
 ```python
-CCD_STD(input=?, nr_lv=20.0, vs_t=?)
+CCD_STD(input=?, nr_lv=20.0)
 ```
 
 降低彩噪。
@@ -611,7 +610,7 @@ CCD_STD(input=?, nr_lv=20.0, vs_t=?)
 > 所需依赖：[dfttest2_CPU](https://github.com/AmusementClub/vs-dfttest2)
 
 ```python
-DFTT_STD(input=?, plane=[0], nr_lv=8.0, size_sb=16, size_so=12, size_tb=3, vs_t=?)
+DFTT_STD(input=?, plane=[0], nr_lv=8.0, size_sb=16, size_so=12, size_tb=3)
 ```
 
 DFTTest算法降噪
@@ -631,7 +630,7 @@ DFTTest算法降噪
 > 所需依赖：[dfttest2_GPURTC](https://github.com/AmusementClub/vs-dfttest2)
 
 ```python
-DFTT_NV(input=?, plane=[0], nr_lv=8.0, size_sb=16, size_so=12, size_tb=3, gpu=0, gpu_t=4, vs_t=?)
+DFTT_NV(input=?, plane=[0], nr_lv=8.0, size_sb=16, size_so=12, size_tb=3, gpu=0, gpu_t=4)
 ```
 
 DFTTest算法降噪
@@ -654,7 +653,7 @@ DFTTest算法降噪
 > plugins: [akarin](https://vsdb.top/plugins/akarin) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-DPIR_NR_NV(input=?, lt_hd=False, model=0, nr_lv=5.0, gpu=0, gpu_t=2, st_eng=False, ws_size=0, vs_t=?)
+DPIR_NR_NV(input=?, lt_hd=False, model=0, nr_lv=5.0, gpu=0, gpu_t=2, st_eng=False, ws_size=0)
 ```
 
 用 DPIR2021 算法降低（亮度或彩色）噪点。
@@ -684,7 +683,7 @@ DPIR_NR_NV(input=?, lt_hd=False, model=0, nr_lv=5.0, gpu=0, gpu_t=2, st_eng=Fals
 > 所需依赖：[FFT3DFilter](https://vsdb.top/plugins/fft3dfilter) + [libfftw3f-3.dll](http://fftw.org/install/windows.html) + [Neo_FFT3D](https://vsdb.top/plugins/neo_fft3d)
 
 ```python
-FFT3D_STD(input=?, mode=1, nr_lv=2.0, plane=[0], frame_bk=3, cpu_t=6, vs_t=?)
+FFT3D_STD(input=?, mode=1, nr_lv=2.0, plane=[0], frame_bk=3, cpu_t=6)
 ```
 
 用fft3d算法降噪。
@@ -704,7 +703,7 @@ FFT3D_STD(input=?, mode=1, nr_lv=2.0, plane=[0], frame_bk=3, cpu_t=6, vs_t=?)
 > 所需依赖：[KNLMeansCL](https://vsdb.top/plugins/knlm) + [RemoveGrain](https://vsdb.top/plugins/rgvs) + [vs-nlm-ispc](https://github.com/AmusementClub/vs-nlm-ispc)
 
 ```python
-NLM_STD(input=?, blur_m=2, nlm_m=1, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0, vs_t=?)
+NLM_STD(input=?, blur_m=2, nlm_m=1, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0)
 ```
 
 用NL-means算法降噪。  
@@ -727,7 +726,7 @@ NLM_STD(input=?, blur_m=2, nlm_m=1, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0,
 > 所需依赖：[RemoveGrain](https://vsdb.top/plugins/rgvs) + [vs-nlm-cuda](https://github.com/AmusementClub/vs-nlm-cuda)
 
 ```python
-NLM_NV(input=?, blur_m=2, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0, gpu_t=4, vs_t=?)
+NLM_NV(input=?, blur_m=2, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0, gpu_t=4)
 ```
 
 用NL-means算法降噪。  
@@ -749,29 +748,18 @@ NLM_NV(input=?, blur_m=2, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0, gp
 
 ***
 
-### COLOR_P3W_FIX
-
-> 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc)
+### CSC_UV
 
 ```python
-COLOR_P3W_FIX(input=?, linear=False, vs_t=?)
+CSC_RB(input=?, cx=4, cy=4, sat_lv1=4.0, sat_lv2=0.8, blur=False)
 ```
-
-修复p3错误转换后的白点 https://github.com/mpv-player/mpv/issues/11460
-
-||||
-|:---|:---|:---|
-| <kbd>linear</kbd> | `True`\|`False` | 是否线性化预处理源 |
-
-***
-
-### CSC_RB
 
 ```python
-CSC_RB(input=?, cx=4, cy=4, sat_lv1=4.0, sat_lv2=0.8, blur=False, vs_t=?)
+# 开发版
+CSC_UV(input=?, cx=4, cy=4, sat_lv1=4.0, sat_lv2=0.8, blur=False)
 ```
 
-红蓝色度偏移修正。
+UV色度偏移修正。
 
 ||||
 |:---|:---|:---|
@@ -788,7 +776,7 @@ CSC_RB(input=?, cx=4, cy=4, sat_lv1=4.0, sat_lv2=0.8, blur=False, vs_t=?)
 > 所需依赖：[Neo_f3kdb](https://vsdb.top/plugins/neo_f3kdb)
 
 ```python
-DEBAND_STD(input=?, bd_range=15, bdy_rth=48, bdc_rth=48, grainy=48, grainc=48, spl_m=4, grain_dy=True, depth=8, vs_t=?)
+DEBAND_STD(input=?, bd_range=15, bdy_rth=48, bdc_rth=48, grainy=48, grainc=48, spl_m=4, grain_dy=True, depth=8)
 ```
 
 用f3kdb算法去色带。
@@ -811,7 +799,7 @@ DEBAND_STD(input=?, bd_range=15, bdy_rth=48, bdc_rth=48, grainy=48, grainc=48, s
 > 所需依赖：[Bwdif](https://vsdb.top/plugins/bwdif)
 
 ```python
-DEINT_LQ(input=?, iden=True, tff=True, vs_t=?)
+DEINT_LQ(input=?, iden=True, tff=True)
 ```
 
 简易反交错。
@@ -828,7 +816,7 @@ DEINT_LQ(input=?, iden=True, tff=True, vs_t=?)
 > 所需依赖：[Bwdif](https://vsdb.top/plugins/bwdif) + [EEDI3](https://vsdb.top/plugins/eedi3m) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [TDeintMod](https://vsdb.top/plugins/tdm) + [Yadifmod](https://vsdb.top/plugins/yadifmod) + [znedi3](https://vsdb.top/plugins/znedi3)
 
 ```python
-DEINT_STD(input=?, ref_m=1, tff=True, gpu=-1, deint_m=1, vs_t=?)
+DEINT_STD(input=?, ref_m=1, tff=True, gpu=-1, deint_m=1)
 ```
 
 反交错。输出帧率为双倍
@@ -850,7 +838,7 @@ DEINT_STD(input=?, ref_m=1, tff=True, gpu=-1, deint_m=1, vs_t=?)
 > plugins: [znedi3](https://vsdb.top/plugins/znedi3) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [EEDI3](https://vsdb.top/plugins/eedi3m) + [FFT3DFilter](https://vsdb.top/plugins/fft3dfilter) + [TemporalSoften2](https://vsdb.top/plugins/focus2) + [libfftw3f-3.dll](http://fftw.org/install/windows.html) + [MVTools](https://vsdb.top/plugins/mv) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [RemoveGrain](https://vsdb.top/plugins/rgvs) + [KNLMeansCL](https://vsdb.top/plugins/knlm) + [dfttest2](https://github.com/AmusementClub/vs-dfttest2)
 
 ```python
-DEINT_EX(input=?, fps_in=23.976, deint_lv=6, src_type=0, deint_den=1, tff=0, cpu=True, gpu=-1, vs_t=?)
+DEINT_EX(input=?, fps_in=23.976, deint_lv=6, src_type=0, deint_den=1, tff=0, cpu=True, gpu=-1)
 ```
 
 终极反交错。
@@ -872,7 +860,7 @@ DEINT_EX(input=?, fps_in=23.976, deint_lv=6, src_type=0, deint_den=1, tff=0, cpu
 > 所需依赖：[NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [znedi3](https://vsdb.top/plugins/znedi3)
 
 ```python
-EDI_AA_STD(input=?, cpu=True, gpu=-1, vs_t=?)
+EDI_AA_STD(input=?, cpu=True, gpu=-1)
 ```
 
 用nnedi3算法抗锯齿。
@@ -889,7 +877,7 @@ EDI_AA_STD(input=?, cpu=True, gpu=-1, vs_t=?)
 > 所需依赖：[EEDI2CUDA](https://github.com/hooke007/VapourSynth-EEDI2CUDA)
 
 ```python
-EDI_AA_NV(input=?, gpu=-1, gpu_t=4, vs_t=?)
+EDI_AA_NV(input=?, gpu=-1, gpu_t=4)
 ```
 
 用eedi2算法抗锯齿。
@@ -906,7 +894,7 @@ EDI_AA_NV(input=?, gpu=-1, gpu_t=4, vs_t=?)
 > 所需依赖：[TIVTC](https://vsdb.top/plugins/tivtc) + [VIVTC](https://vsdb.top/plugins/vivtc)
 
 ```python
-IVTC_STD(input=?, fps_in=25, ivtc_m=1, vs_t=?)
+IVTC_STD(input=?, fps_in=25, ivtc_m=1)
 ```
 
 反转错误的帧率变换（仅限伪25/30帧转24帧）。
@@ -923,7 +911,7 @@ IVTC_STD(input=?, fps_in=25, ivtc_m=1, vs_t=?)
 > 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [RemoveGrain](https://vsdb.top/plugins/rgvs) + [TemporalSoften2](https://vsdb.top/plugins/focus2)
 
 ```python
-STAB_STD(input=?, vs_t=?)
+STAB_STD(input=?)
 ```
 
 镜头防抖（此类问题常见于胶片转录作品）
@@ -935,7 +923,7 @@ STAB_STD(input=?, vs_t=?)
 > 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [RemoveGrain](https://vsdb.top/plugins/rgvs)
 
 ```python
-STAB_HQ(input=?, vs_t=?)
+STAB_HQ(input=?)
 ```
 
 镜头防抖（此类问题常见于胶片转录作品）
@@ -953,7 +941,7 @@ STAB_HQ(input=?, vs_t=?)
 > plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin) + [vszip](https://github.com/dnjulek/vapoursynth-zip)
 
 ```python
-UAI_NV_DML(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, gpu=0, gpu_t=2, vs_t=?)
+UAI_NV_DML(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, gpu=0, gpu_t=2)
 ```
 
 基于dx12显卡加速的使用自定义的ONNX模型（仅支持放大类）
@@ -984,7 +972,7 @@ UAI_NV_DML(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, gpu=0, 
 > plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin) + [vszip](https://github.com/dnjulek/vapoursynth-zip)
 
 ```python
-UAI_MIGX(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, exh_tune=False, gpu=0, gpu_t=2, vs_t=?)
+UAI_MIGX(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, exh_tune=False, gpu=0, gpu_t=2)
 ```
 
 基于RDNA显卡加速的使用自定义的ONNX模型（仅支持放大类）
@@ -1016,7 +1004,7 @@ UAI_MIGX(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, exh_tune=
 > plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin) + [vszip](https://github.com/dnjulek/vapoursynth-zip)
 
 ```python
-UAI_NV_TRT(input=?, clamp=False, crc=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], int8_qnt=False, fp16_qnt=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0, vs_t=?)
+UAI_NV_TRT(input=?, clamp=False, crc=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], int8_qnt=False, fp16_qnt=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0)
 ```
 
 使用自定义的ONNX模型（仅支持放大类）
@@ -1064,7 +1052,7 @@ UAI_NV_TRT(input=?, clamp=False, crc=False, model_pth="", opt_lv=3, cuda_opt=[0,
 > 所需依赖：[DualSynth-madVR](https://github.com/Jaded-Encoding-Thaumaturgy/DualSynth-madVR) + [madVR(beta/test)](https://www.videohelp.com/software/madVR)
 
 ```python
-UVR_MAD(input=?, ngu=0, ngu_q=1, rca_lv=0, rca_q=1, vs_t=?)
+UVR_MAD(input=?, ngu=0, ngu_q=1, rca_lv=0, rca_q=1)
 ```
 
 使用自定义的madVR参数渲染（实验性）
