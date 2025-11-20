@@ -101,7 +101,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的正式版本 0.9.0 （开发版 0.10.11）**  
+**对应的正式版本 0.9.0 （开发版 0.11.1）**  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -351,6 +351,33 @@ MVT_MQ(input=?, fps_in=23.976, fps_out=59.940, qty_lv=1, block=True, blksize=8, 
 | <kbd>blksize</kbd> | `4`\|`8`\|`16`\|`32` | 块尺寸 |
 | <kbd>thscd1</kbd> | 整数 | 块阈值1 |
 | <kbd>thscd2</kbd> | `0~255` 整数 | 块阈值2 |
+
+***
+
+### DRBA_NV
+
+开发版模块
+
+```python
+DRBA_NV(input=?, model=2, int8_qnt=False, turbo=1, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=0, gpu=0, gpu_t=2, ws_size=0)
+```
+
+用 DRBA 补帧至固定数倍。
+
+||||
+|:---|:---|:---|
+| <kbd>model</kbd> | `1`\|`2` | 使用的模型，分别对应 v1 v2_lite |
+| <kbd>int8_qnt</kbd> | `True`\|`False` | 是否混合int8量化加速（速度提升的有限，同时质量退化严重） |
+| <kbd>turbo</kbd> | `0`\|`1`\|`2` | 使用内部提速技巧的等级， `0` 为禁用 |
+| <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
+| <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点） |
+| <kbd>fps_den</kbd> | 整数 | 当前无效，锁定为1 |
+| <kbd>sc_mode</kbd> | `0`\|`1`\|`2` | 场景切换检测的模式， `0` 为禁用 |
+| <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
+| <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
+| <kbd>ws_size</kbd> | 整数 | 约束显存（MiB），静态引擎的最小值为 `128` （自动为动态引擎进行双倍处理），设为低于此数的值即为不限制 |
+
+性能需求 —— 模型v1 > v2_lite
 
 ***
 
