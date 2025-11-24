@@ -19,7 +19,7 @@
 从此处下载快速部署包后解压至mpv.exe的路径 https://github.com/hooke007/dotfiles/releases/tag/mpv_addones  
 _（使用 mpv-lazy 可跳过此步）_
 
-(2) [k7sfunc.py](https://github.com/hooke007/mpv_PlayKit/blob/main/k7sfunc.py) 为常规的python脚本，下载后放入python path即可被自动读取。（以mpv-lazy的预设方式，放在 `python.exe` 同路径下即可）  
+(2) 切换到部署包解压后的目录运行终端PowerShell命令 `./python -m pip install -U k7sfunc`  
 执行完此步骤即视为“安装完毕”。  
 _（使用 mpv-lazy 可跳过此步）_
 
@@ -101,7 +101,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的正式版本 0.9.0 （开发版 0.11.1）**  
+**对应的正式版本 1.0.1 **  
 **带有 “开发版” 字样的模块/参数表示仅在 main 分支下的开发版本可用**
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
@@ -272,7 +272,7 @@ CUGAN_NV(input=?, lt_hd=False, nr_lv=-1, sharp_lv=1.0, gpu=0, gpu_t=2, st_eng=Fa
 
 ### EDI_US_STD
 
-> 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [mvsfunc(legcy)](https://github.com/hooke007/K7sfunc/tree/main/vs-scripts) + [nnedi3_resample](https://github.com/hooke007/K7sfunc/tree/main/vs-scripts) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [znedi3](https://vsdb.top/plugins/znedi3)
+> 所需依赖：[fmtconv](https://vsdb.top/plugins/fmtc) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [znedi3](https://vsdb.top/plugins/znedi3)
 
 ```python
 EDI_US_STD(input=?, ext_proc=True, nsize=4, nns=3, cpu=True, gpu=-1)
@@ -355,8 +355,6 @@ MVT_MQ(input=?, fps_in=23.976, fps_out=59.940, qty_lv=1, block=True, blksize=8, 
 ***
 
 ### DRBA_NV
-
-开发版模块
 
 ```python
 DRBA_NV(input=?, model=2, int8_qnt=False, turbo=1, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=0, gpu=0, gpu_t=2, ws_size=0)
@@ -449,7 +447,6 @@ RIFE_DML(input=?, model=46, turbo=True, fps_in=23.976, fps_num=2, fps_den=1, sc_
 
 > 所需依赖：  
 > pip3: `onnx`  
-> scripts: [vsmlrt(fork)](https://github.com/hooke007/K7sfunc/tree/main/vs-scripts)  
 > plugins: [akarin](https://vsdb.top/plugins/akarin) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
@@ -778,11 +775,6 @@ NLM_NV(input=?, blur_m=2, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0, gp
 ### CSC_UV
 
 ```python
-CSC_RB(input=?, cx=4, cy=4, sat_lv1=4.0, sat_lv2=0.8, blur=False)
-```
-
-```python
-# 开发版
 CSC_UV(input=?, cx=4, cy=4, sat_lv1=4.0, sat_lv2=0.8, blur=False)
 ```
 
@@ -860,8 +852,6 @@ DEINT_STD(input=?, ref_m=1, tff=True, gpu=-1, deint_m=1)
 ### DEINT_EX
 
 > 所需依赖：  
-> （必要）  
-> py-scripts: [qtgmc](https://github.com/hooke007/K7sfunc/blob/main/vs-scripts)  
 > plugins: [znedi3](https://vsdb.top/plugins/znedi3) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [EEDI3](https://vsdb.top/plugins/eedi3m) + [FFT3DFilter](https://vsdb.top/plugins/fft3dfilter) + [TemporalSoften2](https://vsdb.top/plugins/focus2) + [libfftw3f-3.dll](http://fftw.org/install/windows.html) + [MVTools](https://vsdb.top/plugins/mv) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [RemoveGrain](https://vsdb.top/plugins/rgvs) + [KNLMeansCL](https://vsdb.top/plugins/knlm) + [dfttest2](https://github.com/AmusementClub/vs-dfttest2)
 
 ```python
@@ -975,7 +965,6 @@ UAI_NV_DML(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, gpu=0, 
 
 ||||
 |:---|:---|:---|
-| （开发版已移除此参数）<br><kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
 | <kbd>crc</kbd> | `True`\|`False` | 是否执行色彩恢复补偿 |
 | <kbd>model_pth</kbd> | 字符串 | 模型路径 |
 | <kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用混合fp16量化以提速 |
@@ -1006,7 +995,6 @@ UAI_MIGX(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, exh_tune=
 
 ||||
 |:---|:---|:---|
-| （开发版已移除此参数）<br><kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
 | <kbd>crc</kbd> | `True`\|`False` | 是否执行色彩恢复补偿 |
 | <kbd>model_pth</kbd> | 字符串 | 模型路径 |
 | <kbd>fp16_qnt</kbd> | `True`\|`False` | 是否为fp32模型使用混合fp16量化以提速 |
@@ -1027,7 +1015,6 @@ UAI_MIGX(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, exh_tune=
 ### UAI_NV_TRT
 
 > 所需依赖：  
-> scripts: [vsmlrt(fork)](https://github.com/hooke007/K7sfunc/tree/main/vs-scripts)  
 > plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin) + [vszip](https://github.com/dnjulek/vapoursynth-zip)
 
 ```python
@@ -1038,7 +1025,6 @@ UAI_NV_TRT(input=?, clamp=False, crc=False, model_pth="", opt_lv=3, cuda_opt=[0,
 
 ||||
 |:---|:---|:---|
-| （开发版已移除此参数）<br><kbd>clamp</kbd> | `True`\|`False` | 是否裁剪像素值 |
 | <kbd>crc</kbd> | `True`\|`False` | 是否执行色彩恢复补偿 |
 | <kbd>model_pth</kbd> | 字符串 | 模型路径（支持fp16/fp32接口的模型） |
 | <kbd>opt_lv</kbd> | `0`\|`1`\|`2`\|`3`\|`4`\|`5` | 构建优化等级。等级越低引擎的生成越快，但可能需要占用更多的性能开销。等级过高可能无法正常生成引擎 |
