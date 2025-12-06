@@ -284,6 +284,19 @@ Rapid, Detail-Preserving Image Downscaling
 | eq_temperature_RT | <kbd>MAIN</kbd> | 色温增益 |
 | eq_yiq_RT | <kbd>MAIN</kbd> | 任意偏移RGB值 |
 
+### ESRGAN
+
+仅SRVGGNet架构版
+
+都是大型的计算着色器，初次加载需要一定的预编译等待时间（程序可能会暂时冻结）。
+
+|||||
+|-|-|-|-|
+| the_database_AnimeJaNaiV2L1_x2 | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| Zarxrax_Anime1080Fixer_SUC_x1 | <kbd>MAIN</kbd> | 去模糊（仅适合2D动画） |
+| Zarxrax_DigitalFlim_SUC_x2 | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| Zarxrax_HurrDeblur_SUC_x1 | <kbd>MAIN</kbd> | 去模糊（仅适合2D动画） |
+
 ### FSRCNNX
 
 超分算法
