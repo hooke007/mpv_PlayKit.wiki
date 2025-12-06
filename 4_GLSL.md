@@ -1,5 +1,7 @@
 # 用户着色器
 
+_点击段标题右侧的emoji可跳转到对应的文件夹_
+
 >[!Important]
 >> 旧版文档 [<s>《第三方用户着色器》</s>](https://hooke007.github.io/unofficial/mpv_shaders.html) 大部分内容已过时/存在错误。如有冲突的描述，以下文为准。  
 >
@@ -39,7 +41,7 @@
 
 ***
 
-### ^AA
+### ^AA [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/AA)
 
 > 非族。仅表示把部分抗锯齿算法归于此条目下。
 
@@ -54,7 +56,7 @@
 | Intel_CMAA2_lite | <kbd>MAIN</kbd> | 后处理抗锯齿 | Magpie版 |
 | Intel_CMAA2_lite_md | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 | 需要 `--correct-downscaling=no` |
 
-### ACNet
+### ACNet [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/ACNet)
 
 仅适合2D动画的超分降噪算法
 
@@ -62,7 +64,7 @@
 |-|-|-|-|
 | ACNet_HDN_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 
-### Adaptive_sharpen
+### Adaptive_sharpen [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/Adaptive_sharpen)
 
 锐化算法
 
@@ -72,14 +74,14 @@
 | Adaptive_sharpen_lite_luma_RT | <kbd>LUMA</kbd> | 锐化（luma平面） | igv版 |
 | Adaptive_sharpen_lite_RT | <kbd>SCALED</kbd> | 锐化 | igv版 |
 
-### AiUpscale
+### AiUpscale [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/AiUpscale)
 
 基于FSRCNNX架构的超分算法
 
 全系为 <kbd>LUMA</kbd> ；全系为放大固定倍率 2x 3x 4x ；触发的起始倍率分别为1.2 2.2 3.2  
 变体`_LineArt`为2D动画特调，变体`_Photo`适合实景
 
-### AMD_CAS
+### AMD_CAS [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/AMD)
 
 锐化算法
 
@@ -90,7 +92,7 @@
 | AMD_CAS_scaled_RT | <kbd>LUMA</kbd> | 锐化+放大 | 触发的起始倍率 1.0 |
 | AMD_CAS_scaled_rgb_RT | <kbd>MAIN</kbd> | 锐化+放大 | 触发的起始倍率 1.0 |
 
-### AMD_FSR
+### AMD_FSR [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/AMD)
 
 上采样+锐化算法
 
@@ -104,7 +106,7 @@
 | AMD_FSR_RT | <kbd>LUMA</kbd> | 放大+锐化 | “放大”触发的起始倍率 1.0 |
 | AMD_FSR_rgb_RT | <kbd>MAIN</kbd> | 放大+锐化 | “放大”触发的起始倍率 1.0 |
 
-### Ani
+### Ani [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/Ani)
 
 基于ARTCNN架构的仅适合2D动画的超分算法
 
@@ -113,7 +115,7 @@
 | Ani4Kv2_ArtCNN_C4F32_i2 | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | AniSD_ArtCNN_C4F32_i4 | <kbd>LUMA</kbd> | 放大2倍（仅适合低清2D动画） | 触发的起始倍率 1.2 |
 
-### Anime4K
+### Anime4K [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/Anime4K)
 
 仅适合2D动画的超分算法
 
@@ -141,7 +143,7 @@
 | Anime4K_Upscale_DTD_x2 | <kbd>MAIN</kbd> | 放大2倍+Darken-Thin-Deblur | 触发的起始倍率 1.2 |
 | Anime4K_Upscale_Original_x2 | <kbd>MAIN</kbd> | 放大2倍 |
 
-### ArtCNN
+### ArtCNN [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/ArtCNN)
 
 仅适合2D动画的超分算法
 
@@ -157,7 +159,7 @@
 | ArtCNN_Legacy_C4F16_RGB | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | ArtCNN_Legacy_C4F32_Chroma | <kbd>CHROMA</kbd> | 色度还原 |
 
-### Bilateral
+### Bilateral [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/Bilateral)
 
 色度还原算法
 
@@ -167,7 +169,7 @@
 | JointBilateral_RT | <kbd>CHROMA</kbd> | 色度还原 |
 | KrigBilateral | <kbd>CHROMA</kbd> | 色度还原 |
 
-### ^Canvas
+### ^Canvas [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/Canvas)
 
 > 非族。仅表示部分画布类工具的集合。
 
@@ -189,7 +191,7 @@
 | MandelbrotSet_lite_FX_RT | <kbd>OUTPUT</kbd> | 曼德博集合动效 | 在音频播放场景下，需要辅助的脚本命令 |
 | MandelbrotSet_p3d_FX_RT | <kbd>OUTPUT</kbd> | 曼德博集合动效 | 在音频播放场景下，需要辅助的脚本命令 |
 
-### CfL_Prediction
+### CfL [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/CfL)
 
 色度还原算法
 
@@ -198,7 +200,7 @@
 | CfL_Prediction_RT | <kbd>CHROMA</kbd> | 色度还原 |
 | CfL_Prediction_Lite | <kbd>CHROMA</kbd> | |
 
-### color
+### color [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/color)
 
 色彩处理工具
 
@@ -215,7 +217,7 @@
 | colorlevel_shrink | <kbd>MAINPRESUB</kbd> | 动态范围收缩 |
 | colorprim_601_to_709 | <kbd>MAINPRESUB</kbd> | 色域601转709 |
 
-### CuNNy
+### CuNNy [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/CuNNy)
 
 仅适合2D动漫的超分算法
 
@@ -227,7 +229,7 @@
 |-|-|-|-|
 | CuNNy_2x12_DS | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 
-### ^Deband
+### ^Deband [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/Deband)
 
 > 非族。仅表示把所有去色带算法归于此条目下。
 
@@ -237,7 +239,7 @@
 | hdeband_rgb_RT | <kbd>MAIN</kbd> | 后处理去色带 |
 | kgradfun_RT | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 源去色带 |
 
-### dehaasn
+### dehaasn [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/dehaasn)
 
 > 某核心开发者说这类算法没有意义。因此该系列叫“反哈斯”
 
@@ -247,7 +249,7 @@
 | dehaasn_ads_luma_RT | <kbd>LUMA</kbd> | 特殊，仅用于两次整数倍放大之间（通用） |
 | dehaasn_ads_rgb_RT | <kbd>MAIN</kbd> | 特殊，仅用于两次整数倍放大之间（通用） |
 
-### deint_swa
+### deint [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/deint)
 
 单帧反交错/去隔行
 
@@ -257,7 +259,7 @@
 | deint_swa_luma | <kbd>LUMA</kbd> | 反交错 |
 | deint_swa_RT | <kbd>SCALED</kbd> | 反交错 |
 
-### DPID
+### DPID [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/DPID)
 
 Rapid, Detail-Preserving Image Downscaling  
 降采样算法  
@@ -268,7 +270,7 @@ Rapid, Detail-Preserving Image Downscaling
 | DPID_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | |
 | DPID_lite_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | Magpie版 |
 
-### eq
+### eq [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/eq)
 
 调色板
 
@@ -284,7 +286,7 @@ Rapid, Detail-Preserving Image Downscaling
 | eq_temperature_RT | <kbd>MAIN</kbd> | 色温增益 |
 | eq_yiq_RT | <kbd>MAIN</kbd> | 任意偏移RGB值 |
 
-### ESRGAN
+### ESRGAN [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/ESRGAN)
 
 仅SRVGGNet架构版
 
@@ -297,7 +299,7 @@ Rapid, Detail-Preserving Image Downscaling
 | Zarxrax_DigitalFlim_SUC_x2 | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
 | Zarxrax_HurrDeblur_SUC_x1 | <kbd>MAIN</kbd> | 去模糊（仅适合2D动画） |
 
-### FSRCNNX
+### FSRCNNX [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/FSRCNNX)
 
 超分算法
 
@@ -309,7 +311,7 @@ Rapid, Detail-Preserving Image Downscaling
 | FSRCNNX_x2_8_0_4_1_LineArt | <kbd>LUMA</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
 | FSRCNNX_x2_16_0_4_1_anime_distort | <kbd>LUMA</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
 
-### guided
+### guided [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/guided)
 
 降噪算法
 
@@ -319,7 +321,7 @@ Rapid, Detail-Preserving Image Downscaling
 |-|-|-|-|
 | guided | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 降噪 |
 
-### ^LUT
+### ^LUT [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/LUT)
 
 > 非族。仅表示把所有调色用的类lut归于此条目下。
 
@@ -330,7 +332,7 @@ Rapid, Detail-Preserving Image Downscaling
 | Krell_pinkgirl_RT | <kbd>MAIN</kbd> | 粉红糖水风格 | |
 | Krell_pinkgirl_fin_RT | <kbd>OUTPUT</kbd> | | 支持HDR |
 
-### mirror
+### mirror [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/mirror)
 
 镜像
 
@@ -340,7 +342,7 @@ Rapid, Detail-Preserving Image Downscaling
 | mirror_sp_RT | <kbd>MAIN</kbd> | 竖屏视频的特殊镜像 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
 | mirror_fill_sp_RT | <kbd>MAIN</kbd> | 竖屏视频的背景镜像填充 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
 
-### nlmeans
+### nlmeans [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/nlmeans)
 
 降噪算法
 
@@ -355,7 +357,7 @@ Rapid, Detail-Preserving Image Downscaling
 | | | |
 | knlm_lite_RT | <kbd>LUMA</kbd> | 降噪 | 非变体，轻量化实现 |
 
-### nnedi3
+### nnedi3 [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/nnedi3)
 
 超分算法
 
@@ -366,7 +368,7 @@ Rapid, Detail-Preserving Image Downscaling
 |-|-|-|-|
 | nnedi3_nns16_win8x4 | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 
-### NVScaler
+### NV [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/NV)
 
 上采样+锐化算法
 
@@ -377,7 +379,7 @@ Rapid, Detail-Preserving Image Downscaling
 | NVSharpen_RT | <kbd>LUMA</kbd> | 锐化 |
 | NVSharpen_rgb_RT | <kbd>SCALED</kbd> | 锐化 |
 
-### ^Pixel-art
+### ^Pixel-art [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/Pixel-art)
 
 >非族。仅表示把部分像素艺术的处理算法归于此条目下。
 
@@ -393,7 +395,7 @@ Rapid, Detail-Preserving Image Downscaling
 | superxbr_rgb | <kbd>MAIN</kbd> | 放大2倍 |
 | superxbr_yuv | <kbd>NATIVE</kbd> | 放大2倍 |
 
-### plane
+### plane [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/plane)
 
 通道/平面相关工具
 
@@ -405,7 +407,7 @@ Rapid, Detail-Preserving Image Downscaling
 | plane_shift_yuv_RT | <kbd>NATIVE</kbd> | YUV平面偏移 |
 | plane_shift_rgb_RT | <kbd>MAINPRESUB</kbd> | RGB平面偏移 |
 
-### QCOM_SGSR
+### QCOM [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/QCOM)
 
 上采样+锐化
 
@@ -416,7 +418,7 @@ Rapid, Detail-Preserving Image Downscaling
 | QCOM_SGEDS_ms_RT | <kbd>POSTKERNEL</kbd> | 给 `--scale` 附加锐化 | 单边变形时可能无效 |
 | kSGEDS_RT | <kbd>SCALED</kbd> | 锐化 |
 
-### ravu
+### ravu [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/ravu)
 
 超分算法
 
@@ -434,7 +436,7 @@ Rapid, Detail-Preserving Image Downscaling
 | ravu_zoom_ar_r2 | <kbd>LUMA</kbd> | 放大 | 触发的起始倍率 1.0 |
 | ravu_zoom_r2_chroma | <kbd>CHROMA</kbd> | 色度还原 |
 
-### SSim
+### SSim [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/SSim)
 
 mpv原生scale优化
 
@@ -446,7 +448,7 @@ mpv原生scale优化
 | SSimDownscaler_RT | <kbd>POSTKERNEL</kbd> | 缩小优化 | 特殊，仅适合和`--dscale`一起使用 |
 | SSimSuperRes_RT | <kbd>POSTKERNEL</kbd> | 放大优化 |  特殊，仅适合和`--scale`一起使用 |
 
-### ^USM
+### ^USM [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/USM)
 
 >非族。仅表示所有基于 Unsharp/Sharp Mask 计算的锐化/模糊类
 
@@ -460,7 +462,7 @@ mpv原生scale优化
 | sharpen_complexV2_RT | <kbd>SCALED</kbd> | unsharp_RT 的锐化部分的改进版本 |
 | unsharp_masking_RT | <kbd>SCALED</kbd> | 锐化/模糊 |
 
-### WarpSharp
+### WarpSharp [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/WarpSharp)
 
 线条粗细调节
 
@@ -469,7 +471,7 @@ mpv原生scale优化
 | aWarpSharp2_RT | <kbd>LUMA</kbd> | 主要设计用于动漫的线条边缘，可达成变相的锐化效果 |
 | kwarpline_RT | <kbd>LUMA</kbd> | 主要设计用于动漫的线条边缘，可达成变相的锐化效果 |
 
-### ^ETC
+### ^ETC [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/ETC)
 
 >非族。未分类合集
 

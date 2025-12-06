@@ -151,24 +151,23 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 **🔺[K7sfunc](https://github.com/hooke007/mpv_PlayKit/wiki/3_K7sfunc) 是下列脚本的基础依赖！！！**  
 **🔺查询k7f对应的相关模块文档以获取所需的 外部依赖**
 
-| vpy示例脚本 | 应用场景 | 涉及的需外部依赖的k7f模块 |
-| --- | --- | --- |
-| ETC_DEINT_EX | 最好的反交错/去隔行算法（效果好但开销超级大） | DEINT_EX |
-| ETC_IVTC_STD | 修正错误的25/30帧为24FPS | IVTC_STD |
-| MEMC_MVT_LQ | 运动补偿//补帧 | MVT_LQ |
-| MEMC_MVT_STD | ... | MVT_STD |
-| MEMC_RIFE_DML | ...（效果好但开销大） | RIFE_DML |
-| MEMC_RIFE_NV | ...（效果好但开销较大） | RIFE_NV |
-| MEMC_RIFE_STD | ...（效果好但开销大） | RIFE_STD |
-| MEMC_SVP_LQ | ... | SVP_LQ |
-| MEMC_SVP_PRO | ... | SVP_PRO |
-| MIX_UAI_DML | 使用自定义的AI放大模型 | UAI_DML |
-| MIX_UAI_MIGX | ... | UAI_MIGX |
-| MIX_UAI_NV_TRT | ... | UAI_NV_TRT |
-| MIX_UVR_MAD | madvr | UVR_MAD |
-| NR_BM3D_NV | 位于最好的降噪算法梯队，开销大 | BM3D_NV |
-| NR_CCD_STD | 降低彩噪 | CCD_STD |
-| SR_ARTCNN_NV | luma平面超分辨率（开销巨大） | ARTCNN_NV |
+| vpy示例脚本 | 应用场景 |
+| --- | --- |
+| SR_ACNET_STD | 超分辨率 |
+| SR_ARTCNN_NV | luma平面超分辨率（开销巨大） |
+| MEMC_MVT_LQ | 运动补偿//补帧 |
+| MEMC_DRBA_NV | ...（效果好但开销较大） |
+| MEMC_RIFE_NV | ...（效果好但开销较大） |
+| MEMC_RIFE_DML | ...（效果好但开销大） |
+| MEMC_RIFE_STD | ...（效果好但开销大） |
+| MEMC_SVP_PRO | ... |
+| NR_BM3D_NV | 位于最好的降噪算法梯队，开销大 |
+| NR_CCD_STD | 降低彩噪 |
+| MIX_UAI_DML | 使用自定义的AI放大模型 |
+| MIX_UAI_MIGX | ... |
+| MIX_UAI_NV_TRT | ... |
+| MIX_UVR_MAD | madVR |
+| ETC_DEINT_EX | 最好的反交错/去隔行算法（效果好但开销超级大） |
 
 关联文档：
 - [《使用自定义的超分辨率AI模型》](https://github.com/hooke007/mpv_PlayKit/discussions/329)
