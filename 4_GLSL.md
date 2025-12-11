@@ -60,9 +60,14 @@ _点击段标题右侧的emoji可跳转到对应的文件夹_
 
 仅适合2D动画的超分降噪算法
 
+ACNet为旧版，acnet3和arnet为v3版  
+变体 `le` 表示 line enhancing ；变体 `hdn` 表示 mild denoising  
+变体质量由低到高排序（性能需求相反） `b4` `b8` `b16` `b24` `b32` `b48` `b64`  
+
 |||||
 |-|-|-|-|
 | ACNet_HDN_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| arnet_b4_le | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 
 ### Adaptive_sharpen [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/Adaptive_sharpen)
 
@@ -294,10 +299,13 @@ Rapid, Detail-Preserving Image Downscaling
 
 |||||
 |-|-|-|-|
-| the_database_AnimeJaNaiV2L1_x2 | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
-| Zarxrax_Anime1080Fixer_SUC_x1 | <kbd>MAIN</kbd> | 去模糊（仅适合2D动画） |
-| Zarxrax_DigitalFlim_SUC_x2 | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
-| Zarxrax_HurrDeblur_SUC_x1 | <kbd>MAIN</kbd> | 去模糊（仅适合2D动画） |
+| the_database_AnimeJaNai | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| W2xEX_AnimeVideo | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| W2xEX_Omni | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| Zarxrax_Anime1080Fixer | <kbd>MAIN</kbd> | 去模糊（仅适合2D动画） |
+| Zarxrax_DigitalFlim | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| Zarxrax_HurrDeblur | <kbd>MAIN</kbd> | 去模糊（仅适合2D动画） |
+
 
 ### FSRCNNX [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/FSRCNNX)
 
