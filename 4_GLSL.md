@@ -184,6 +184,7 @@ ACNet为旧版，acnet3和arnet为v3版
 | box_pad_ada | <kbd>MAIN</kbd> | 自适应填充黑边 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
 | flip_RT | <kbd>MAINPRESUB</kbd> | 翻转 |
 | keystone_adjust_RT | <kbd>OUTPUT</kbd> | 梯形校正 |
+| kNLS_RT | <kbd>SCALED</kbd> | 特殊，用于非线性拉伸 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
 | NLS_RT | <kbd>MAINPRESUB</kbd> | 特殊，用于非线性拉伸 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
 | pan_RT | <kbd>MAINPRESUB</kbd> | 画面平移 |
 | rotate_RT | <kbd>MAINPRESUB</kbd> | 画面旋转 |
