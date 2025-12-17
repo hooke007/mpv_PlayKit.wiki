@@ -55,6 +55,8 @@ _点击段标题右侧的emoji可跳转到对应的文件夹_
 | FAAA_md_RT | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 | 需要 `--correct-downscaling=no` |
 | Intel_CMAA2_lite | <kbd>MAIN</kbd> | 后处理抗锯齿 | Magpie版 |
 | Intel_CMAA2_lite_md | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 | 需要 `--correct-downscaling=no` |
+| SMAA_lite_RT | <kbd>MAIN</kbd> | 后处理抗锯齿 |
+| SMAA_lite_md_RT | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 | 需要 `--correct-downscaling=no` |
 
 ### ACNet [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/ACNet)
 
@@ -92,10 +94,8 @@ ACNet为旧版，acnet3和arnet为v3版
 
 |||||
 |-|-|-|-|
-| AMD_CAS_RT | <kbd>LUMA</kbd> | 锐化 |
-| AMD_CAS_rgb_RT | <kbd>OUTPUT</kbd> | 锐化 |
-| AMD_CAS_scaled_RT | <kbd>LUMA</kbd> | 锐化+放大 | 触发的起始倍率 1.0 |
-| AMD_CAS_scaled_rgb_RT | <kbd>MAIN</kbd> | 锐化+放大 | 触发的起始倍率 1.0 |
+| AMD_CAS_AIO_RT | <kbd>MAIN</kbd> | 锐化/放大+锐化 | 如果需要放大，触发的起始倍率 1.0 |
+| AMD_CAS_luma_RT | <kbd>LUMA</kbd> | 锐化 |
 
 ### AMD_FSR [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/AMD)
 
@@ -103,13 +103,13 @@ ACNet为旧版，acnet3和arnet为v3版
 
 |||||
 |-|-|-|-|
-| AMD_FSR_EASU_chroma_RT | <kbd>CHROMA</kbd> | 色度还原 |
-| AMD_FSR_EASU_luma_RT | <kbd>LUMA</kbd> | 放大 | 触发的起始倍率 1.0 |
-| AMD_FSR_EASU_rgb_RT | <kbd>MAIN</kbd> | 放大 | 触发的起始倍率 1.0 |
-| AMD_FSR_RCAS_luma_RT | <kbd>LUMA</kbd> | 锐化 |
-| AMD_FSR_RCAS_rgb_RT | <kbd>MAIN</kbd> | 锐化 |
-| AMD_FSR_RT | <kbd>LUMA</kbd> | 放大+锐化 | “放大”触发的起始倍率 1.0 |
-| AMD_FSR_rgb_RT | <kbd>MAIN</kbd> | 放大+锐化 | “放大”触发的起始倍率 1.0 |
+| AMD_FSR_EASU_luma_RT | <kbd>LUMA</kbd> | 放大 | 触发的起始倍率 1.0 ；agyild版 |
+| AMD_FSR_RCAS_luma_RT | <kbd>LUMA</kbd> | 锐化 | agyild版 |
+| AMD_FSR_RT | <kbd>LUMA</kbd> | 放大+锐化 | “放大”触发的起始倍率 1.0 ；agyild版 |
+| AMD_FSR1_EASU | <kbd>MAIN</kbd> | 放大 | 触发的起始倍率 1.0 |
+| AMD_FSR1_RCAS_RT | <kbd>MAIN</kbd> | 锐化 |
+| AMD_FSR1_RT | <kbd>MAIN</kbd> | 放大+锐化 | “放大”触发的起始倍率 1.0 |
+| AMD_FSR1_lite_RT | <kbd>MAIN</kbd> | 放大+锐化 | “放大”触发的起始倍率 1.0 |
 
 ### Ani [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/Ani)
 
@@ -193,9 +193,11 @@ ACNet为旧版，acnet3和arnet为v3版
 
 |||||
 |-|-|-|-|
+| AMD_FidelityFX_Lens_RT | <kbd>MAIN</kbd> | 色差&暗角&胶片颗粒 |
 | ASCII_art | <kbd>MAIN</kbd> | 伪ASCII艺术化渲染 |
 | MandelbrotSet_lite_FX_RT | <kbd>OUTPUT</kbd> | 曼德博集合动效 | 在音频播放场景下，需要辅助的脚本命令 |
 | MandelbrotSet_p3d_FX_RT | <kbd>OUTPUT</kbd> | 曼德博集合动效 | 在音频播放场景下，需要辅助的脚本命令 |
+| Seascape_FX_RT | <kbd>OUTPUT</kbd> | 海景动效 | 在音频播放场景下，需要辅助的脚本命令 |
 
 ### CfL [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/CfL)
 
@@ -244,6 +246,8 @@ ACNet为旧版，acnet3和arnet为v3版
 | hdeband | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 源去色带 |
 | hdeband_rgb_RT | <kbd>MAIN</kbd> | 后处理去色带 |
 | kgradfun_RT | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 源去色带 |
+| neo_f3kdb_luma_RT | <kbd>LUMA</kbd> | 亮度去色带 |
+| neo_f3kdb_rgb_RT | <kbd>MAIN</kbd> | 后处理去色带 |
 
 ### dehaasn [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/dehaasn)
 
@@ -294,7 +298,7 @@ Rapid, Detail-Preserving Image Downscaling
 
 ### ESRGAN [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/ESRGAN)
 
-仅SRVGGNet架构版
+热门超分算法 Real-ESRGAN（仅SRVGGNet架构版）
 
 都是大型的计算着色器，初次加载需要一定的预编译等待时间（程序可能会暂时冻结）。
 
@@ -310,7 +314,7 @@ Rapid, Detail-Preserving Image Downscaling
 
 ### FSRCNNX [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/FSRCNNX)
 
-超分算法
+古典超分算法 SRCNN 的简化版
 
 变体质量由低到高排序（性能需求相反） `_8_0_4_1` `_16_0_4_1` `_56_16_4_1`  
 
@@ -322,13 +326,15 @@ Rapid, Detail-Preserving Image Downscaling
 
 ### guided [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/guided)
 
-降噪算法
-
-变体质量由低到高排序（性能需求相反） `_s` `_fast` `无`  
+何恺明细节增强/平滑算法
 
 |||||
 |-|-|-|-|
-| guided | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> <kbd>RGB</kbd> | 降噪 |
+| Fast_Guided_luma_enh_RT | <kbd>LUMA</kbd> | 细节增强 |
+| Fast_Guided_luma_smth_RT | <kbd>LUMA</kbd> | 细节平滑 |
+| Fast_Guided_rgb_enh_RT | <kbd>MAIN</kbd> | 细节增强 |
+| Fast_Guided_rgb_smth_RT | <kbd>MAIN</kbd> | 细节平滑 |
+| Fast_Guided_smth_lite | <kbd>LUMA</kbd> <kbd>RGB</kbd> | 细节平滑 | AN3223 的简化版 |
 
 ### ^LUT [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/LUT)
 
@@ -361,10 +367,11 @@ Rapid, Detail-Preserving Image Downscaling
 
 |||||
 |-|-|-|-|
-| nlmeans | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> | 降噪 |
-| nlmeans_luma_RT | <kbd>LUMA</kbd> | 降噪 |
+| nlmeans | <kbd>LUMA</kbd> <kbd>CHROMA</kbd> | 降噪 | AN3223版 |
+| nlmeans_luma_RT | <kbd>LUMA</kbd> | 降噪 | AN3223版 |
 | | | |
-| knlm_lite_RT | <kbd>LUMA</kbd> | 降噪 | 非变体，轻量化实现 |
+| knlm_lite_RT | <kbd>LUMA</kbd> | 降噪 | 轻量化实现 |
+| knlm2_RT | <kbd>LUMA</kbd> | 降噪 |
 
 ### nnedi3 [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/nnedi3)
 
@@ -398,6 +405,7 @@ Rapid, Detail-Preserving Image Downscaling
 | hqx_x2 | <kbd>MAIN</kbd> | 放大2倍 | 限制的最大输出分辨率为8192x8192 |
 | hqx_x3 | <kbd>MAIN</kbd> | 放大3倍 | 限制的最大输出分辨率为8192x8192 |
 | hqx_x4 | <kbd>MAIN</kbd> | 放大4倍 | 限制的最大输出分辨率为8192x8192 |
+| MMPX | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.0 |
 | OmniScale_RT | <kbd>MAIN</kbd> | 上采样 | 触发的起始倍率 1.0 |
 | pixellate_RT | <kbd>MAIN</kbd> | 上采样 | 双职能（也可实现马赛克化） |
 | superxbr | <kbd>LUMA</kbd> | 放大2倍 |
@@ -477,8 +485,9 @@ mpv原生scale优化
 
 |||||
 |-|-|-|-|
-| aWarpSharp2_RT | <kbd>LUMA</kbd> | 主要设计用于动漫的线条边缘，可达成变相的锐化效果 |
-| kwarpline_RT | <kbd>LUMA</kbd> | 主要设计用于动漫的线条边缘，可达成变相的锐化效果 |
+| aWarpSharp2_RT | <kbd>LUMA</kbd> | 主要设计用于动漫的线条边缘，可达成变相的锐化或模糊效果 |
+| aWarpSharp3_RT | <kbd>LUMA</kbd> | 同上 |
+| kwarpline_RT | <kbd>LUMA</kbd> | 同上 |
 
 ### ^ETC [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/ETC)
 
@@ -488,14 +497,18 @@ mpv原生scale优化
 |-|-|-|-|
 | darkside_RT | <kbd>OUTPUT</kbd> | 晕影化 |
 | DCCI_RT | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| DCCI_luma_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | denoise_gaussian_RT | <kbd>MAIN</kbd> | 高斯模糊式降噪 |
 | fast_gaussian_blur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
+| FineDehalo_lite_RT | <kbd>LUMA</kbd> | 去晕轮 |
 | FineSharp_RT | <kbd>LUMA</kbd> | 基于亮度的锐化 | 对片源的挑剔性高，要求较高的纯净度和密集纹理处不太锐利 |
 | harmony_RT | <kbd>OUTPUT</kbd> | 和谐指定区域 |
 | harmony_3LP_RT | <kbd>OUTPUT</kbd> | 和谐一至三块区域 |
+| kACfL_RT | <kbd>CHROMA</kbd> | 色度还原 |
 | kantiring_ms_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
 | kBFDN_RT | <kbd>LUMA</kbd> | 亮度平面的双边滤波降噪 |
 | kCCD_RT | <kbd>MAIN</kbd> | 摄像机色彩降噪 |
 | kgrain_ada_RT | <kbd>LUMA</kbd> | 自适应生成胶片颗粒或数字噪声 |
+| kGrainFactory_RT | <kbd>LUMA</kbd> | 仿胶片颗粒 |
 | PixelClipper_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
 | TsubaUP | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
