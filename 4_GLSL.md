@@ -295,6 +295,7 @@ Rapid, Detail-Preserving Image Downscaling
 | eq_rgb_RT | <kbd>MAIN</kbd> | 任意偏移RGB值 |
 | eq_temperature_RT | <kbd>MAIN</kbd> | 色温增益 |
 | eq_yiq_RT | <kbd>MAIN</kbd> | 任意偏移RGB值 |
+| kVibrance_RT | <kbd>MAIN</kbd> | 高级饱和度调节 |
 
 ### ESRGAN [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/ESRGAN)
 
@@ -435,9 +436,13 @@ Rapid, Detail-Preserving Image Downscaling
 | QCOM_SGEDS_ms_RT | <kbd>POSTKERNEL</kbd> | 给 `--scale` 附加锐化 | 单边变形时可能无效 |
 | kSGEDS_RT | <kbd>SCALED</kbd> | 锐化 |
 
-### ravu [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/ravu)
+### RAISR [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/RAISR)
 
-超分算法
+Rapid and Accurate Image Super Resolution
+谷歌提出的一种超分算法
+
+`ravu` 由开发者 bjin 创建，是原版的修改。  
+Intel版同样在原版算法上有所改进。
 
 变体质量由低到高排序（性能需求相反） `_r2` `_r3` `_r4`  
 变体中涉及放大固定倍率 2x 3x 4x 的关联触发的起始倍率分别为 1.2 2.2 3.2  
@@ -447,6 +452,9 @@ Rapid, Detail-Preserving Image Downscaling
 
 |||||
 |-|-|-|-|
+| Intel_RAISR_x1d5_highres | <kbd>LUMA</kbd> | 放大1.5倍 | 触发的起始倍率 1.0 |
+| Intel_RAISR_x2_highres | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+|||||
 | ravu_3x_r2 | <kbd>LUMA</kbd> | 放大3倍 | 触发的起始倍率 2.2 |
 | ravu_3x_r2_rgb | <kbd>MAIN</kbd> | 放大3倍 | 触发的起始倍率 2.2 |
 | ravu_3x_r2_yuv | <kbd>NATIVE</kbd> | 放大3倍 | 触发的起始倍率 2.2 |
