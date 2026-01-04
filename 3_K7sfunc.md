@@ -957,7 +957,7 @@ STAB_HQ(input=?)
 > plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin) + [vszip](https://github.com/dnjulek/vapoursynth-zip)
 
 ```python
-UAI_NV_DML(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, gpu=0, gpu_t=2)
+UAI_DML(input=?, crc=False, model_pth="", fp16_qnt=True, gpu=0, gpu_t=2)
 ```
 
 基于dx12显卡加速的使用自定义的ONNX模型（仅支持放大类）
@@ -987,7 +987,7 @@ UAI_NV_DML(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, gpu=0, 
 > plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin) + [vszip](https://github.com/dnjulek/vapoursynth-zip)
 
 ```python
-UAI_MIGX(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, exh_tune=False, gpu=0, gpu_t=2)
+UAI_MIGX(input=?, crc=False, model_pth="", fp16_qnt=True, exh_tune=False, gpu=0, gpu_t=2)
 ```
 
 基于RDNA显卡加速的使用自定义的ONNX模型（仅支持放大类）
@@ -1017,7 +1017,7 @@ UAI_MIGX(input=?, clamp=False, crc=False, model_pth="", fp16_qnt=True, exh_tune=
 > plugins: [vsmlrt](https://github.com/AmusementClub/vs-mlrt) + [akarin](https://vsdb.top/plugins/akarin) + [vszip](https://github.com/dnjulek/vapoursynth-zip)
 
 ```python
-UAI_NV_TRT(input=?, clamp=False, crc=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], int8_qnt=False, fp16_qnt=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0)
+UAI_NV_TRT(input=?, crc=False, model_pth="", opt_lv=3, cuda_opt=[0, 0, 0], int8_qnt=False, fp16_qnt=False, gpu=0, gpu_t=2, st_eng=False, res_opt=None, res_max=None, ws_size=0)
 ```
 
 使用自定义的ONNX模型（仅支持放大类）
