@@ -164,16 +164,6 @@ ACNet为旧版，acnet3和arnet为v3版
 | ArtCNN_Legacy_C4F16_RGB | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | ArtCNN_Legacy_C4F32_Chroma | <kbd>CHROMA</kbd> | 色度还原 |
 
-### Bilateral [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/Bilateral)
-
-色度还原算法
-
-|||||
-|-|-|-|-|
-| FastBilateral_RT | <kbd>CHROMA</kbd> | 色度还原 |
-| JointBilateral_RT | <kbd>CHROMA</kbd> | 色度还原 |
-| KrigBilateral | <kbd>CHROMA</kbd> | 色度还原 |
-
 ### ^Canvas [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/Canvas)
 
 > 非族。仅表示部分画布类工具的集合。
@@ -201,12 +191,23 @@ ACNet为旧版，acnet3和arnet为v3版
 
 ### CfL [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/CfL)
 
-色度还原算法
+Chroma from Luma  
+用亮度平面的信息做引导，进行色度平面还原的类似算法集合。  
 
-|||||
-|-|-|-|-|
-| CfL_Prediction_RT | <kbd>CHROMA</kbd> | 色度还原 |
-| CfL_Prediction_Lite | <kbd>CHROMA</kbd> | |
+> 双刃剑效应：  
+> 通常比常规算法更好的提升色度清晰度，也会在亮度与色度弱相关的地方过度脑补。  
+> 受亮度平面的质量影响极大，而且因亮度平面的分辨率增大而成倍增加计算成本。
+
+||||
+|-|-|-|
+| CfL_Prediction_RT | <kbd>CHROMA</kbd> |
+| CfL_Prediction_Lite | <kbd>CHROMA</kbd> | CfL_Prediction的简化版 |
+||||
+| kACfL_RT | <kbd>CHROMA</kbd> |
+||||
+| JointBilateral_RT | <kbd>CHROMA</kbd> |
+| FastBilateral_RT | <kbd>CHROMA</kbd> | JointBilateral的简化版 |
+| KrigBilateral | <kbd>CHROMA</kbd> |
 
 ### color [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/color)
 
@@ -272,13 +273,28 @@ ACNet为旧版，acnet3和arnet为v3版
 ### DPID [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/DPID)
 
 Rapid, Detail-Preserving Image Downscaling  
-降采样算法  
+尝试保留高频细节与纹理的强感知降采样算法  
 > 也许不如 `--dscale=bicubic --correct-downscaling=no` 简单粗暴
 
 |||||
 |-|-|-|-|
 | DPID_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | |
 | DPID_lite_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | Magpie版 |
+
+### EDI [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/EDI)
+
+基于边缘导向插值的技术范畴的近似算法集合。  
+可分为人工神经网络派 nnedi nnedi2 nnedi3 与传统数学计算派 DCCI EDI NEDI eedi2 eedi3   
+
+nnedi3的变体质量由低到高排序（性能需求相反） `_nns16` `_nns32` `_nns64` `_nns128` `_nns256`  
+nnedi3的变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数  
+
+|||||
+|-|-|-|-|
+| DCCI_RT | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| DCCI_luma_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| nnedi3_nns16_win8x4 | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| nnedi3_nns16_win8x6 | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 
 ### eq [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/eq)
 
@@ -360,7 +376,7 @@ Rapid, Detail-Preserving Image Downscaling
 
 ### nlmeans [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/nlmeans)
 
-降噪算法
+一种高质量的降噪算法
 
 变体质量由低到高排序（性能需求相反） `_s` `_fast` `无`  
 变体 `_temporal` 利用了前帧参考  
@@ -373,17 +389,6 @@ Rapid, Detail-Preserving Image Downscaling
 | | | |
 | knlm_lite_RT | <kbd>LUMA</kbd> | 降噪 | 轻量化实现 |
 | knlm2_RT | <kbd>LUMA</kbd> | 降噪 |
-
-### nnedi3 [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/nnedi3)
-
-超分算法
-
-变体质量由低到高排序（性能需求相反） `_nns16` `_nns32` `_nns64` `_nns128` `_nns256`  
-变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数  
-
-|||||
-|-|-|-|-|
-| nnedi3_nns16_win8x4 | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 
 ### NV [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/NV)
 
@@ -504,15 +509,12 @@ mpv原生scale优化
 |||||
 |-|-|-|-|
 | darkside_RT | <kbd>OUTPUT</kbd> | 晕影化 |
-| DCCI_RT | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
-| DCCI_luma_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | denoise_gaussian_RT | <kbd>MAIN</kbd> | 高斯模糊式降噪 |
 | fast_gaussian_blur_RT | <kbd>MAIN</kbd> | 高斯模糊 |
 | FineDehalo_lite_RT | <kbd>LUMA</kbd> | 去晕轮 |
 | FineSharp_RT | <kbd>LUMA</kbd> | 基于亮度的锐化 | 对片源的挑剔性高，要求较高的纯净度和密集纹理处不太锐利 |
 | harmony_RT | <kbd>OUTPUT</kbd> | 和谐指定区域 |
 | harmony_3LP_RT | <kbd>OUTPUT</kbd> | 和谐一至三块区域 |
-| kACfL_RT | <kbd>CHROMA</kbd> | 色度还原 |
 | kantiring_ms_RT | <kbd>POSTKERNEL</kbd> | 抗振铃 |
 | kBFDN_RT | <kbd>LUMA</kbd> | 亮度平面的双边滤波降噪 |
 | kCCD_RT | <kbd>MAIN</kbd> | 摄像机色彩降噪 |
