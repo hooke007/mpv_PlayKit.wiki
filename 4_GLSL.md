@@ -25,19 +25,23 @@ _点击段标题右侧的emoji可跳转到对应的文件夹_
 ## 各族简介
 
 >[!Tip]
->>本仓库的所有着色器进行了统一的内部描述格式化，大多数做了一定程度的修改（可能与原开发者的版本表现/质量不一致），有的着色器是制作自用。  
+>>本仓库的所有着色器进行了统一的内部描述格式化，大多数做了一定程度的修改（可能与原开发者的版本表现/质量不一致），有的着色器是自制。  
 >>旧版文档中列出了大部分的来源，此处不再赘述。  
 >>另有一些推荐的定向用途的着色器未收录，可参见 [《未整合的着色器列表》](https://github.com/hooke007/mpv_PlayKit/discussions/596)。
 
 本仓库的通用变体命名解释：
 |||
 |-|-|
-| `_RT` | 可运行时调节内部参数 |
 | `_2x` `_x2` | 放大倍率（数字为宽高的放大系数） |
-| `_lite` `_Lite` | 轻量版 |
 | `_CMP` | 该着色器的类型为计算着色器 |
-| `_vk` | 须要在mpv中指定图形后端`vulkan` |
 | `_FX` | 带动态效果 |
+| `_lite` `_Lite` | 轻量版/简化版/快速版（并不等价于质量差） |
+| `_luma` | 该着色器的起始工作阶段为 `LUMA` |
+| `_md` `_ms` | 该着色器的起始工作阶段为 `POSTKERNEL` |
+| `_rgb` `_RGB` | 该着色器的起始工作阶段为 `MAIN` |
+| `_RT` | 该着色器支持运行时调节内部参数（使用方式参见前文的文档） |
+| `_scl` | 该着色器的起始工作阶段为 `SCALED` |
+| `_vk` | 须要在mpv中指定图形后端 `vulkan` |
 
 ***
 
@@ -96,20 +100,25 @@ ACNet为旧版，acnet3和arnet为v3版
 |-|-|-|-|
 | AMD_CAS_AIO_RT | <kbd>MAIN</kbd> | 锐化/放大+锐化 | 如果需要放大，触发的起始倍率 1.0 |
 | AMD_CAS_luma_RT | <kbd>LUMA</kbd> | 锐化 |
+| AMD_CAS_scl_RT | <kbd>SCALED</kbd> | 锐化 |
 
 ### AMD_FSR [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/AMD)
 
-上采样+锐化算法
+上采样+锐化算法  
+FSR1由两部分算法合成，easu一个类lanczos2的上采样算法与rcas锐化。  
+变体 `_EASU` 即仅保留上采样部分  
+变体 `_RCAS` 即仅保留锐化部分  
 
 |||||
 |-|-|-|-|
-| AMD_FSR_EASU_luma_RT | <kbd>LUMA</kbd> | 放大 | 触发的起始倍率 1.0 ；agyild版 |
-| AMD_FSR_RCAS_luma_RT | <kbd>LUMA</kbd> | 锐化 | agyild版 |
-| AMD_FSR_RT | <kbd>LUMA</kbd> | 放大+锐化 | “放大”触发的起始倍率 1.0 ；agyild版 |
-| AMD_FSR1_EASU | <kbd>MAIN</kbd> | 放大 | 触发的起始倍率 1.0 |
-| AMD_FSR1_RCAS_RT | <kbd>MAIN</kbd> | 锐化 |
+| AMD_FSR1_luma_RT | <kbd>LUMA</kbd> | 放大+锐化（luma平面） | “放大”触发的起始倍率 1.0 |
 | AMD_FSR1_RT | <kbd>MAIN</kbd> | 放大+锐化 | “放大”触发的起始倍率 1.0 |
 | AMD_FSR1_lite_RT | <kbd>MAIN</kbd> | 放大+锐化 | “放大”触发的起始倍率 1.0 |
+| AMD_FSR1_EASU_luma | <kbd>LUMA</kbd> | 放大（luma平面） | 触发的起始倍率 1.0 |
+| AMD_FSR1_EASU | <kbd>MAIN</kbd> | 放大 | 触发的起始倍率 1.0 |
+| AMD_FSR1_RCAS_luma_RT | <kbd>LUMA</kbd> | 锐化（luma平面） |
+| AMD_FSR1_RCAS_RT | <kbd>MAIN</kbd> | 锐化 |
+| AMD_FSR1_RCAS_scl_RT | <kbd>SCALED</kbd> | 锐化 |
 
 ### Ani [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/Ani)
 
@@ -347,10 +356,10 @@ nnedi3的变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数
 
 |||||
 |-|-|-|-|
-| Fast_Guided_luma_enh_RT | <kbd>LUMA</kbd> | 细节增强 |
-| Fast_Guided_luma_smth_RT | <kbd>LUMA</kbd> | 细节平滑 |
-| Fast_Guided_rgb_enh_RT | <kbd>MAIN</kbd> | 细节增强 |
-| Fast_Guided_rgb_smth_RT | <kbd>MAIN</kbd> | 细节平滑 |
+| Fast_Guided_enh_luma_RT | <kbd>LUMA</kbd> | 细节增强 |
+| Fast_Guided_enh_rgb_RT | <kbd>MAIN</kbd> | 细节增强 |
+| Fast_Guided_smth_luma_RT | <kbd>LUMA</kbd> | 细节平滑 |
+| Fast_Guided_smth_rgb_RT | <kbd>MAIN</kbd> | 细节平滑 |
 | Fast_Guided_smth_lite | <kbd>LUMA</kbd> <kbd>RGB</kbd> | 细节平滑 | AN3223 的简化版 |
 
 ### ^LUT [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/LUT)
@@ -363,6 +372,18 @@ nnedi3的变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数
 | FGCine_freebdl_fin_RT | <kbd>OUTPUT</kbd> | | 支持HDR |
 | Krell_pinkgirl_RT | <kbd>MAIN</kbd> | 粉红糖水风格 | |
 | Krell_pinkgirl_fin_RT | <kbd>OUTPUT</kbd> | | 支持HDR |
+
+### MagicKernel [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/MagicKernel)
+
+魔术核重采样算法。  
+支持任意放大与缩小，优于传统的lanczos3算法。
+
+|||||
+|-|-|-|-|
+| Magic_Kernel_Classic | <kbd>MAIN</kbd> | 2011年的初版算法 | |
+| Magic_Kernel_Sharp2013 | <kbd>MAIN</kbd> | | |
+| Magic_Kernel_Sharp2015 | <kbd>MAIN</kbd> | | |
+| Magic_Kernel_Sharp2015_lut | <kbd>MAIN</kbd> | | 加速版 |
 
 ### mirror [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/mirror)
 
@@ -396,10 +417,11 @@ nnedi3的变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数
 
 |||||
 |-|-|-|-|
-| NVScaler_RT | <kbd>LUMA</kbd> | 放大 | 触发的起始倍率 1.0 |
-| NVScaler_rgb_RT | <kbd>OUTPUT</kbd> | 放大 | 触发的起始倍率 1.0 |
-| NVSharpen_RT | <kbd>LUMA</kbd> | 锐化 |
-| NVSharpen_rgb_RT | <kbd>SCALED</kbd> | 锐化 |
+| NVScaler_luma_RT | <kbd>LUMA</kbd> | 放大（luma平面） | 触发的起始倍率 1.0 |
+| NVScaler_RT | <kbd>MAIN</kbd> | 放大 | 触发的起始倍率 1.0 |
+| NVSharpen_luma_RT | <kbd>LUMA</kbd> | 锐化（luma平面） | 不建议和 NVScaler 一起使用 |
+| NVSharpen_RT | <kbd>MAIN</kbd> | 锐化 | 不建议和 NVScaler 一起使用 |
+| NVSharpen_scl_RT | <kbd>SCALED</kbd> | 锐化 | 不建议和 NVScaler 一起使用 |
 
 ### ^Pixel-art [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/Pixel-art)
 
@@ -437,7 +459,7 @@ nnedi3的变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数
 |||||
 |-|-|-|-|
 | QCOM_SGSR_RT | <kbd>MAIN</kbd> | 上采样+锐化 |
-| QCOM_SGSR_luma_RT | <kbd>LUMA</kbd> | 上采样+锐化（luma平面） | agyild版 |
+| QCOM_SGSR_luma_RT | <kbd>LUMA</kbd> | 上采样+锐化（luma平面） |
 | QCOM_SGEDS_ms_RT | <kbd>POSTKERNEL</kbd> | 给 `--scale` 附加锐化 | 单边变形时可能无效 |
 | kSGEDS_RT | <kbd>SCALED</kbd> | 锐化 |
 
@@ -484,8 +506,9 @@ mpv原生scale优化
 
 |||||
 |-|-|-|-|
+| GEGL_unsharp_mask_luma_RT | <kbd>LUMA</kbd> | 锐化/模糊（luma平面） |
 | GEGL_unsharp_mask_RT | <kbd>MAIN</kbd> | 锐化/模糊 |
-| GEGL_unsharp_mask_luma_RT | <kbd>LUMA</kbd> | 锐化/模糊亮度平面 |
+| GEGL_unsharp_mask_scl_RT | <kbd>SCALED</kbd> | 锐化/模糊 |
 | LumaSharpen_RT | <kbd>LUMA</kbd> | 锐化亮度平面 |
 | minblur_usm | <kbd>LUMA</kbd> | 锐化亮度平面 |
 | unsharp_RT | <kbd>SCALED</kbd> | 锐化/模糊 |
