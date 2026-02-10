@@ -101,7 +101,7 @@ step03.set_output()                                                        # 行
 
 # 2. 模块说明
 
-**对应的版本 1.1.1 **
+**对应的版本 1.3.1 **
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
 
@@ -353,6 +353,29 @@ MVT_MQ(input=?, fps_in=23.976, fps_out=59.940, qty_lv=1, block=True, blksize=8, 
 
 ***
 
+### DRBA_DML
+
+```python
+DRBA_DML(input=?, model=2, turbo=1, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=0, gpu=0, gpu_t=2)
+```
+
+用 DRBA 补帧至固定数倍。
+
+||||
+|:---|:---|:---|
+| <kbd>model</kbd> | `1`\|`2` | 使用的模型，分别对应 v1 v2_lite |
+| <kbd>turbo</kbd> | `0`\|`1`\|`2` | 使用内部提速技巧的等级， `0` 为禁用 |
+| <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
+| <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点） |
+| <kbd>fps_den</kbd> | 整数 ||
+| <kbd>sc_mode</kbd> | `0`\|`1`\|`2` | 场景切换检测的模式， `0` 为禁用 |
+| <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
+| <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
+
+性能需求 —— 模型v1 > v2_lite
+
+***
+
 ### DRBA_NV
 
 ```python
@@ -388,7 +411,7 @@ DRBA_NV(input=?, model=2, int8_qnt=False, turbo=1, fps_in=23.976, fps_num=2, fps
 > 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [RIFE(fork)](https://github.com/styler00dollar/VapourSynth-RIFE-ncnn-Vulkan) + [VMAF](https://vsdb.top/plugins/vmaf)
 
 ```python
-RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=True, stat_th=60.0, gpu=0, gpu_t=2)
+RIFE_STD(input=?, model=21, turbo=2, fps_num=2, fps_den=1, sc_mode=1, stat_th=60.0, gpu=0, gpu_t=2)
 ```
 
 用 rife v4+ 补帧至任意倍率。
@@ -396,16 +419,15 @@ RIFE_STD(input=?, model=21, t_tta=False, fps_num=2, fps_den=1, sc_mode=1, skip=T
 ||||
 |:---|:---|:---|
 | <kbd>model</kbd> | `23`\|`70`\|`72`\|`73` | 使用的模型，分别对应4.6 4.25lite 4.26 4.26heavy |
-| <kbd>t_tta</kbd> | `True`\|`False` | 是否使用ensemble版模型 |
+| <kbd>turbo</kbd> | `0`\|`1`\|`2` | 使用内部提速技巧的等级， `0` 为禁用 |
 | <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点） |
 | <kbd>fps_den</kbd> | 整数 ||
 | <kbd>sc_mode</kbd> | `0`\|`1`\|`2` | 场景切换检测的模式， `0` 为禁用 |
-| <kbd>skip</kbd> | `True`\|`False` | 是否跳过静止帧，不对该类帧进行补偿计算 |
-| <kbd>stat_th</kbd> | 浮点 | 静止帧的检测阈值（最大 `60.0` ） |
+| <kbd>stat_th</kbd> | 浮点 | 静止帧的检测阈值（最大 `60.0` ），跳过相似帧（需要 `turbo` 为 `2` ） |
 | <kbd>gpu</kbd> | `0`\|`1`\|`2` | 指定显卡， `0` 为排序一号 |
 | <kbd>gpu_t</kbd> | 整数 | 指定显卡线程数（最大不要超过 `4` ） |
 
-性能需求 —— 模型4.26heavy > 4.26 > 2.25lite > 4.6 ，ensemble版模型 > 常规版。4.25 4.26系列 没有ensemble版模型
+性能需求 —— 模型4.26heavy > 4.26 > 2.25lite > 4.6
 
 >[!NOTE]  
 >使用 vsNV 包的用户：此功能所需的核心组件及所有模型均不被附带在包中，从 [👉此链接](https://github.com/hooke007/dotfiles/releases/tag/mpv_addones) 手动获取 `vs-k7sfunc.x_x_x.rife_std-core_models.7z`  
@@ -449,7 +471,7 @@ RIFE_DML(input=?, model=46, turbo=True, fps_in=23.976, fps_num=2, fps_den=1, sc_
 > plugins: [akarin](https://vsdb.top/plugins/akarin) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
-RIFE_NV(input=?, model=46, int8_qnt=False, turbo=True, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, ws_size=0)
+RIFE_NV(input=?, model=46, int8_qnt=False, turbo=2, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, ws_size=0)
 ```
 
 用 rife v4+ 补帧至固定数倍。
@@ -458,7 +480,7 @@ RIFE_NV(input=?, model=46, int8_qnt=False, turbo=True, fps_in=23.976, fps_num=2,
 |:---|:---|:---|
 | <kbd>model</kbd> | `46`\|`4251`\|`426`\|`4262` | 使用的模型，分别对应 4.6 4.25lite 4.26 4.26heavy |
 | <kbd>int8_qnt</kbd> | `True`\|`False` | 是否混合int8量化加速（速度提升的有限，同时质量退化严重） |
-| <kbd>turbo</kbd> | `True`\|`False` | 是否使用内部提速技巧 |
+| <kbd>turbo</kbd> | `0`\|`1`\|`2` | 使用内部提速技巧的等级， `0` 为禁用 |
 | <kbd>fps_in</kbd> | 浮点 | 指定输入源的帧率 |
 | <kbd>fps_num</kbd> | 整数 | <kbd>fps_num</kbd>/<kbd>fps_den</kbd> 的值即帧率倍数（计算结果可为浮点，但此时不适用VFR，因为会产生音画偏移） |
 | <kbd>fps_den</kbd> | 整数 ||
