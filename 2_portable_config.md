@@ -201,7 +201,7 @@ _扩展名为cube结尾的是调色预设文件，icc/icm结尾的是色彩特�
 [`--target-lut=<file>`](https://mpv.io/manual/master/#options-target-lut)  
 `--vf=lut3d=file=<file>`
 
-或者也可转换成着色器使用，示例： https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL#lut
+或者也可转换成着色器使用，示例： https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL#lut-
 
 ***
 
