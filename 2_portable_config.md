@@ -73,7 +73,7 @@ fontconfig在win的体验比较糟糕不如原生的DirectWrite，不推荐使�
 
 | 脚本名 | 功能 | 说明 | 备注 |
 | --- | --- | --- | --- |
-| uosc（组） | OSC界面 多功能版 | [#186](https://github.com/hooke007/mpv_PlayKit/discussions/186) | 完全冲突 osc{内部脚本}<br>部分功能重合 input_plus ; playlist_osd ; contextmenu_plus |
+| uosc（组） | OSC界面 多功能版 | [#186](https://github.com/hooke007/mpv_PlayKit/discussions/186) | 完全冲突 osc{内部脚本}<br>部分功能重合 input_plus ; contextmenu_plus |
 | |
 | auto_load_fonts.js | fontconfig | [#189](https://github.com/hooke007/mpv_PlayKit/discussions/189) | 功能重合 auto_sub_fonts_dir |
 | |
@@ -81,14 +81,12 @@ fontconfig在win的体验比较糟糕不如原生的DirectWrite，不推荐使�
 | contextmenu_plus.lua | 上下文菜单辅助构建 | _脚本设置文件_ | 部分功能重合 uosc |
 | cover_art_fallback.lua | 无封面的音频自动使用备用图片作为封面 | _脚本内_ |
 | input_plus.lua | 快捷指令增强 | [#615](https://github.com/hooke007/mpv_PlayKit/discussions/615) | 部分功能重合 uosc |
-| playlist_osd.lua | 高级OSD播放列表 | _脚本内及设置文件_ | 部分功能重合 uosc |
 | save_global_props.lua | 保存并恢复属性值 | _脚本内及设置文件_ |
 | stats.lua | 统计数据（汉化） | _脚本内_ | 完全冲突 stats{内部脚本} |
 | stats_mediainfo.lua | 统计数据（MediaInfo版） |  [#624](https://github.com/hooke007/mpv_PlayKit/discussions/624)  ||
 | thumbfast.lua | 缩略图引擎（新版） | _脚本内及设置文件_ |
 
 所有脚本均无预绑定的静态键位，查看 [input.conf](https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/input.conf)  的"LUA脚本"部分示例参考  
-playlist_osd.lua存在动态绑定键位，查看对应配置文件 [playlist_osd.conf](https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/script-opts/playlist_osd.conf) 的相关部分
 
 除了以下特例，大部分脚本皆可独立使用：  
 - **thumbfast** 必须依附其中一个 **OSC界面** 使用  
@@ -156,6 +154,7 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 | SR_ACNET_STD | 超分辨率 |
 | SR_ARTCNN_NV | luma平面超分辨率（开销巨大） |
 | MEMC_MVT_LQ | 运动补偿//补帧 |
+| MEMC_DRBA_DML | ...（效果好但开销大） |
 | MEMC_DRBA_NV | ...（效果好但开销较大） |
 | MEMC_RIFE_NV | ...（效果好但开销较大） |
 | MEMC_RIFE_DML | ...（效果好但开销大） |
