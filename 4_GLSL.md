@@ -302,6 +302,8 @@ nnedi3的变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数
 |-|-|-|-|
 | DCCI_RT | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | DCCI_luma_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| NEDI_Fast_luma_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| NEDI_MPDN_luma | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | nnedi3_nns16_win8x4 | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | nnedi3_nns16_win8x6 | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 
