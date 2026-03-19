@@ -19,12 +19,13 @@ _点击段标题右侧的emoji可跳转到对应的文件夹_
 | --- | --- |
 | mpv.conf | 主要设置文件（官方指定） |
 | input.conf | 主要快捷键绑定文件（官方指定） |
+| input_*.conf | 其余捷键绑定示例（无实际用途） |
 | | |
 | input_uosc.conf | 脚本 uosc 的菜单语法示例文件，可取代 input.conf （我的个人指定） |
-| input_contextmenu_plus.conf | 脚本 contextmenu_plus 的菜单语法示例文件，可取代 input.conf （我的个人指定） |
+| menu.conf | mpv内置菜单的条目设定示例文件（官方指定） |
 | profiles.conf | 追加设置文件（非必要、我的个人指定） |
-| fonts.conf | FONTCONFIG（非必要、官方指定） |
 | script-opts.conf | 管理脚本选项（非必要、我的个人指定） |
+| fonts.conf | FONTCONFIG（非必要、官方指定） |
 
 追加关联文档：
 - [《窗口系列参数 补充内容》](https://github.com/hooke007/mpv_PlayKit/discussions/69)
@@ -73,23 +74,24 @@ fontconfig在win的体验比较糟糕不如原生的DirectWrite，不推荐使�
 
 | 脚本名 | 功能 | 说明 | 备注 |
 | --- | --- | --- | --- |
-| uosc（组） | OSC界面 多功能版 | [#186](https://github.com/hooke007/mpv_PlayKit/discussions/186) | 完全冲突 osc{内部脚本}<br>部分功能重合 input_plus ; contextmenu_plus |
+| thumb_engine（组） | 缩略图引擎 | [#668](https://github.com/hooke007/mpv_PlayKit/discussions/668) |
+| uosc（组） | OSC界面 多功能版 | [#186](https://github.com/hooke007/mpv_PlayKit/discussions/186) | 完全冲突 osc{内部脚本}<br>部分功能重合 input_plus |
+| uosc_addones（组） | uosc的扩展菜单 | _脚本内及设置文件_ | 需要安装 uosc 脚本组 |
 | |
 | auto_load_fonts.js | fontconfig | [#189](https://github.com/hooke007/mpv_PlayKit/discussions/189) | 功能重合 auto_sub_fonts_dir |
 | |
 | auto_sub_fonts_dir.lua | 动态切换字幕字体目录 | _脚本内_ | 功能重合 auto_load_fonts |
-| contextmenu_plus.lua | 上下文菜单辅助构建 | _脚本设置文件_ | 部分功能重合 uosc |
 | cover_art_fallback.lua | 无封面的音频自动使用备用图片作为封面 | _脚本内_ |
 | input_plus.lua | 快捷指令增强 | [#615](https://github.com/hooke007/mpv_PlayKit/discussions/615) | 部分功能重合 uosc |
 | save_global_props.lua | 保存并恢复属性值 | _脚本内及设置文件_ |
 | stats.lua | 统计数据（汉化） | _脚本内_ | 完全冲突 stats{内部脚本} |
 | stats_mediainfo.lua | 统计数据（MediaInfo版） |  [#624](https://github.com/hooke007/mpv_PlayKit/discussions/624)  ||
-| thumbfast.lua | 缩略图引擎（新版） | _脚本内及设置文件_ |
 
 所有脚本均无预绑定的静态键位，查看 [input.conf](https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/input.conf)  的"LUA脚本"部分示例参考  
 
 除了以下特例，大部分脚本皆可独立使用：  
-- **thumbfast** 必须依附其中一个 **OSC界面** 使用  
+
+- **`thumb_engine`** 必须依附其中一个 **OSC界面** 使用  
 
 ***
 
@@ -151,8 +153,7 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 
 | vpy示例脚本 | 应用场景 |
 | --- | --- |
-| SR_ACNET_STD | 超分辨率 |
-| SR_ARTCNN_NV | luma平面超分辨率（开销巨大） |
+| ETC_DEINT_EX | 最好的反交错/去隔行算法（效果好但开销超级大） |
 | MEMC_MVT_LQ | 运动补偿//补帧 |
 | MEMC_DRBA_DML | ...（效果好但开销大） |
 | MEMC_DRBA_NV | ...（效果好但开销较大） |
@@ -160,18 +161,20 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 | MEMC_RIFE_DML | ...（效果好但开销大） |
 | MEMC_RIFE_STD | ...（效果好但开销大） |
 | MEMC_SVP_PRO | ... |
-| NR_BM3D_NV | 位于最好的降噪算法梯队，开销大 |
-| NR_CCD_STD | 降低彩噪 |
 | MIX_UAI_DML | 使用自定义的AI放大模型 |
 | MIX_UAI_MIGX | ... |
 | MIX_UAI_NV_TRT | ... |
 | MIX_UVR_MAD | madVR |
-| ETC_DEINT_EX | 最好的反交错/去隔行算法（效果好但开销超级大） |
+| NR_BM3D_NV | 位于最好的降噪算法梯队，开销大 |
+| NR_CCD_STD | 降低彩噪 |
+| SR_ACNET_STD | 超分辨率 |
+| SR_ARTCNN_NV | luma平面超分辨率（开销巨大） |
 
 关联文档：
 - [《使用自定义的超分辨率AI模型》](https://github.com/hooke007/mpv_PlayKit/discussions/329)
 - [《使用svp补帧相关》](https://github.com/hooke007/mpv_PlayKit/discussions/114)
 - [《RIFE 实时补帧》](https://github.com/hooke007/mpv_PlayKit/discussions/123)
+- [《DRBA 实时补帧》](https://github.com/hooke007/mpv_PlayKit/discussions/641)
 
 追加关联文档：
 - [《在mpv中使用VapourSynth滤镜》](https://github.com/hooke007/mpv_PlayKit/discussions/66)

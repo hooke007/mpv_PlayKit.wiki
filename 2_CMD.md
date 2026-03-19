@@ -44,13 +44,13 @@ cycle-values hwdec yes no
 
 mpv的Lua脚本提供了两个接口 —— [脚本绑定](https://mpv.io/manual/master/#command-interface-script-binding)与[脚本消息](https://mpv.io/manual/master/#command-interface-script-message[-]]])，脚本开发者可通过这两个接口实现自定义的扩展命令。以下为简易示例：
 ```ini
-## https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/scripts/thumbfast.lua 的缩略图开关
-script-binding thumbfast/thumb_toggle
-script-binding thumb_toggle
+## https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/scripts/stats.lua 的统计数据开关
+script-binding stats/display-stats-toggle
+script-binding display-stats-toggle
 
-## https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/scripts/save_global_props.lua 的清除缓存记录
-script-message-to save_global_props clean_data
-script-message clean_data
+## https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/scripts/stats.lua 的统计数据开关
+script-message-to stats display-stats-toggle
+script-message display-stats-toggle
 ```
 不管是binding还是message的方式，通常都建议使用带有脚本名的完整形式的命令。  
 如果不使用这种方式，当你发送binding或message的时候，它会传递给每个脚本来尝试这个参数，这可能会产生意外的结果（如果不同脚本内存在同名的脚本函数，都会被你这个指令触发）。
