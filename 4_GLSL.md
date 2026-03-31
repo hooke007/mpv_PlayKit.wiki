@@ -101,6 +101,7 @@ ACNet为旧版，acnet3和arnet为v3版
 | AMD_CAS_AIO_RT | <kbd>MAIN</kbd> | 锐化/放大+锐化 | 如果需要放大，触发的起始倍率 1.0 |
 | AMD_CAS_luma_RT | <kbd>LUMA</kbd> | 锐化 |
 | AMD_CAS_scl_RT | <kbd>SCALED</kbd> | 锐化 |
+| AMD_BCAS_RT | <kbd>MAIN</kbd> | 锐化 | 带双边权重调节 |
 
 ### AMD_FSR [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/AMD)
 
