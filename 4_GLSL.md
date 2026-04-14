@@ -33,7 +33,8 @@ _点击段标题右侧的emoji可跳转到对应的文件夹_
 |||
 |-|-|
 | `_2x` `_x2` | 放大倍率（数字为宽高的放大系数） |
-| `_CMP` | 该着色器的类型为计算着色器 |
+| `_CC` | 原型着色器存在色彩偏移缺陷，使用后期矫正作补偿 |
+| `_CMP` | 该着色器的类型为计算着色器（可能只适用于部分甚至单个图形后端） |
 | `_FX` | 带动态效果 |
 | `_lite` `_Lite` | 轻量版/简化版/快速版（并不等价于质量差） |
 | `_luma` | 该着色器的起始工作阶段为 `LUMA` |
@@ -41,6 +42,7 @@ _点击段标题右侧的emoji可跳转到对应的文件夹_
 | `_rgb` `_RGB` | 该着色器的起始工作阶段为 `MAIN` |
 | `_RT` | 该着色器支持运行时调节内部参数（使用方式参见前文的文档） |
 | `_scl` | 该着色器的起始工作阶段为 `SCALED` |
+| `_dx` | 兼容图形后端 `d3d11` 的特调变体（如果原版无法运行就切换到它） |
 | `_vk` | 须要在mpv中指定图形后端 `vulkan` |
 
 ***
@@ -325,14 +327,26 @@ nnedi3的变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数
 | eq_yiq_RT | <kbd>MAIN</kbd> | 任意偏移RGB值 |
 | kVibrance_RT | <kbd>MAIN</kbd> | 高级饱和度调节 |
 
+### ESPCN [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/ESPCN)
+
+古典端侧超分算法
+
+大型的计算着色器，初次加载需要一定的预编译等待时间（程序可能会暂时冻结）。
+
+|||||
+|-|-|-|-|
+| aoxo_superres_best | <kbd>MAIN</kbd> | 放大 | 触发的起始倍率 1.2 2.2 |
+| Lornatang_espcn_T91 | <kbd>LUMA</kbd> | 放大 | 触发的起始倍率 1.2 2.2 3.2 |
+
 ### ESRGAN [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/ESRGAN)
 
 热门超分算法 Real-ESRGAN（仅SRVGGNet架构版）
 
-都是大型的计算着色器，初次加载需要一定的预编译等待时间（程序可能会暂时冻结）。
+巨型的计算着色器，初次加载需要一定的预编译等待时间（程序可能会暂时冻结）。
 
 |||||
 |-|-|-|-|
+| k7_modernAnime_FHD_x2 | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
 | the_database_AnimeJaNai | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
 | W2xEX_AnimeVideo | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
 | W2xEX_Omni | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
@@ -404,7 +418,6 @@ nnedi3的变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数
 
 变体质量由低到高排序（性能需求相反） `_s` `_fast` `无`  
 变体 `_temporal` 利用了前帧参考  
-变体 `_dx` 为 d3d11 后端特调以避免卡死问题  
 
 |||||
 |-|-|-|-|
@@ -457,12 +470,18 @@ nnedi3的变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数
 
 ### QCOM [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/QCOM)
 
-上采样+锐化
+Snapdragon™ Game Super Resolution 简称SGSR。边缘感知锐化式的放大算法；  
+SGEDS提取了SGSR中的锐化权重核心，使其可以搭配mpv的任意 `--scale` 进行锐化。  
+QucikSRNet 极简的CNN超分。
 
 |||||
 |-|-|-|-|
-| QCOM_SGSR_RT | <kbd>MAIN</kbd> | 上采样+锐化 |
-| QCOM_SGSR_luma_RT | <kbd>LUMA</kbd> | 上采样+锐化（luma平面） |
+| QCOM_quicksrnet_small_x1p5 | <kbd>MAIN</kbd> | 放大1.5倍 | 触发的起始倍率 1.0 |
+| QCOM_quicksrnet_small_x2 | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+|||||
+| QCOM_SGSR_RT | <kbd>MAIN</kbd> | 上采样 |
+| QCOM_SGSR_RT | <kbd>MAIN</kbd> | 上采样 |
+| QCOM_SGSR_luma_RT | <kbd>LUMA</kbd> | 上采样（luma平面） |
 | QCOM_SGEDS_ms_RT | <kbd>POSTKERNEL</kbd> | 给 `--scale` 附加锐化 | 单边变形时可能无效 |
 | kSGEDS_RT | <kbd>SCALED</kbd> | 锐化 |
 
@@ -482,7 +501,7 @@ Intel版同样在原版算法上有所改进。
 
 |||||
 |-|-|-|-|
-| Intel_RAISR_x1d5_highres | <kbd>LUMA</kbd> | 放大1.5倍 | 触发的起始倍率 1.0 |
+| Intel_RAISR_x1p5_highres | <kbd>LUMA</kbd> | 放大1.5倍 | 触发的起始倍率 1.0 |
 | Intel_RAISR_x2_highres | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 |||||
 | ravu_3x_r2 | <kbd>LUMA</kbd> | 放大3倍 | 触发的起始倍率 2.2 |
