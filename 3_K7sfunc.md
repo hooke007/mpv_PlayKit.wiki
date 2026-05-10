@@ -1,3 +1,6 @@
+
+**当前文档对应的版本 1.8.1 **  
+
 # K7SFUNC
 
 为mpv特向优化的vs包装器
@@ -100,8 +103,6 @@ step03.set_output()                                                        # 行
 更多示例（如果你不具备相关知识或不熟悉上文，则不建议）参考 [仓库内的vpy脚本](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/vs)  
 
 # 2. 模块说明
-
-**对应的版本 1.3.1 **
 
 - _带 `_NV` 后缀的模块为nvidia RTX显卡专用。_
 
@@ -408,7 +409,7 @@ DRBA_NV(input=?, model=2, int8_qnt=False, turbo=1, fps_in=23.976, fps_num=2, fps
 
 <details>
 
-> 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [RIFE(fork)](https://github.com/styler00dollar/VapourSynth-RIFE-ncnn-Vulkan) + [VMAF](https://vsdb.top/plugins/vmaf)
+> 所需依赖：[MVTools](https://vsdb.top/plugins/mv) + [RIFE(fork)](https://github.com/styler00dollar/VapourSynth-RIFE-ncnn-Vulkan) + [VMAF](https://vsdb.top/plugins/vmaf)
 
 ```python
 RIFE_STD(input=?, model=21, turbo=2, fps_num=2, fps_den=1, sc_mode=1, stat_th=60.0, gpu=0, gpu_t=2)
@@ -441,7 +442,7 @@ RIFE_STD(input=?, model=21, turbo=2, fps_num=2, fps_den=1, sc_mode=1, stat_th=60
 
 > 所需依赖：  
 > pip3: `onnx`  
-> plugins: [akarin](https://vsdb.top/plugins/akarin) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+> plugins: [akarin](https://vsdb.top/plugins/akarin) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
 RIFE_DML(input=?, model=46, turbo=True, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2)
@@ -468,7 +469,7 @@ RIFE_DML(input=?, model=46, turbo=True, fps_in=23.976, fps_num=2, fps_den=1, sc_
 
 > 所需依赖：  
 > pip3: `onnx`  
-> plugins: [akarin](https://vsdb.top/plugins/akarin) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
+> plugins: [akarin](https://vsdb.top/plugins/akarin) + [MVTools](https://vsdb.top/plugins/mv) + [vsmlrt](https://github.com/AmusementClub/vs-mlrt)
 
 ```python
 RIFE_NV(input=?, model=46, int8_qnt=False, turbo=2, fps_in=23.976, fps_num=2, fps_den=1, sc_mode=1, gpu=0, gpu_t=2, ws_size=0)
@@ -745,7 +746,7 @@ FFT3D_STD(input=?, mode=1, nr_lv=2.0, plane=[0], frame_bk=3, cpu_t=6)
 
 ### NLM_STD
 
-> 所需依赖：[KNLMeansCL](https://vsdb.top/plugins/knlm) + [RemoveGrain](https://vsdb.top/plugins/rgvs) + [vs-nlm-ispc](https://github.com/AmusementClub/vs-nlm-ispc)
+> 所需依赖：[KNLMeansCL](https://vsdb.top/plugins/knlm) + [zsmooth](https://github.com/adworacz/zsmooth) + [vs-nlm-ispc](https://github.com/AmusementClub/vs-nlm-ispc)
 
 ```python
 NLM_STD(input=?, blur_m=2, nlm_m=1, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0)
@@ -768,7 +769,7 @@ NLM_STD(input=?, blur_m=2, nlm_m=1, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0,
 
 ### NLM_NV
 
-> 所需依赖：[RemoveGrain](https://vsdb.top/plugins/rgvs) + [vs-nlm-cuda](https://github.com/AmusementClub/vs-nlm-cuda)
+> 所需依赖：[vs-nlm-cuda](https://github.com/AmusementClub/vs-nlm-cuda) + [zsmooth](https://github.com/adworacz/zsmooth)
 
 ```python
 NLM_NV(input=?, blur_m=2, frame_num=1, rad_sw=2, rad_snw=2, nr_lv=3.0, gpu=0, gpu_t=4)
@@ -813,24 +814,21 @@ UV色度偏移修正。
 
 ### DEBAND_STD
 
-> 所需依赖：[Neo_f3kdb](https://vsdb.top/plugins/neo_f3kdb)
+> 所需依赖：[vszip](https://github.com/dnjulek/vapoursynth-zip)
 
 ```python
-DEBAND_STD(input=?, bd_range=15, bdy_rth=48, bdc_rth=48, grainy=48, grainc=48, spl_m=4, grain_dy=True, depth=8)
+DEBAND_STD(input=?, bd_range=15, bdy_rth=48.0, grainy=48.0, spl_m=4, grain_dy=True)
 ```
 
-用f3kdb算法去色带。
+用f3kdb算法去色带，仅处理Y平面。
 
 ||||
 |:---|:---|:---|
 | <kbd>bd_range</kbd> | 整数 | 色带检测范围 |
-| <kbd>bdy_rth</kbd> | 整数 | 色带检测阈值 —— Y平面 |
-| <kbd>bdc_rth</kbd> | 整数 | 色带检测阈值 —— CbCr平面 |
-| <kbd>grainy</kbd> | 整数 | 最后阶段添加的颗粒数 —— Y平面 |
-| <kbd>grainc</kbd> | 整数 | 最后阶段添加的颗粒数 —— CbCr平面 |
+| <kbd>bdy_rth</kbd> | 浮点 | 色带检测阈值 —— Y平面，范围 `0.0~255.0` |
+| <kbd>grainy</kbd> | 浮点 | 最后阶段添加的颗粒数 —— Y平面，范围 `0.0~255.0` |
 | <kbd>spl_m</kbd> | `1`\|`2`\|`3`\|`4` | 采样模式，分别对应 Column Square Row Average(Column&Row) |
 | <kbd>grain_dy</kbd> | `True`\|`False` | 是否使用动态颗粒 |
-| <kbd>depth</kbd> | `8`\|`10` | 最终输出的色深 |
 
 ***
 
@@ -873,7 +871,7 @@ DEINT_STD(input=?, ref_m=1, tff=True, gpu=-1, deint_m=1)
 ### DEINT_EX
 
 > 所需依赖：  
-> plugins: [znedi3](https://vsdb.top/plugins/znedi3) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [EEDI3](https://vsdb.top/plugins/eedi3m) + [FFT3DFilter](https://vsdb.top/plugins/fft3dfilter) + [TemporalSoften2](https://vsdb.top/plugins/focus2) + [libfftw3f-3.dll](http://fftw.org/install/windows.html) + [MVTools](https://vsdb.top/plugins/mv) + [Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [RemoveGrain](https://vsdb.top/plugins/rgvs) + [KNLMeansCL](https://vsdb.top/plugins/knlm) + [dfttest2](https://github.com/AmusementClub/vs-dfttest2)
+> plugins: [znedi3](https://vsdb.top/plugins/znedi3) + [NNEDI3CL](https://vsdb.top/plugins/nnedi3cl) + [EEDI3](https://vsdb.top/plugins/eedi3m) + [FFT3DFilter](https://vsdb.top/plugins/fft3dfilter) + [libfftw3f-3.dll](http://fftw.org/install/windows.html) + [MVTools](https://vsdb.top/plugins/mv) + [KNLMeansCL](https://vsdb.top/plugins/knlm) + [dfttest2](https://github.com/AmusementClub/vs-dfttest2) + [zsmooth](https://github.com/adworacz/zsmooth)
 
 ```python
 DEINT_EX(input=?, fps_in=23.976, deint_lv=6, src_type=0, deint_den=1, tff=0, cpu=True, gpu=-1)
@@ -946,7 +944,7 @@ IVTC_STD(input=?, fps_in=25, ivtc_m=1)
 
 ### STAB_STD
 
-> 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [RemoveGrain](https://vsdb.top/plugins/rgvs) + [TemporalSoften2](https://vsdb.top/plugins/focus2)
+> 所需依赖：[MVTools](https://vsdb.top/plugins/mv) + [zsmooth](https://github.com/adworacz/zsmooth)
 
 ```python
 STAB_STD(input=?)
@@ -958,7 +956,7 @@ STAB_STD(input=?)
 
 ### STAB_HQ
 
-> 所需依赖：[Miscellaneous_Filters](https://vsdb.top/plugins/misc) + [MVTools](https://vsdb.top/plugins/mv) + [RemoveGrain](https://vsdb.top/plugins/rgvs)
+> 所需依赖：[MVTools](https://vsdb.top/plugins/mv) + [zsmooth](https://github.com/adworacz/zsmooth)
 
 ```python
 STAB_HQ(input=?)
