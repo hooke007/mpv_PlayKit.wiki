@@ -167,7 +167,6 @@ _为什么不在 mpv.conf 中用官方的mpv参数 `--script-opts=key1=value1,ke
 | MIX_UVR_MAD | madVR |
 | NR_BM3D_NV | 位于最好的降噪算法梯队，开销大 |
 | NR_CCD_STD | 降低彩噪 |
-| SR_ACNET_STD | 超分辨率 |
 | SR_ARTCNN_NV | luma平面超分辨率（开销巨大） |
 
 关联文档：
