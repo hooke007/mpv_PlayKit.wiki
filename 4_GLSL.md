@@ -68,14 +68,14 @@ _点击段标题右侧的emoji可跳转到对应的文件夹_
 
 仅适合2D动画的超分降噪算法
 
-ACNet为旧版，acnet3和arnet为v3版  
-变体 `le` 表示 line enhancing ；变体 `hdn` 表示 mild denoising  
-变体质量由低到高排序（性能需求相反） `b4` `b8` `b16` `b24` `b32` `b48` `b64`  
+当前版本为v3.2，变体 `Legacy` 为版本v3.1；ARNet的架构为ResNet（ACNet为CNN）  
+变体 `gan` 表示细节增强；变体 `box` 表示线条恢复优化（可能导致模糊） ；变体 `hdn` 表示降噪  
+变体质量由低到高排序（性能需求相反） `B4` `B8` `B16` `B18` `B32` `B64`  
 
 |||||
 |-|-|-|-|
-| ACNet_HDN_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
-| arnet_b4_le | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| ACNet_F8B4 | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| ARNet_F8B8 | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 
 ### Adaptive_sharpen [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/Adaptive_sharpen)
 
@@ -360,6 +360,7 @@ nnedi3的变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数
 古典超分算法 SRCNN 的简化版
 
 变体质量由低到高排序（性能需求相反） `_8_0_4_1` `_16_0_4_1` `_56_16_4_1`  
+变体 `fastv2` 仅适合2D动画与电子游戏  
 
 |||||
 |-|-|-|-|
