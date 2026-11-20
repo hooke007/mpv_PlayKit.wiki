@@ -293,10 +293,21 @@ Rapid, Detail-Preserving Image Downscaling
 | DPID_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | |
 | DPID_lite_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | Magpie版 |
 
+### Edge [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/Edge)
+
+源自 EdgeScale 的内置算法，带有可选的色彩美化。
+
+变体 `_NC` 为仅锐化不带放大的版本。
+
+|||||
+|-|-|-|-|
+| Edge_RT | <kbd>MAIN</kbd> | 放大 | 触发的起始倍率 1.0 ；可选调色 |
+| Edge_NC_RT | <kbd>OUTPUT</kbd> | 锐化 | 可选调色 |
+
 ### EDI [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/EDI)
 
 基于边缘导向插值的技术范畴的近似算法集合。  
-可分为人工神经网络派 nnedi nnedi2 nnedi3 与传统数学计算派 DCCI EDI NEDI eedi2 eedi3   
+可分为人工神经网络派 nnedi nnedi2 nnedi3 与传统数学计算派 DCCI EDI ICBI NEDI eedi2 eedi3   
 
 nnedi3的变体质量由低到高排序（性能需求相反） `_nns16` `_nns32` `_nns64` `_nns128` `_nns256`  
 nnedi3的变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数  
@@ -305,6 +316,7 @@ nnedi3的变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数
 |-|-|-|-|
 | DCCI_RT | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | DCCI_luma_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| ICBI_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | NEDI_Fast_luma_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | NEDI_MPDN_luma | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | nnedi3_nns16_win8x4 | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
@@ -413,6 +425,17 @@ nnedi3的变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数
 | mirror_sp_RT | <kbd>MAIN</kbd> | 竖屏视频的特殊镜像 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
 | mirror_fill_sp_RT | <kbd>MAIN</kbd> | 竖屏视频的背景镜像填充 | 仅适合与 [`--keepaspect=no`](https://mpv.io/manual/master/#options-keepaspect) 一起使用 |
 
+### MWSR [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/MWSR)
+
+MoonlightWeb Super Resolution 一种极速缩放算法
+
+|||||
+|-|-|-|-|
+| MWSR_up_RT | <kbd>MAIN</kbd> | 放大 | 触发的起始倍率 1.0 |
+| MWSR_up_luma_RT | <kbd>LUMA</kbd> | 放大（luma平面） | 触发的起始倍率 1.0 |
+| MWSR_down_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 |
+| MWSR_down_luma_RT | <kbd>LUMA</kbd> | 缩小到目标尺寸（luma平面） |
+
 ### nlmeans [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/nlmeans)
 
 一种高质量的降噪算法
@@ -427,6 +450,9 @@ nnedi3的变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数
 | | | |
 | knlm_lite_RT | <kbd>LUMA</kbd> | 降噪 | 轻量化实现 |
 | knlm2_RT | <kbd>LUMA</kbd> | 降噪 |
+| | | |
+| knl_pro_luma_RT | <kbd>LUMA</kbd> | 降噪 | 类BM3D式 |
+| knl_pro_rgb_RT | <kbd>MAIN</kbd> | 降噪 | 类BM3D式 |
 
 ### NV [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/NV)
 
@@ -510,6 +536,30 @@ Intel版同样在原版算法上有所改进。
 | ravu_3x_r2_yuv | <kbd>NATIVE</kbd> | 放大3倍 | 触发的起始倍率 2.2 |
 | ravu_zoom_ar_r2 | <kbd>LUMA</kbd> | 放大 | 触发的起始倍率 1.0 |
 | ravu_zoom_r2_chroma | <kbd>CHROMA</kbd> | 色度还原 |
+
+### SESR [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/SESR)
+
+ARM 的高效超分算法 Super-Efficient Super Resolution
+
+较大的计算着色器，初次加载需要一定的预编译等待时间（程序可能会暂时冻结）。
+
+|||||
+|-|-|-|-|
+| ARM_SESR_M5_QAT_int8 | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+
+### SPAN [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/SPAN)
+
+基于SPAN（Swift Parameter-free Attention Network）架构的仅适合2D动画的超分算法
+
+超巨型的像素计算混合着色器，初次加载需要一定的预编译等待时间（程序可能会暂时冻结）。  
+
+>[!Note]
+>>不建议在超过720p的片源上使用（当前实现的性能不足）
+
+|||||
+|-|-|-|-|
+| the_database_AnimeJaNaiV3d1_Perf_x2 | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| the_database_AnimeJaNaiV3d1_Sharp_Perf_x2 | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
 
 ### SSim [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/SSim)
 
