@@ -563,15 +563,24 @@ ARM 的高效超分算法 Super-Efficient Super Resolution
 
 ### SSim [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/SSim)
 
-mpv原生scale优化
-
->[!Caution]
->>这类着色器不太匹配其它用户着色器，仅完美匹配mpv的内部着色器。
+基于SSim感知强化相关的算法合集
 
 |||||
 |-|-|-|-|
-| SSimDownscaler_RT | <kbd>POSTKERNEL</kbd> | 缩小优化 | 特殊，仅适合和`--dscale`一起使用 |
-| SSimSuperRes_RT | <kbd>POSTKERNEL</kbd> | 放大优化 |  特殊，仅适合和`--scale`一起使用 |
+| SSimDownscaler_RT | <kbd>POSTKERNEL</kbd> | mpv原生dscale优化 | 特殊，仅适合和`--dscale`一起使用 |
+| SSimSuperRes_RT | <kbd>POSTKERNEL</kbd> | mpv原生scale优化 |  特殊，仅适合和`--scale`一起使用 |
+
+>[!Caution]
+>>以上这个版本不太匹配和其它用户着色器一同使用的场景，也存在部分场景下的明显瑕疵处理。
+
+|||||
+|-|-|-|-|
+| kSSIM_dscale_luma | <kbd>LUMA</kbd> | 缩小到目标尺寸 |
+| kSSIM_dscale_rgb | <kbd>MAIN</kbd> | 缩小到目标尺寸 |
+| kSSIM_dscale_md | <kbd>POSTKERNEL</kbd> | mpv原生dscale优化 |  特殊，仅适合和`--dscale`一起使用 |
+
+>[!Caution]
+>>以上这个版本的`luma`变体不太匹配和其它用户着色器一同使用的场景。
 
 ### ^USM [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/USM)
 
