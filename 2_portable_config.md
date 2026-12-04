@@ -76,7 +76,7 @@ fontconfig在win的体验比较糟糕不如原生的DirectWrite，不推荐使�
 | --- | --- | --- | --- |
 | thumb_engine（组） | 缩略图引擎 | [#668](https://github.com/hooke007/mpv_PlayKit/discussions/668) |
 | uosc（组） | OSC界面 多功能版 | [#186](https://github.com/hooke007/mpv_PlayKit/discussions/186) | 完全冲突 osc{内部脚本}<br>部分功能重合 input_plus |
-| uosc_addones（组） | uosc的扩展菜单 | _脚本内及设置文件_ | 需要安装 uosc 脚本组 |
+| uosc_addons（组） | uosc的扩展菜单 | _脚本内及设置文件_ | 需要安装 uosc 脚本组 |
 | |
 | auto_load_fonts.js | fontconfig | [#189](https://github.com/hooke007/mpv_PlayKit/discussions/189) | 功能重合 auto_sub_fonts_dir |
 | |

@@ -54,15 +54,18 @@ _点击段标题右侧的emoji可跳转到对应的文件夹_
 |||||
 |-|-|-|-|
 | AXAA | <kbd>MAIN</kbd> | 后处理抗锯齿 | FXAA改版 |
-| AXAA_md | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 | 需要 `--correct-downscaling=no` |
+| AXAA_md | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 |
 | DLAA_RT | <kbd>MAIN</kbd> | 后处理抗锯齿 | _和英伟达没关系_ |
-| DLAA_md_RT | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 | 需要 `--correct-downscaling=no` |
+| DLAA_md_RT | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 |
 | FAAA_RT | <kbd>MAIN</kbd> | 后处理抗锯齿 | FXAA改版 |
-| FAAA_md_RT | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 | 需要 `--correct-downscaling=no` |
+| FAAA_md_RT | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 |
 | Intel_CMAA2_lite | <kbd>MAIN</kbd> | 后处理抗锯齿 | Magpie版 |
-| Intel_CMAA2_lite_md | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 | 需要 `--correct-downscaling=no` |
+| Intel_CMAA2_lite_md | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 |
 | SMAA_lite_RT | <kbd>MAIN</kbd> | 后处理抗锯齿 |
-| SMAA_lite_md_RT | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 | 需要 `--correct-downscaling=no` |
+| SMAA_lite_md_RT | <kbd>POSTKERNEL</kbd> | 给 `--dscale` 附加抗锯齿 | 需要 `--linear-downscaling=yes` |
+
+>[!Note]
+>>对于 `md` 变体，也可以选择关闭内置算法的抗锯齿 `--correct-downscaling=no` ，完全交给你选择的AA算法处理，但效果未必理想。
 
 ### ACNet [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/ACNet)
 
@@ -201,6 +204,9 @@ FSR1由两部分算法合成，easu一个类lanczos2的上采样算法与rcas锐
 | MandelbrotSet_p3d_FX_RT | <kbd>OUTPUT</kbd> | 曼德博集合动效 | 在音频播放场景下，需要辅助的脚本命令 |
 | Seascape_FX_RT | <kbd>OUTPUT</kbd> | 海景动效 | 在音频播放场景下，需要辅助的脚本命令 |
 
+>[!Note]
+>>上述的辅助的脚本命令见 [input_plus 的指令说明 **OSD3** 部分](https://github.com/hooke007/mpv_PlayKit/discussions/615)
+
 ### CfL [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/CfL)
 
 Chroma from Luma  
@@ -221,7 +227,7 @@ Chroma from Luma
 | FastBilateral_RT | <kbd>CHROMA</kbd> | JointBilateral的简化版 |
 | KrigBilateral | <kbd>CHROMA</kbd> |
 
-### color [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/color)
+### ^color [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/color)
 
 色彩处理工具
 
@@ -272,7 +278,7 @@ Chroma from Luma
 | dehaasn_ads_luma_RT | <kbd>LUMA</kbd> | 特殊，仅用于两次整数倍放大之间（通用） |
 | dehaasn_ads_rgb_RT | <kbd>MAIN</kbd> | 特殊，仅用于两次整数倍放大之间（通用） |
 
-### deint [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/deint)
+### ^deint [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/deint)
 
 单帧反交错/去隔行
 
@@ -322,7 +328,7 @@ nnedi3的变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数
 | nnedi3_nns16_win8x4 | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | nnedi3_nns16_win8x6 | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 
-### eq [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/eq)
+### ^eq [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/eq)
 
 调色板
 
@@ -483,7 +489,7 @@ MoonlightWeb Super Resolution 一种极速缩放算法
 | superxbr_rgb | <kbd>MAIN</kbd> | 放大2倍 |
 | superxbr_yuv | <kbd>NATIVE</kbd> | 放大2倍 |
 
-### plane [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/plane)
+### ^plane [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/plane)
 
 通道/平面相关工具
 
@@ -549,38 +555,39 @@ ARM 的高效超分算法 Super-Efficient Super Resolution
 
 ### SPAN [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/SPAN)
 
-基于SPAN（Swift Parameter-free Attention Network）架构的仅适合2D动画的超分算法
+基于SPAN（Swift Parameter-free Attention Network）及其衍生架构的超分算法
 
 超巨型的像素计算混合着色器，初次加载需要一定的预编译等待时间（程序可能会暂时冻结）。  
 
->[!Note]
->>不建议在超过720p的片源上使用（当前实现的性能不足）
-
 |||||
 |-|-|-|-|
+| k7plus_modernAnime_FHD_x2 | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
 | the_database_AnimeJaNaiV3d1_Perf_x2 | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
 | the_database_AnimeJaNaiV3d1_Sharp_Perf_x2 | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
 
-### SSim [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/SSim)
+>[!Note]
+>>不建议在超过720p的片源上使用 `the_database_AnimeJaNaiV3d1` 系列模型（当前实现的性能严重不足）
 
-基于SSim感知强化相关的算法合集
+### ^SSim [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/SSim)
 
-|||||
-|-|-|-|-|
-| SSimDownscaler_RT | <kbd>POSTKERNEL</kbd> | mpv原生dscale优化 | 特殊，仅适合和`--dscale`一起使用 |
-| SSimSuperRes_RT | <kbd>POSTKERNEL</kbd> | mpv原生scale优化 |  特殊，仅适合和`--scale`一起使用 |
-
->[!Caution]
->>以上这个版本不太匹配和其它用户着色器一同使用的场景，也存在部分场景下的明显瑕疵处理。
+>非族。基于SSim感知强化相关的算法合集
 
 |||||
 |-|-|-|-|
 | kSSIM_dscale_luma | <kbd>LUMA</kbd> | 缩小到目标尺寸 |
 | kSSIM_dscale_rgb | <kbd>MAIN</kbd> | 缩小到目标尺寸 |
-| kSSIM_dscale_md | <kbd>POSTKERNEL</kbd> | mpv原生dscale优化 |  特殊，仅适合和`--dscale`一起使用 |
+| kSSIM_dscale_md | <kbd>POSTKERNEL</kbd> | mpv原生dscale优化 |  特殊，仅适合和 `--dscale` 一起使用 |
 
 >[!Caution]
->>以上这个版本的`luma`变体不太匹配和其它用户着色器一同使用的场景。
+>>以上这个版本的 `luma` 变体不太匹配和其它用户着色器一同使用的场景。
+
+|||||
+|-|-|-|-|
+| SSimDownscaler_RT | <kbd>POSTKERNEL</kbd> | mpv原生dscale优化 | 特殊，仅适合和 `--dscale` 一起使用 |
+| SSimSuperRes_RT | <kbd>POSTKERNEL</kbd> | mpv原生scale优化 |  特殊，仅适合和 `--scale` 一起使用 |
+
+>[!Caution]
+>>以上这个版本不太匹配和其它用户着色器一同使用的场景，也存在部分场景下的明显瑕疵处理。
 
 ### ^USM [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/USM)
 
