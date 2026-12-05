@@ -139,7 +139,7 @@ FSR1由两部分算法合成，easu一个类lanczos2的上采样算法与rcas锐
 
 仅适合2D动画的超分算法
 
-变体质量由低到高排序（性能需求相反）`_US` `_S` `_M` `_L` `_VL` `_UL` `_UUL`  
+变体质量由低到高排序（性能需求相反） `_US` `_S` `_M` `_L` `_VL` `_UL` `_UUL`  
 变体 `_AA` `_Soft` 带自抗锯齿效果  
 变体 `_DoG` 表示高斯差分去模糊  
 
@@ -292,12 +292,18 @@ Chroma from Luma
 
 Rapid, Detail-Preserving Image Downscaling  
 尝试保留高频细节与纹理的强感知降采样算法  
-> 也许不如 `--dscale=bicubic --correct-downscaling=no` 简单粗暴
 
 |||||
 |-|-|-|-|
-| DPID_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | |
+| DPID_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 |
 | DPID_lite_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 | Magpie版 |
+| kDPID_luma_RT | <kbd>LUMA</kbd> | 缩小到目标尺寸 |
+| kDPID_rgb_RT | <kbd>MAIN</kbd> | 缩小到目标尺寸 |
+| kDPID_md_RT | <kbd>POSTKERNEL</kbd> | mpv原生dscale优化 | 特殊，仅适合和 `--dscale` 一起使用 |
+
+>[!Caution]
+>>变体 `luma` 不太匹配和其它用户着色器一同使用的场景。  
+>>变体 `ms` 须要固定mpv参数 `--linear-downscaling=no`
 
 ### Edge [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/Edge)
 
@@ -320,8 +326,10 @@ nnedi3的变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数
 
 |||||
 |-|-|-|-|
-| DCCI_RT | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
-| DCCI_luma_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| DCCI_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| DCCI_rgb_RT | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| DCCI_organa_hqx_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| DCCI_organa_hqx_rgb_RT | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | ICBI_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | NEDI_Fast_luma_RT | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
 | NEDI_MPDN_luma | <kbd>LUMA</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
@@ -576,18 +584,14 @@ ARM 的高效超分算法 Super-Efficient Super Resolution
 |-|-|-|-|
 | kSSIM_dscale_luma | <kbd>LUMA</kbd> | 缩小到目标尺寸 |
 | kSSIM_dscale_rgb | <kbd>MAIN</kbd> | 缩小到目标尺寸 |
-| kSSIM_dscale_md | <kbd>POSTKERNEL</kbd> | mpv原生dscale优化 |  特殊，仅适合和 `--dscale` 一起使用 |
+| kSSIM_dscale_md | <kbd>POSTKERNEL</kbd> | mpv原生dscale优化 | 特殊，仅适合和 `--dscale` 一起使用 |
+| kSSIM_upscale_luma_RT | <kbd>LUMA</kbd> | 放大到目标尺寸 |
+| kSSIM_upscale_rgb_RT | <kbd>MAIN</kbd> | 放大到目标尺寸 |
+| kSSIM_upscale_ms_RT | <kbd>POSTKERNEL</kbd> | mpv原生scale优化 | 特殊，仅适合和 `--scale` 一起使用 |
 
 >[!Caution]
->>以上这个版本的 `luma` 变体不太匹配和其它用户着色器一同使用的场景。
-
-|||||
-|-|-|-|-|
-| SSimDownscaler_RT | <kbd>POSTKERNEL</kbd> | mpv原生dscale优化 | 特殊，仅适合和 `--dscale` 一起使用 |
-| SSimSuperRes_RT | <kbd>POSTKERNEL</kbd> | mpv原生scale优化 |  特殊，仅适合和 `--scale` 一起使用 |
-
->[!Caution]
->>以上这个版本不太匹配和其它用户着色器一同使用的场景，也存在部分场景下的明显瑕疵处理。
+>>变体 `luma` 不太匹配和其它用户着色器一同使用的场景。  
+>>变体 `ms` 须要固定mpv参数 `--linear-upscaling=no --sigmoid-upscaling=yes`
 
 ### ^USM [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/USM)
 
@@ -613,6 +617,19 @@ ARM 的高效超分算法 Super-Efficient Super Resolution
 | aWarpSharp2_RT | <kbd>LUMA</kbd> | 主要设计用于动漫的线条边缘，可达成变相的锐化或模糊效果 |
 | aWarpSharp3_RT | <kbd>LUMA</kbd> | 同上 |
 | kwarpline_RT | <kbd>LUMA</kbd> | 同上 |
+
+### WebSR [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/WebSR)
+
+基于Anime4K架构的仅适合2D动画的超分算法
+
+变体质量由低到高排序（性能需求相反） `_XS` `_S` `_M` `_L`
+
+|||||
+|-|-|-|-|
+| WebSR_CNN_XS_x2 | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
+| WebSR_CNN_S_x2 | <kbd>MAIN</kbd> | 同上 |
+| WebSR_CNN_M_x2 | <kbd>MAIN</kbd> | 同上 |
+| WebSR_CNN_L_x2 | <kbd>MAIN</kbd> | 同上 |
 
 ### ^ETC [🔗](https://github.com/hooke007/mpv_PlayKit/tree/main/portable_config/shaders/ETC)
 
