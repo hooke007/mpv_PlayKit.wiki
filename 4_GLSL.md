@@ -44,6 +44,7 @@ _点击段标题右侧的emoji可跳转到对应的文件夹_
 | `_scl` | 该着色器的起始工作阶段为 `SCALED` |
 | `_dx` | 兼容图形后端 `d3d11` 的特调变体（如果原版无法运行就切换到它） |
 | `_vk` | 须要在mpv中指定图形后端 `vulkan` |
+| `_TEX` | 在着色器内，权重以纹理块而不是直接内联的形式存在 |
 
 ***
 
@@ -372,7 +373,8 @@ nnedi3的变体 `_win8x4` `_win8x6` 的差异为内部的窗口参数
 
 |||||
 |-|-|-|-|
-| k7_modernAnime_FHD_x2 | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| k7_modernAnime_FHD | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
+| NevermindNilas_Cyte‎ | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
 | the_database_AnimeJaNai | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
 | W2xEX_AnimeVideo | <kbd>MAIN</kbd> | 放大2倍（仅适合2D动画） | 触发的起始倍率 1.2 |
 | W2xEX_Omni | <kbd>MAIN</kbd> | 放大2倍 | 触发的起始倍率 1.2 |
